@@ -348,8 +348,8 @@ html.js .t5:not(.seen) .tqt .w,.tqt .w.off{opacity:.12}
 .kh-meta .live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(236,235,247,.28);border-radius:999px;padding:4px 11px 4px 10px;font-size:13px}
 .kh-meta .dot{width:8px;height:8px}
 .kh-name{display:flex;align-items:center;gap:clamp(12px,1.4vw,18px);margin:0 0 14px}
-.kh-ic{flex:none;width:clamp(48px,5.4vw,76px);height:auto;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(185,174,245,.25)}
-.kh-name .d{font-size:clamp(44px,6.4vw,92px)}
+.kh-ic{flex:none;width:clamp(46px,4.8vw,64px);height:auto;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(185,174,245,.25)}
+.kh-name .d{font-size:clamp(40px,4.6vw,64px)}
 .kh-lead{margin:0 0 22px;font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:24em}
 .kh-stats{margin-bottom:20px}
 .kh-stats div{border-color:rgba(185,174,245,.55)}
@@ -364,13 +364,13 @@ html.js .t5:not(.seen) .tqt .w,.tqt .w.off{opacity:.12}
 .kh-go span{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.kh-go:hover span{transform:translate(2px,-2px)}
 .kh-cta .ghost{color:var(--ktx);box-shadow:inset 0 0 0 1.5px rgba(236,235,247,.4)}
 .kh-cta .ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ktx)}
-.kh-stage{position:relative;margin:0;min-height:440px;perspective:1400px}
+.kh-stage{position:relative;margin:0;min-height:470px;perspective:1400px}
 .kh-web{position:absolute;right:0;top:4%;width:94%;border-radius:14px;overflow:hidden;background:#F4F3F8;box-shadow:0 30px 70px rgba(4,5,20,.55),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-9deg) rotateX(4deg);transform-origin:right center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .kh:hover .kh-web{transform:none}
 .kh-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#E6E3F2}
 .kh-bar i{width:9px;height:9px;border-radius:50%;background:#C9C5DC}
 .kh-bar span{margin-left:10px;flex:1;max-width:260px;height:18px;border-radius:6px;background:#F4F3F8;color:#6E7090;font-size:11px;line-height:18px;padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kh-web img{display:block;width:100%;aspect-ratio:16/10.6;object-fit:cover;object-position:left top}
+.kh-web img{display:block;width:100%;height:auto;aspect-ratio:16/10.6;object-fit:cover;object-position:left top}
 .kh-phone{position:absolute;left:-2%;bottom:0;width:29%;aspect-ratio:9/18.5;border-radius:26px;overflow:hidden;background:#F4F3F8;border:5px solid #0B0C1A;box-shadow:0 26px 50px rgba(4,5,20,.6);transform:translateY(0) rotate(-3deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .kh:hover .kh-phone{transform:translateY(-10px) rotate(0)}
 .kh-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -392,6 +392,8 @@ html.js .t5:not(.seen) .tqt .w,.tqt .w.off{opacity:.12}
 @media (max-width:860px){
   .kh{grid-template-columns:minmax(0,1fr);padding:20px;border-radius:24px;gap:6px}
   .kh-meta{margin-bottom:16px}
+  .kh-name .d{font-size:min(9.6vw,64px)}
+  .kh-ic{width:min(12vw,56px)}
   .kh-stage{min-height:0;aspect-ratio:1/.86;margin-top:14px}
   .kh-web{width:92%;top:0;transform:none}
   .kh-phone{width:31%;left:0;border-width:4px;border-radius:20px}
