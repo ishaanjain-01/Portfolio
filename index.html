@@ -341,6 +341,65 @@ html.js .t5:not(.seen) .tqt .w,.tqt .w.off{opacity:.12}
 .pop .fin .brief{font-size:17px}
 .full summary:hover i{transform:rotate(90deg)}
 
+/* built: Kharcha */
+.kh{--kink:#1E2240;--klil:#B9AEF5;--ktx:#ECEBF7;position:relative;overflow:hidden;border-radius:30px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px 40px;align-items:center;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(101,83,201,.55),transparent 60%),radial-gradient(80% 70% at 0% 100%,rgba(185,174,245,.12),transparent 60%),var(--kink);color:var(--ktx);box-shadow:inset 0 0 0 1px rgba(185,174,245,.16)}
+.kh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:600;font-size:15px;margin-bottom:22px}
+.kh-meta .live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(236,235,247,.28);border-radius:999px;padding:4px 11px 4px 10px;font-size:13px}
+.kh-meta .dot{width:8px;height:8px}
+.kh-name{display:flex;align-items:center;gap:clamp(12px,1.4vw,18px);margin:0 0 14px}
+.kh-ic{flex:none;width:clamp(48px,5.4vw,76px);height:auto;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(185,174,245,.25)}
+.kh-name .d{font-size:clamp(44px,6.4vw,92px)}
+.kh-lead{margin:0 0 22px;font-size:clamp(18px,1.7vw,22px);font-weight:500;max-width:24em}
+.kh-stats{margin-bottom:20px}
+.kh-stats div{border-color:rgba(185,174,245,.55)}
+.kh-stats b{color:var(--klil)}
+.kh-stats span{opacity:.88}
+.kh-tags{margin-bottom:22px}
+.kh-tags span{border-color:rgba(236,235,247,.35)}
+.kh-cta{display:flex;flex-wrap:wrap;gap:10px}
+.kh-cta .btn{display:inline-flex;align-items:center;gap:8px;border:0;font-family:var(--body);cursor:pointer;line-height:1.2}
+.kh-go{background:var(--klil);color:var(--kink);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.kh-go:hover{transform:translateY(-2px)}
+.kh-go span{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.kh-go:hover span{transform:translate(2px,-2px)}
+.kh-cta .ghost{color:var(--ktx);box-shadow:inset 0 0 0 1.5px rgba(236,235,247,.4)}
+.kh-cta .ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ktx)}
+.kh-stage{position:relative;margin:0;min-height:440px;perspective:1400px}
+.kh-web{position:absolute;right:0;top:4%;width:94%;border-radius:14px;overflow:hidden;background:#F4F3F8;box-shadow:0 30px 70px rgba(4,5,20,.55),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-9deg) rotateX(4deg);transform-origin:right center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.kh:hover .kh-web{transform:none}
+.kh-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#E6E3F2}
+.kh-bar i{width:9px;height:9px;border-radius:50%;background:#C9C5DC}
+.kh-bar span{margin-left:10px;flex:1;max-width:260px;height:18px;border-radius:6px;background:#F4F3F8;color:#6E7090;font-size:11px;line-height:18px;padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-web img{display:block;width:100%;aspect-ratio:16/10.6;object-fit:cover;object-position:left top}
+.kh-phone{position:absolute;left:-2%;bottom:0;width:29%;aspect-ratio:9/18.5;border-radius:26px;overflow:hidden;background:#F4F3F8;border:5px solid #0B0C1A;box-shadow:0 26px 50px rgba(4,5,20,.6);transform:translateY(0) rotate(-3deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.kh:hover .kh-phone{transform:translateY(-10px) rotate(0)}
+.kh-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.kh-sms{position:absolute;right:3%;bottom:5%;width:min(300px,64%);height:92px}
+.kh-sms .s{position:absolute;inset:0;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.kh-sms .s1{background:#2B2E52;color:#ECEBF7;box-shadow:0 18px 40px rgba(4,5,20,.5);border-radius:18px 18px 18px 6px}
+.kh-sms .s1 small{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.kh-sms .s1 p{margin:0;font-size:13px;line-height:1.35}
+.kh-sms .s2{background:#fff;color:#1E2240;box-shadow:0 18px 40px rgba(4,5,20,.5);flex-direction:row;align-items:center;gap:12px;opacity:0;transform:translateY(14px) scale(.96)}
+.kh-sms .s2 .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;background:var(--kc,#E07A34)}
+.kh-sms .s2 .tx{flex:1;min-width:0;line-height:1.25}
+.kh-sms .s2 .tx b{display:block;font-size:15px}
+.kh-sms .s2 .tx span{font-size:12.5px;color:#6E7090}
+.kh-sms .s2 .am{text-align:right;line-height:1.25}
+.kh-sms .s2 .am b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.kh-sms .s2 .am span{font-size:11.5px;font-weight:600;color:#24876A}
+.kh-sms.p .s1{opacity:0;transform:translateY(-12px) scale(.96)}
+.kh-sms.p .s2{opacity:1;transform:none}
+@media (max-width:860px){
+  .kh{grid-template-columns:minmax(0,1fr);padding:20px;border-radius:24px;gap:6px}
+  .kh-meta{margin-bottom:16px}
+  .kh-stage{min-height:0;aspect-ratio:1/.86;margin-top:14px}
+  .kh-web{width:92%;top:0;transform:none}
+  .kh-phone{width:31%;left:0;border-width:4px;border-radius:20px}
+  .kh-sms{width:min(270px,66%);height:82px;right:0;bottom:2%}
+  .kh-sms .s1 p{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.kh-web,.kh-phone,.kh-sms .s,.kh-go,.kh-go span{transition:none}.kh:hover .kh-web{transform:rotateY(-9deg) rotateX(4deg)}.kh:hover .kh-phone{transform:rotate(-3deg)}}
+
 /* proof */
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .col{background:var(--tile);border-radius:26px;padding:22px}
@@ -466,6 +525,28 @@ html.js .rv.seen{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) 
     </article>
   </section>
 
+  <div class="sh" id="built"><h2 class="d">Built</h2><p>Products I made to fix my own problems.</p></div>
+  <section aria-label="Things I've built">
+    <article class="kh rv">
+      <div class="kh-copy">
+        <div class="kh-meta"><span>Side project, 2026, built with Claude Code</span><span class="live"><i class="dot" aria-hidden="true"></i>Live</span></div>
+        <h3 class="kh-name"><svg class="kh-ic" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1E2240"/><path d="M136 176h240M136 240h240M176 176c96 0 120 64 0 64l144 136" fill="none" stroke="#B9AEF5" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="d">Kharcha</span></h3>
+        <p class="kh-lead">A spend tracker for India. Bank SMS and alert emails log themselves, sorted by category and kept against a monthly budget.</p>
+        <div class="stats kh-stats"><div><b>₹0</b><span>AI cost per alert, parsed by rules</span></div><div><b>3 ways in</b><span>Android SMS, iPhone Shortcuts, Gmail</span></div><div><b>1 tap</b><span>to check and add a spend</span></div><div><b>Learns</b><span>each merchant's category</span></div></div>
+        <div class="chips kh-tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span><span>PWA</span></div>
+        <div class="kh-cta"><a class="btn kh-go" href="https://kharcha-spends-in.vercel.app/" target="_blank" rel="noopener">Open Kharcha <span aria-hidden="true">↗</span></a><button class="btn ghost" type="button" data-tile="k1" aria-haspopup="dialog">How it works</button></div>
+      </div>
+      <figure class="kh-stage">
+        <div class="kh-web"><div class="kh-bar" aria-hidden="true"><i></i><i></i><i></i><span>kharcha-spends-in.vercel.app</span></div><img loading="lazy" src="img/kharcha-desk.webp" alt="Kharcha's home screen on desktop: a month's spend against the budget, a day-by-day chart, spend by category and the latest expenses" width="1400" height="1240"></div>
+        <div class="kh-phone"><img loading="lazy" src="img/kharcha-phone.webp" alt="Kharcha's home screen on a phone" width="390" height="1446"></div>
+        <div class="kh-sms" id="khsms" aria-hidden="true">
+          <div class="s s1"><small>Bank SMS</small><p>Rs 420.00 debited from a/c XX5678 to SWIGGY via UPI.</p></div>
+          <div class="s s2"><span class="av">S</span><span class="tx"><b>Swiggy</b><span>Food &amp; Dining, UPI</span></span><span class="am"><b>₹420</b><span>Added</span></span></div>
+        </div>
+      </figure>
+    </article>
+  </section>
+
   <div class="sh"><h2 class="d">In the field</h2><p>Tap a photo to see it full size.</p></div>
   <section class="field" aria-label="Photos">
     <figure data-ph="expo"><div class="fr"><img loading="lazy" src="img/expo.jpg" alt="Ishaan with visitors at the Linc stand at a trade show"></div><figcaption><b>Linc, trade show</b>Meeting buyers at the Linc stand.</figcaption></figure>
@@ -533,7 +614,7 @@ html.js .rv.seen{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) 
       <a href="files/Ishaan_Jain_CV.pdf" download="Ishaan_Jain_CV.pdf" type="application/pdf" id="cvdl" data-cv>Download my CV</a>
       <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a>
       <a target="_blank" rel="noopener" href="https://www.oraperfumes.in/">ORA Perfumes</a>
-      <a target="_blank" rel="noopener" href="https://omnispendtracker.lovable.app/">OmniSpend AI</a>
+      <a target="_blank" rel="noopener" href="https://kharcha-spends-in.vercel.app/">Kharcha</a>
     </div>
   </footer>
 </div>
@@ -596,7 +677,16 @@ function oraDraw(t){if(reduce)return;const sv=t.querySelector('.spark'),pl=t.que
   if(reduce)q.querySelectorAll('.key').forEach(k=>k.classList.add('hl'));})();
 function typeQuote(t){const ws=[...t.querySelectorAll('.tqt .w')];if(!ws.length)return;ws.forEach(w=>w.classList.add('off'));let i=0;
   (function st(){if(i<ws.length){ws[i].classList.remove('off');i++;setTimeout(st,85);}else setTimeout(()=>t.querySelectorAll('.tqt .key').forEach((k,j)=>setTimeout(()=>k.classList.add('hl'),j*120)),200);})();}
-function onSeen(t){if(t.classList.contains('t1'))startArcs();if(t.classList.contains('t4'))oraDraw(t);if(t.classList.contains('t5'))typeQuote(t);}
+/* Kharcha: a bank SMS turns into a sorted expense */
+const KH=[['SWIGGY','UPI','Rs 420.00 debited from a/c XX5678 to SWIGGY via UPI.','Swiggy','Food &amp; Dining, UPI','₹420','#E07A34'],
+  ['RAPIDO','card','INR 141.00 spent on card XX5678 at RAPIDO.','Rapido','Transport, card','₹141','#3D7FD9'],
+  ['DMART','UPI','Rs 1,532.00 paid to DMART via UPI from a/c XX5678.','DMart','Groceries, UPI','₹1,532','#2F9A5E']];
+let khOn=false;
+function khSet(i){const b=$('khsms');if(!b)return;const k=KH[i];b.querySelector('.s1 p').textContent=k[2];const s2=b.querySelector('.s2');s2.style.setProperty('--kc',k[6]);s2.querySelector('.av').textContent=k[3][0];s2.querySelector('.tx b').textContent=k[3];s2.querySelector('.tx span').innerHTML=k[4];s2.querySelector('.am b').textContent=k[5];}
+function khRun(){const b=$('khsms');if(!b||khOn)return;khOn=true;let i=0;khSet(0);
+  (function cyc(){b.classList.remove('p');setTimeout(()=>b.classList.add('p'),1700);setTimeout(()=>{i=(i+1)%KH.length;b.classList.remove('p');setTimeout(()=>{khSet(i);cyc();},500);},4600);})();}
+if(reduce){const b=$('khsms');if(b)b.classList.add('p');}
+function onSeen(t){if(t.classList.contains('kh'))khRun();if(t.classList.contains('t1'))startArcs();if(t.classList.contains('t4'))oraDraw(t);if(t.classList.contains('t5'))typeQuote(t);}
 
 /* mini globe */
 const RLE="Z2j535Z1g1522a72Z164111347e1311a21712f111224a52q3f121131ay523843b1211o32df921s21gbcuibc31112221f21iad2461d11n7e5112hp421dd1dr1ha1429t2fe4222Z1cc6142y49de1v6c7b112w7b6c11141s9a5d251s7b5i111t6a611e5t6b421d7s4d4g8r4e2h223r4Z132r2Z16141m2Z1y1Z601n24du19Z116h9Z138j1Z183Z20",MW=72,MH=36,land=[];
@@ -635,7 +725,12 @@ t5:{img:['img/head.jpg','center 30%',''],bg:'#1C1C21',c:'#F4F0E6',lab:'Gurgaon, 
  s:[['Reach me',['ishaan.jain2027@mastersunion.org','LinkedIn: ishaan-jain-b99033201']]],go:['mailto:ishaan.jain2027@mastersunion.org','Send an email']},
 t6:{img:['img/pepperfry.jpg','center 25%','Winning the Pepperfry Consumer Behaviour One Day Challenge.'],bg:'#1C1C21',c:'#F4F0E6',lab:'Masters\' Union, Gurgaon, 2026 to 2027',h:'MBA',lead:'PGP in Technology and Business Management, on a merit scholarship.',
  g:[['20 of 400+','merit scholars'],['1st','of 50 teams, Pepperfry'],['1 of 9','FoCoS Club core members']],
- s:[['What I have done so far',['Won the Pepperfry Consumer Behaviour challenge with a 180-day action plan built from audits of nine stores.','Organised Founder Offline and NUCLEUS for the FoCoS Club, with a Park+ founder\'s office speaker and a five-person industry panel.','Built OmniSpend AI, a spend tracker that reads bank alerts and sorts spending automatically.','Co-founded ORA Perfumes.']]],go:['https://omnispendtracker.lovable.app/','Open OmniSpend AI']},
+ s:[['What I have done so far',['Won the Pepperfry Consumer Behaviour challenge with a 180-day action plan built from audits of nine stores.','Organised Founder Offline and NUCLEUS for the FoCoS Club, with a Park+ founder\'s office speaker and a five-person industry panel.','Built Kharcha, a spend tracker that reads bank alerts and sorts spending automatically.','Co-founded ORA Perfumes.']]],go:['https://kharcha-spends-in.vercel.app/','Open Kharcha']},
+k1:{img:['img/kharcha-inbox.webp','left top','The Inbox: spends picked up from bank SMS and emails, waiting for a one-tap check.',1],bg:'#1E2240',c:'#ECEBF7',lab:'Side project, 2026, built with Claude Code',h:'Kharcha',lead:'A spend tracker for India. Bank SMS and alert emails are captured automatically, parsed for free and kept against a monthly budget.',
+ g:[['₹0','AI cost per alert'],['3','ways to capture spends'],['1 tap','to check and add one']],
+ s:[['Built with',['React','TypeScript','Supabase','Vercel','PWA']],
+ ['How it works',['Android SMS forwarders, iPhone Shortcuts and Gmail send bank alerts to Kharcha as they arrive.','Rules read UPI, card and bank alerts for the amount, merchant, date and method, so there are no per-message AI calls.','New spends land in an Inbox for a one-tap check, or go straight in with auto-add on.','It learns merchants: file Swiggy under Food &amp; Dining once and every later Swiggy alert follows.']],
+ ['What else it does',['A pace ribbon shows what you have spent against the budget, and where you should be by today.','Budgets overall and per category, and recurring expenses that post themselves.','CSV export, light and dark themes, and it installs on a phone home screen.']]],tagsFirst:true,go:['https://kharcha-spends-in.vercel.app/','Open Kharcha']},
 t7:{bg:'#1C1C21',c:'#F4F0E6',lab:'Skills, with proof',h:'Good at',lead:'What I do well, and where I have done it.',
  s:[['Category growth',['₹2 Cr+ from three new product lines at Linc in three quarters.']],['Key accounts',['23% of Kolkata dining GMV and 100% of target at Zomato.']],['Trade marketing',['Shelf space at Lulu, Carrefour, Jumbo and Public. 120+ dealer boards.']],['Go-to-market',['Four scents and eight SKUs to ₹2.5 lakh+ in eight weeks at ORA.']],['International business',['Worked across Linc\'s 50+ export markets from the Founder\'s Office. Sold into four European countries with Door Step Essentials.']],['D2C',['A Shopify store and pop-ups for ORA. Cross-border e-commerce from Kolkata.']],['Tools',['Microsoft 365, Google AI Studio, e-commerce operations, SEO.']]]}
 };
