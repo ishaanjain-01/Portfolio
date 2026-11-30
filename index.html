@@ -532,7 +532,7 @@ html.js .rv.seen{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) 
   <section aria-label="Things I've built">
     <article class="kh rv">
       <div class="kh-copy">
-        <div class="kh-meta"><span>Side project, 2026, built with Claude Code</span><span class="live"><i class="dot" aria-hidden="true"></i>Live</span></div>
+        <div class="kh-meta"><span class="live"><i class="dot" aria-hidden="true"></i>Live</span></div>
         <h3 class="kh-name"><svg class="kh-ic" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1E2240"/><path d="M136 176h240M136 240h240M176 176c96 0 120 64 0 64l144 136" fill="none" stroke="#B9AEF5" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="d">Kharcha</span></h3>
         <p class="kh-lead">A spend tracker for India. Bank SMS and alert emails log themselves, sorted by category and kept against a monthly budget.</p>
         <div class="stats kh-stats"><div><b>₹0</b><span>AI cost per alert, parsed by rules</span></div><div><b>3 ways in</b><span>Android SMS, iPhone Shortcuts, Gmail</span></div><div><b>1 tap</b><span>to check and add a spend</span></div><div><b>Learns</b><span>each merchant's category</span></div></div>
@@ -729,7 +729,7 @@ t5:{img:['img/head.jpg','center 30%',''],bg:'#1C1C21',c:'#F4F0E6',lab:'Gurgaon, 
 t6:{img:['img/pepperfry.jpg','center 25%','Winning the Pepperfry Consumer Behaviour One Day Challenge.'],bg:'#1C1C21',c:'#F4F0E6',lab:'Masters\' Union, Gurgaon, 2026 to 2027',h:'MBA',lead:'PGP in Technology and Business Management, on a merit scholarship.',
  g:[['20 of 400+','merit scholars'],['1st','of 50 teams, Pepperfry'],['1 of 9','FoCoS Club core members']],
  s:[['What I have done so far',['Won the Pepperfry Consumer Behaviour challenge with a 180-day action plan built from audits of nine stores.','Organised Founder Offline and NUCLEUS for the FoCoS Club, with a Park+ founder\'s office speaker and a five-person industry panel.','Built Kharcha, a spend tracker that reads bank alerts and sorts spending automatically.','Co-founded ORA Perfumes.']]],go:['https://kharcha-spends-in.vercel.app/','Open Kharcha']},
-k1:{img:['img/kharcha-inbox.webp','left top','The Inbox: spends picked up from bank SMS and emails, waiting for a one-tap check.',1],bg:'#1E2240',c:'#ECEBF7',lab:'Side project, 2026, built with Claude Code',h:'<span class="kh-ph">Kharcha</span>',lead:'A spend tracker for India. Bank SMS and alert emails are captured automatically, parsed for free and kept against a monthly budget.',
+k1:{img:['img/kharcha-inbox.webp','left top','The Inbox: spends picked up from bank SMS and emails, waiting for a one-tap check.',1],bg:'#1E2240',c:'#ECEBF7',lab:'',h:'<span class="kh-ph">Kharcha</span>',lead:'A spend tracker for India. Bank SMS and alert emails are captured automatically, parsed for free and kept against a monthly budget.',
  g:[['₹0','AI cost per alert'],['3','ways to capture spends'],['1 tap','to check and add one']],
  s:[['Built with',['React','TypeScript','Supabase','Vercel','PWA']],
  ['How it works',['Android SMS forwarders, iPhone Shortcuts and Gmail send bank alerts to Kharcha as they arrive.','Rules read UPI, card and bank alerts for the amount, merchant, date and method, so there are no per-message AI calls.','New spends land in an Inbox for a one-tap check, or go straight in with auto-add on.','It learns merchants: file Swiggy under Food &amp; Dining once and every later Swiggy alert follows.']],
@@ -741,7 +741,7 @@ const pop=$('pop'),pin=$('pin');let from=null;
 function openTile(t){const d=P[t.dataset.tile];from=t;
   pop.style.setProperty('--pb',d.bg);pop.style.setProperty('--pc',d.c);
   const r=t.getBoundingClientRect();pop.style.setProperty('--ox',(r.left+r.width/2-innerWidth/2)+'px');pop.style.setProperty('--oy',(r.top+r.height/2-innerHeight/2)+'px');
-  pop.classList.remove('photo');pin.innerHTML=(d.img?'<figure class="ph'+(d.img[3]?' wide':'')+'" style="--src:url('+d.img[0]+')"><img src="'+d.img[0]+'" alt="" style="object-position:'+d.img[1]+'"></figure>'+(d.img[2]?'<p class="cap">'+d.img[2]+'</p>':''):'')+'<p class="lab2">'+d.lab+'</p><h2 class="d" id="popt">'+d.h+'</h2><p class="lead">'+d.lead+'</p>'+
+  pop.classList.remove('photo');pin.innerHTML=(d.img?'<figure class="ph'+(d.img[3]?' wide':'')+'" style="--src:url('+d.img[0]+')"><img src="'+d.img[0]+'" alt="" style="object-position:'+d.img[1]+'"></figure>'+(d.img[2]?'<p class="cap">'+d.img[2]+'</p>':''):'')+(d.lab?'<p class="lab2">'+d.lab+'</p>':'')+'<h2 class="d" id="popt">'+d.h+'</h2><p class="lead">'+d.lead+'</p>'+
    (d.g?'<div class="grid">'+d.g.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>':'')+
    d.s.map((x,i)=>'<h4>'+x[0]+'</h4>'+(d.tagsFirst&&i===0?'<div class="tags">'+x[1].map(y=>'<span>'+y+'</span>').join('')+'</div>':'<ul>'+x[1].map(y=>'<li>'+y+'</li>').join('')+'</ul>')).join('')+
    (d.go?'<a class="go" href="'+d.go[0]+'"'+(d.go[0].startsWith('http')?' target="_blank" rel="noopener"':'')+'><span>'+d.go[1]+'</span></a>':'');
