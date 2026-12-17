@@ -49,7 +49,8 @@ nav a.txt:hover{color:var(--ink)}
 /* stage */
 #expo{position:relative;height:calc(100svh - 64px);min-height:620px;max-height:980px;overflow:hidden;background:#15171B}
 #expo canvas,#expo .poster{position:absolute;inset:0;width:100%;height:100%;display:block}
-#expo canvas{touch-action:none;cursor:pointer}
+#expo canvas{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#expo .pill.glass{backdrop-filter:none;background:rgba(10,11,14,.74)}
 #expo .poster{object-fit:cover;transition:opacity .8s ease}
 #expo.ready .poster{opacity:0;pointer-events:none}
 #expo.nogl .poster{opacity:1}
@@ -141,6 +142,7 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 /* brochure */
 .dlg{position:absolute;inset:0;background:rgba(6,7,9,.62);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column;gap:14px}
 .dlg>*{flex-shrink:0}
+.dlg .sm{display:none}
 .dlg .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;width:100%;margin:0 auto}
 .dlg .bar .mono{color:#E9E5DC}
 .dlg .nav2{display:flex;gap:8px}
@@ -214,6 +216,54 @@ section.band{padding:72px 0;border-top:1px solid var(--line)}
 @media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* phones */
+@media(max-width:720px){
+header{backdrop-filter:none;background:rgba(14,15,18,.97)}
+body:not(.door) #expo{height:calc(100svh - 120px);min-height:520px}
+body:not(.door) .snd{top:12px;right:12px;left:auto;transform:none;width:40px;height:40px}
+.top{left:12px;right:64px;top:12px}
+.top .pill{min-height:40px;padding:8px 14px;font-size:13px}
+.moving{top:14px;font-size:11px}
+.intro{padding:100px 16px max(28px,5svh)}
+.enter{padding:16px 46px;min-height:56px;font-size:16px}
+.dlg{position:fixed;inset:0;z-index:60;padding:0 0 calc(16px + env(safe-area-inset-bottom));gap:0;background:#0B0C0F}
+.dlg .bar{position:sticky;top:0;z-index:3;padding:10px 12px;background:rgba(11,12,15,.96);border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:nowrap}
+.dlg .bar .mono{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#9A968D}
+.dlg .nm{display:none}.dlg .sm{display:inline}
+.dlg .bar .pill{min-height:38px;padding:7px 12px;font-size:13px}
+.dlg .nav2{gap:6px;flex:none}
+.bro{border-radius:0;box-shadow:none;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.cover{padding:22px 18px 20px;gap:16px}
+.cover .big{font-size:40px}
+.page{padding:20px 16px 22px;gap:16px}
+.met b{font-size:19px}
+section.band{padding:52px 0}
+.head{margin-bottom:20px}
+.card .face{height:96px;padding:0 18px}
+.card .cbody{padding:14px 16px 16px}
+.card b{font-size:38px}
+.award{padding:18px 16px 16px}
+.recs{columns:1}
+.rec{padding:20px 18px 18px}
+.lb img{max-height:72svh}
+.rbox{padding:12px}.rbox article{padding:22px 18px 18px;max-height:88svh}
+}
+@media(max-width:520px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card .face{height:78px;padding:0 12px}
+.card .cbody{padding:12px 12px 14px;gap:4px}
+.card .mono{font-size:9.5px;letter-spacing:.1em;white-space:normal;line-height:1.5}
+.card b{font-size:30px;margin-top:2px}
+.card span.l{font-size:12.5px}
+.card .go{font-size:12px;margin-top:6px}
+.awards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.award{padding:14px 12px 14px;gap:4px}
+.award h3{font-size:20px}
+.award .ev{font-size:12.5px}.award .org{font-size:12px}
+.award .laurel{width:30px;height:30px}
+.award .proof{font-size:12px;gap:8px}.award .proof img{width:36px;height:36px}
+}
+body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -401,7 +451,7 @@ function visit(id) {
 }
 const enter = () => { if (api) api.enter(); else { st.stage = 'hall'; render(); } };
 const exit = () => { st.open = false; if (api) api.exit(); else { st.stage = 'entrance'; render(); } };
-const back = () => { st.open = false; if (api) api.back(); else { st.stage = 'hall'; render(); } };
+const back = () => { st.open = false; render(); if (api) api.back(); else { st.stage = 'hall'; render(); } };
 const step = (d) => visit(S[(idx(st.sel) + d + S.length) % S.length].id);
 
 const gfx = (s, sub) => {
@@ -467,9 +517,9 @@ function brochure() {
   const tog = isSchool ? `<div class="tog" role="group" aria-label="Choose a school" style="--tc:${s.primary}">${['dps', 'sxu'].map((k) => `<button type="button" data-sub="${k}" aria-pressed="${st.sub === k}">${esc(SUBS[k].label.toUpperCase())}</button>`).join('')}</div>` : '';
   return `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(s.word)} brochure">
   <div class="bar">
-    <button class="pill glass" type="button" data-act="back">← Back to the hall</button>
+    <button class="pill glass" type="button" data-act="back">← <span class="nm">Back to the hall</span><span class="sm">Hall</span></button>
     <span class="mono">BROCHURE · STALL ${esc(s.stallNo)} · ${i + 1} OF 6</span>
-    <div class="nav2"><button class="pill glass" type="button" data-act="prev" aria-label="Previous stall">← ${esc(S[(i + 5) % 6].word)}</button><button class="pill glass" type="button" data-act="next" aria-label="Next stall">${esc(S[(i + 1) % 6].word)} →</button></div>
+    <div class="nav2"><button class="pill glass" type="button" data-act="prev" aria-label="Previous stall: ${esc(S[(i + 5) % 6].word)}">← <span class="nm">${esc(S[(i + 5) % 6].word)}</span><span class="sm">Prev</span></button><button class="pill glass" type="button" data-act="next" aria-label="Next stall: ${esc(S[(i + 1) % 6].word)}"><span class="nm">${esc(S[(i + 1) % 6].word)}</span><span class="sm">Next</span> →</button></div>
   </div>
   <div class="bro">
     <div class="cover" style="background:${s.primary};color:${s.ink}">
@@ -512,7 +562,13 @@ function render() {
     <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}</div>`;
   if (st.open) h = brochure();
   ui.innerHTML = h;
-  $('#poster').src = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
+  const ps = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
+  if ($('#poster').getAttribute('src') !== ps) $('#poster').setAttribute('src', ps);
+  // phones: the brochure covers the screen, so lock the page and rest the 3D scene behind it
+  const full = st.open && matchMedia('(max-width:720px)').matches;
+  document.body.classList.toggle('lock', full);
+  if (api && api.setPaused) api.setPaused(full);
+  if (full) { const d = ui.querySelector('.dlg'); if (d) d.scrollTop = 0; }
   if (st.open && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
   else if (!st.open && wasOpen && S.some((b) => '#' + b.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
   wasOpen = st.open;
@@ -524,7 +580,7 @@ ui.addEventListener('click', (e) => {
   const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
   const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
-  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), contact: () => { st.open = false; if (api) api.back(); render(); } })[a.dataset.act]();
+  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
 });
 window.addEventListener('keydown', (e) => {
   const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.remove(); return; }
