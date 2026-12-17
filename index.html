@@ -123,7 +123,8 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 @media(max-width:720px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;left:12px;right:12px;bottom:12px}.chip{min-height:72px;padding:8px}.chip .lg{min-height:56px}.chip .wc{font-size:14px!important}.chip .mono{display:none}.hint{display:none}}
 
 /* brochure */
-.dlg{position:absolute;inset:0;background:rgba(6,7,9,.62);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.dlg{position:absolute;inset:0;background:rgba(6,7,9,.62);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column;gap:14px}
+.dlg>*{flex-shrink:0}
 .dlg .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;width:100%;margin:0 auto}
 .dlg .bar .mono{color:#E9E5DC}
 .dlg .nav2{display:flex;gap:8px}
@@ -163,24 +164,31 @@ section.band{padding:72px 0;border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .head h2{font-size:clamp(32px,4vw,46px)}
 .head p{margin:0;color:var(--mute);max-width:52ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .face{height:58px;padding:0 8px}.card b{font-size:20px}}
-.card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);transition:transform .2s ease,border-color .2s ease}
-.card:hover{transform:translateY(-3px);border-color:#3a3d44}
-.card .face{height:78px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 14px}
-.card .face .logo{background-position:center}
-.card .mono{color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card b{font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
-.card span.l{font-size:13px;color:#B5B1A8;line-height:1.4}
-.tl{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center}
-.row .n{font-size:14px;color:var(--mute)}
-.row .n b{display:block;color:var(--ink);font:600 16px 'Space Grotesk',sans-serif}
-.track{position:relative;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,#1b1d22 0 calc(100%/21 - 1px),#23262b calc(100%/21 - 1px) calc(100%/21))}
-.span{position:absolute;top:4px;bottom:4px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font:500 11px 'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden}
-.axis{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;color:var(--mute);font:500 11px 'JetBrains Mono',monospace}
-.axis div:last-child{display:flex;justify-content:space-between}
-@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;padding:0;border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;background:#111317;border:1px solid #23262c;color:var(--ink);font:inherit;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:#3a3d44;box-shadow:0 24px 40px rgba(0,0,0,.35)}
+.card .face{height:132px;display:flex;align-items:center;justify-content:center;padding:0 28px}
+.card .cbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,.06)}
+.card .mono{color:var(--mute);font-size:11px;letter-spacing:.16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card b{font:400 50px/1.05 'Instrument Serif',serif;letter-spacing:-.01em;margin-top:6px}
+.card span.l{font-size:14px;color:#A9A59C;line-height:1.45}
+.card .go{margin-top:10px;font-size:13px;font-weight:500;color:var(--gold);opacity:.0;transform:translateX(-4px);transition:opacity .25s ease,transform .25s ease}
+.card:hover .go,.card:focus-visible .go{opacity:1;transform:none}
+@media(hover:none){.card .go{opacity:1;transform:none}}
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.awards{grid-template-columns:minmax(0,1fr)}}
+.award{display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:18px;background:linear-gradient(180deg,#15171b,#101215);border:1px solid #23262c}
+.award .laurel{width:40px;height:40px;color:var(--gold);margin-bottom:4px}
+.award .laurel svg{width:100%;height:100%}
+.award .mono{color:var(--mute);font-size:11px;letter-spacing:.16em}
+.award h3{font:400 26px/1.15 'Instrument Serif',serif;letter-spacing:0;color:var(--ink)}
+.award .ev{margin:0;font-size:14px;font-weight:500;color:#D9D5CC}
+.award .org{margin:0;font-size:13px;color:var(--mute)}
+.award .proof{margin-top:auto;padding:0;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:zoom-in;color:var(--gold);font:500 13px Inter,sans-serif;padding-top:12px}
+.award .proof img{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #2c2f35}
 .contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
 .contact h2{font-size:clamp(40px,6vw,72px);letter-spacing:-.04em}
 .contact h2 em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--gold)}
@@ -199,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <a class="brand" href="#top"><span class="mark">IJ</span><span><b>Ishaan Jain</b><small>Brand, growth &amp; global expansion</small></span></a>
 <nav aria-label="Primary">
 <a class="txt" href="#exhibitors">Exhibitors</a>
-<a class="txt" href="#timeline">Timeline</a>
+<a class="txt" href="#recognition">Recognition</a>
 <a class="txt" href="#contact">Contact</a>
 <a class="txt" href="#resume">Résumé</a>
 <a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
@@ -211,8 +219,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
 <section id="expo" aria-label="The career expo">
-<img class="poster" id="poster" src="assets/entrance.jpg" alt="The entrance to Hall A at dusk">
-<canvas id="cv" aria-label="Interactive 3D exhibition: the entrance to Hall A, and six brand stalls inside" role="img"></canvas>
+<img class="poster" id="poster" src="assets/entrance-sunset.jpg" alt="The entrance to the career expo">
+<canvas id="cv" aria-label="Interactive 3D exhibition: the entrance to the career expo, and six brand stalls inside" role="img"></canvas>
 <span class="loading mono" id="loading">OPENING THE DOORS…</span>
 <div class="layer" id="ui"></div>
 <button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Turn hall sound on"></button>
@@ -227,15 +235,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="exhibitors">
 <div class="wrap">
-<div class="head"><h2>Exhibitor list · Hall A</h2><p>Six brands, one career. Pick a stall to walk straight to it and pick up its brochure.</p></div>
+<div class="head"><h2>The exhibitors</h2><p>Six brands, one career. Pick a stall to walk straight to it and pick up its brochure.</p></div>
 <div class="grid" id="dir"></div>
 </div>
 </section>
 
-<section class="band" id="timeline">
+<section class="band" id="recognition">
 <div class="wrap">
-<div class="head"><h2>Twenty-one years on the floor</h2><p>When each stall was open, from school in Kolkata to a fragrance brand in Gurgaon.</p></div>
-<div class="tl" id="tl"></div>
+<div class="head"><h2>Recognition</h2><p>Wins and selections along the way. Where there is a certificate or trophy, you can open it.</p></div>
+<div class="awards" id="awards"></div>
 </div>
 </section>
 
@@ -478,6 +486,7 @@ function brochure() {
 </div>`;
 }
 
+const doorPoster = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7.2 && h < 16.2 ? 'assets/entrance-day.jpg' : h >= 16.2 && h < 19.3 ? 'assets/entrance-sunset.jpg' : h >= 5.6 && h < 7.2 ? 'assets/entrance-sunset.jpg' : 'assets/entrance-night.jpg'; };
 function render() {
   const s = S[idx(st.sel)];
   let h = '';
@@ -490,14 +499,15 @@ function render() {
     <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}</div>`;
   if (st.open) h = brochure();
   ui.innerHTML = h;
-  $('#poster').src = st.stage === 'entrance' || st.stage === 'entering' ? 'assets/entrance.jpg' : 'assets/hall.jpg';
+  $('#poster').src = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
   if (st.open && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
   else if (!st.open && wasOpen && S.some((b) => '#' + b.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
   wasOpen = st.open;
 }
 
+function openZoom(src, cap) { const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Enlarged photo'); lb.innerHTML = `<img src="${src}" alt=""><p></p><button class="pill glass" type="button">Close</button>`; lb.querySelector('p').textContent = cap || ''; lb.addEventListener('click', () => lb.remove()); document.body.appendChild(lb); lb.querySelector('button').focus(); }
 ui.addEventListener('click', (e) => {
-  const zm = e.target.closest('[data-zoom]'); if (zm) { const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Enlarged photo'); lb.innerHTML = `<img src="${zm.dataset.zoom}" alt=""><p></p><button class="pill glass" type="button">Close</button>`; lb.querySelector('p').textContent = zm.dataset.cap; lb.addEventListener('click', () => lb.remove()); document.body.appendChild(lb); lb.querySelector('button').focus(); return; }
+  const zm = e.target.closest('[data-zoom]'); if (zm) { openZoom(zm.dataset.zoom, zm.dataset.cap); return; }
   const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
   const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -514,12 +524,22 @@ const cvMode = () => { const on = location.hash === '#resume'; document.body.cla
 const fromHash = () => { const id = location.hash.slice(1); if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
 window.addEventListener('hashchange', fromHash);
 
-$('#dir').innerHTML = S.map((b) => `<button class="card" type="button" data-go="${b.id}" aria-label="Visit the ${esc(b.word)} stall"><div class="face" style="background:${b.primary};color:${b.ink}">${mark(b, 5200, 56, 20)}</div><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><b>${esc(b.metric)}</b><span class="l">${esc(b.metricLabel)}</span></button>`).join('');
+$('#dir').innerHTML = S.map((b) => `<button class="card" type="button" data-go="${b.id}" aria-label="Visit the ${esc(b.word)} stall"><div class="face" style="background:${b.primary};color:${b.ink}">${mark(b, 7600, 72, 24)}</div><div class="cbody"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><b>${esc(b.metric)}</b><span class="l">${esc(b.metricLabel)}</span><span class="go">Visit the stall <span aria-hidden="true">→</span></span></div></button>`).join('');
 $('#dir').addEventListener('click', (e) => { const c = e.target.closest('[data-go]'); if (!c) return; expo.scrollIntoView({ behavior: 'smooth' }); visit(c.dataset.go); });
+const AWARDS = [
+  { t: 'Winner', e: 'Consumer Behaviour One Day Challenge', o: 'Masters’ Union × Pepperfry', y: '2026', img: 'assets/cert-pepperfry-odc.jpg', cap: 'Certificate: Winner, Consumer Behaviour One Day Challenge' },
+  { t: 'Merit scholar', e: 'One of 20 picked from a cohort of 400+', o: 'Masters’ Union', y: '2026' },
+  { t: 'First full-time offer', e: 'The first given to a Kolkata dining intern', o: 'Zomato (Eternal Ltd.)', y: '2023' },
+  { t: 'Top 10 of 500+ teams', e: 'SRCC Business Conclave', o: 'Shri Ram College of Commerce', y: '2023' },
+  { t: 'Winner, Finance', e: 'Managedia 2022', o: 'iLEAD, Kolkata', y: '2022', img: 'assets/trophy-managedia-finance.jpg', cap: 'Managedia 2022 · Finance · Winner (trophy)' },
+  { t: 'Winner, Finance · Runner-up, Rebranding', e: 'UMANG 2022', o: 'The Bhawanipur Education Society College', y: '2022' },
+  { t: 'Runner-up, Finesse', e: 'XMC 2022', o: 'St. Xavier’s College, Kolkata', y: '2022', img: 'assets/cert-xmc22.jpg', cap: 'XMC 2022 · Finesse · 2nd position' },
+  { t: 'Winner, Best Out of Waste', e: 'BONFIRE’22', o: 'The Bhawanipur Education Society College', y: '2022', img: 'assets/cert-bonfire22.jpg', cap: 'BONFIRE’22 · Best Out of Waste · 1st' }
+];
+const LAUREL = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 40c-7-4-10-12-8-21"/><path d="M31 40c7-4 10-12 8-21"/><path d="M12 33c-3 0-5-2-6-4 3-1 5 0 6 4z"/><path d="M10 26c-3-1-4-3-4-5 3 0 4 2 4 5z"/><path d="M10 19c-2-2-2-4-1-6 2 1 3 3 1 6z"/><path d="M36 33c3 0 5-2 6-4-3-1-5 0-6 4z"/><path d="M38 26c3-1 4-3 4-5-3 0-4 2-4 5z"/><path d="M38 19c2-2 2-4 1-6-2 1-3 3-1 6z"/><path d="M24 12l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5-3.6-3.5 5-.7z"/></g></svg>';
+$('#awards').innerHTML = AWARDS.map((a) => `<article class="award"><div class="laurel">${LAUREL}</div><span class="mono">${esc(a.y)}</span><h3>${esc(a.t)}</h3><p class="ev">${esc(a.e)}</p><p class="org">${esc(a.o)}</p>${a.img ? `<button type="button" class="proof" data-zoom="${a.img}" data-cap="${esc(a.cap)}"><img src="${a.img}" alt="" loading="lazy"><span>View the proof</span></button>` : ''}</article>`).join('');
+$('#awards').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, z.dataset.cap); });
 
-const Y0 = 2005, Y1 = 2026.99;
-const span = { school: [2005, 2023.4], dse: [2020.25, 2023.2], zomato: [2023.45, 2025.2], linc: [2025.2, 2026.5], mu: [2026.4, 2026.99], ora: [2026.5, 2026.75] };
-$('#tl').innerHTML = S.map((b) => { const [a, z] = span[b.id]; const w = Math.max(1.6, ((z - a) / (Y1 - Y0)) * 100), l = Math.min(100 - w, ((a - Y0) / (Y1 - Y0)) * 100), dark = b.id === 'mu' || b.id === 'ora'; return `<div class="row"><div class="n"><b>${esc(b.word)}</b>${esc(b.roles[0].t.split(',')[0])}</div><div class="track"><span class="span" style="left:${l}%;width:${w}%;background:${dark ? b.accent : b.primary};color:${dark ? b.primary : b.ink}" title="${esc(b.years)}">${w > 16 ? esc(b.years) : ''}</span></div></div>`; }).join('') + `<div class="axis"><div></div><div><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2026</span></div></div>`;
 
 $('#copy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText($('#addr').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy above'; } setTimeout(() => { e.target.textContent = 'Copy address'; }, 2200); });
 
