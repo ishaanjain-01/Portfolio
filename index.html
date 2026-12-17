@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishaan Jain · The Career Expo</title>
+<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ishaan Jain · The Career Expo">
+<meta property="og:description" content="Brand, growth and global expansion. Walk into a 3D career expo: six stalls, from DPS and St. Xavier's to Zomato, Linc, Masters' Union and ORA.">
+<meta property="og:image" content="https://ishaan-jain-career-expo.vercel.app/assets/thumb.jpg">
+<meta property="og:url" content="https://ishaan-jain-career-expo.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3C677'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230E0F12'%3EIJ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Ishaan Jain: brand, growth and global expansion. An interactive 3D career expo with six stalls (DPS and St. Xavier's, Door Step Essentials, Zomato, Linc, Masters' Union and ORA), plus a one-page résumé view.">
+<meta name="claude:search" content="A personal portfolio set as an interactive 3D exhibition hall. Visitors start at the hall entrance at dusk, walk in, and visit six branded stalls, each handing out a brochure on one chapter of a career in brand, growth and global expansion. Dark, cinematic and realistic, like a trade-show or expo floor, with an exhibitor list, a career timeline and contact details below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0F12;--panel:#17191D;--line:#26282D;--ink:#F1EFEA;--mute:#A9A59C;--gold:#F3C677}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;margin:0;line-height:1.05;letter-spacing:-.02em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid rgba(241,239,234,.25);background:none;cursor:pointer}
+.pill.solid{background:var(--gold);color:#0E0F12;border-color:var(--gold);font-weight:600}
+.pill.glass{background:rgba(10,11,14,.62);backdrop-filter:blur(6px)}
+.pill:hover{border-color:rgba(241,239,234,.6)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:#0E0F12;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif}
+.brand b{display:block;font:600 17px 'Space Grotesk',sans-serif}
+.brand small{display:block;font-size:12px;color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a.txt{padding:10px 12px;text-decoration:none;font-size:14px;color:var(--mute)}
+nav a.txt:hover{color:var(--ink)}
+@media(max-width:720px){nav a.txt{display:none}}
+@media(max-width:520px){nav a.pill:not(.solid){display:none}.brand small{display:none}header .wrap{flex-wrap:nowrap}}
+
+/* stage */
+#expo{position:relative;height:calc(100svh - 64px);min-height:620px;max-height:980px;overflow:hidden;background:#15171B}
+#expo canvas,#expo .poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+#expo canvas{touch-action:none;cursor:pointer}
+#expo .poster{object-fit:cover;transition:opacity .8s ease}
+#expo.ready .poster{opacity:0;pointer-events:none}
+#expo.nogl .poster{opacity:1}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer>*{pointer-events:auto}
+.loading{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:rgba(10,11,14,.66);padding:9px 14px;border-radius:999px;color:#E9E5DC}
+#expo.ready .loading,#expo.nogl .loading{display:none}
+.intro{position:absolute;left:0;right:0;bottom:0;padding:120px 20px max(48px,7vh);background:linear-gradient(to top,rgba(8,9,12,.75),rgba(8,9,12,0));display:flex;justify-content:center;pointer-events:none}
+.enter{pointer-events:auto;min-height:62px;padding:18px 56px;border-radius:999px;border:none;background:var(--gold);color:#0E0F12;font:600 18px 'Space Grotesk',sans-serif;letter-spacing:.32em;text-indent:.32em;cursor:pointer;box-shadow:0 0 0 0 rgba(243,198,119,.55);animation:glow 2.4s ease-in-out infinite;transition:transform .2s ease}
+.enter:hover{transform:translateY(-2px)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(243,198,119,.5)}50%{box-shadow:0 0 0 14px rgba(243,198,119,0)}}
+.skip{pointer-events:auto;color:#E9E5DC;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px;min-height:44px;display:inline-flex;align-items:center}
+.intro{flex-direction:column;align-items:center;gap:6px}
+.snd{position:absolute;right:20px;bottom:20px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,239,234,.3);background:rgba(10,11,14,.62);color:#F1EFEA;display:grid;place-items:center;cursor:pointer}
+.snd svg{width:20px;height:20px}
+body:not(.door) .snd{bottom:auto;top:20px;right:auto;left:50%;transform:translateX(-50%)}
+#resume{display:none;padding:40px 0 72px}
+body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not(#contact){display:none}
+.paper{background:#FBF9F4;color:#1A1A1A;border-radius:16px;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:26px;max-width:960px;margin:0 auto}
+.paper h1{font-size:clamp(34px,5vw,48px);color:#111}
+.paper .sub{color:#5C5850;font-size:16px;margin:0}
+.paper .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paper .row2 a{color:#0E0F12}
+.paper h2{font-size:14px;font-family:'JetBrains Mono',monospace;letter-spacing:.14em;font-weight:500;color:#5C5850;border-bottom:1px solid #E1DACC;padding-bottom:8px}
+.job{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:8px 22px;padding:14px 0;border-bottom:1px solid #EEE8DC}
+.job:last-child{border-bottom:0}
+.job .when{font:500 12px 'JetBrains Mono',monospace;color:#8A857B;padding-top:4px}
+.job h3{font-size:19px;margin:0 0 2px}
+.job .org{font-size:14px;color:#5C5850;margin:0 0 8px}
+.job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;line-height:1.5;color:#2A2824}
+.job .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.job .nums span{font-size:12px;padding:4px 10px;border-radius:999px;background:#EFE9DD;color:#2A2824}
+.job .nums b{font-family:'Space Grotesk',sans-serif}
+.cvbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:960px;margin:0 auto 16px}
+.look{padding:14px 16px;border-radius:12px;background:#0E0F12;color:#F1EFEA;font-size:15px}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.gal figure{margin:0}
+.gal button{width:100%;display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;background:#F4F0E7;border:0;cursor:zoom-in;text-align:left;color:#2A2824;font:13px/1.45 Inter,sans-serif}
+.gal img{width:96px;height:96px;flex:none;object-fit:cover;object-position:50% 30%;border-radius:8px;display:block}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,7,9,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.lb img{max-width:min(1100px,100%);max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lb p{color:#E9E5DC;margin:0;font-size:14px;text-align:center}
+.quote{padding:14px 16px;border-radius:12px;background:#F4F0E7;border-left:4px solid var(--q);font-size:14px;line-height:1.55;color:#2A2824}
+.quote cite{display:block;margin-top:6px;font:500 12px Inter,sans-serif;font-style:normal;color:#5C5850}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.qs blockquote{margin:0;padding:24px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.qs p{margin:0;font:400 22px/1.4 'Instrument Serif',serif;color:var(--ink)}
+.qs cite{font-style:normal;font-size:13px;color:var(--mute)}
+.qs cite b{display:block;color:var(--ink);font:600 15px 'Space Grotesk',sans-serif}
+.story{display:flex;flex-direction:column;gap:6px}
+.story div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 11px;border-radius:10px;background:#EFE9DD;font-size:13px;line-height:1.5}
+.story b{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em}
+@media(max-width:600px){.story div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.head-shot{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+body.door{overflow:hidden}body.door header,body.door section.band,body.door footer{display:none}body.door #expo{height:100svh;max-height:none}
+.moving{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:rgba(10,11,14,.66);padding:9px 14px;border-radius:999px;color:#E9E5DC;pointer-events:none}
+.top{position:absolute;left:20px;right:20px;top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pointer-events:none}
+.top>*{pointer-events:auto}
+.hint{background:rgba(10,11,14,.62);padding:12px 14px;border-radius:999px;color:#D5D1C8}
+.chips{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.chip{min-height:96px;padding:10px 12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:6px;transition:transform .2s ease,box-shadow .2s ease}
+.chip .lg{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px}
+.wc{justify-content:center;text-align:center;flex-wrap:nowrap}
+.wc>span:last-child{max-width:9em}
+.chip:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.chip .mono{font-size:10px;opacity:.78;text-align:center}
+.logo{display:block;width:100%;background:left center/contain no-repeat}
+.word{display:inline-flex;align-items:center;gap:.35em;line-height:1.05}
+.crest{flex:none;width:1.3em;height:1.6em;background:center/contain no-repeat}
+@media(max-width:720px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;left:12px;right:12px;bottom:12px}.chip{min-height:72px;padding:8px}.chip .lg{min-height:56px}.chip .wc{font-size:14px!important}.chip .mono{display:none}.hint{display:none}}
+
+/* brochure */
+.dlg{position:absolute;inset:0;background:rgba(6,7,9,.62);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.dlg .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;width:100%;margin:0 auto}
+.dlg .bar .mono{color:#E9E5DC}
+.dlg .nav2{display:flex;gap:8px}
+.bro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);max-width:1180px;width:100%;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:unfold .6s cubic-bezier(.2,.8,.2,1) both}
+.cover{padding:28px 28px 26px;display:flex;flex-direction:column;gap:20px}
+.cover .lbl,.page .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em}
+.cover .tag{font-size:16px;line-height:1.5;opacity:.92;margin:0}
+.cover .big{font:600 60px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+.tog{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);align-self:flex-start}
+.tog button{min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 13px Inter,sans-serif;letter-spacing:.04em}
+.tog button[aria-pressed=true]{background:#fff;color:var(--tc)}
+.page{background:#FBF9F4;color:#1A1A1A;padding:26px 30px 24px;display:flex;flex-direction:column;gap:18px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.role{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #E7E2D7}
+.role b{font:600 16px/1.25 'Space Grotesk',sans-serif}
+.role span{font-size:13px;color:#5C5850}
+.role i{font:500 11px 'JetBrains Mono',monospace;color:#8A857B;font-style:normal}
+.scard{margin-top:auto}.gfx.inpage{margin-top:0;background:#fff;border:1px solid #E7E2D7;box-shadow:none}
+.gfx{margin-top:auto;padding:16px 18px;border-radius:14px;background:#FBF9F4;color:#1A1A1A;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.gfx svg{display:block;width:100%;height:auto}
+.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.met{border-radius:12px;padding:11px 13px;border:1px solid #E7E2D7;display:flex;flex-direction:column;gap:3px;background:#F4F0E7}
+.met b{font:600 22px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.met span{font-size:12px;line-height:1.35;color:#5C5850}
+.pts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.pts li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;color:#2A2824}
+.pts li::before{content:'';flex:none;width:7px;height:7px;border-radius:2px;margin-top:7px;background:var(--dot)}
+.foot{padding-top:14px;border-top:1px solid #E7E2D7;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#5C5850}
+.foot a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600}
+@keyframes unfold{from{opacity:0;transform:perspective(1400px) rotateY(-10deg) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:860px){.bro{grid-template-columns:minmax(0,1fr)}.mets{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:minmax(0,1fr)}.cover .big{font-size:46px}.dlg{padding:10px}.page{padding:20px 18px}}
+
+/* sections */
+section.band{padding:72px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(32px,4vw,46px)}
+.head p{margin:0;color:var(--mute);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .face{height:58px;padding:0 8px}.card b{font-size:20px}}
+.card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);border-color:#3a3d44}
+.card .face{height:78px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 14px}
+.card .face .logo{background-position:center}
+.card .mono{color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card b{font:600 24px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.card span.l{font-size:13px;color:#B5B1A8;line-height:1.4}
+.tl{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center}
+.row .n{font-size:14px;color:var(--mute)}
+.row .n b{display:block;color:var(--ink);font:600 16px 'Space Grotesk',sans-serif}
+.track{position:relative;height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,#1b1d22 0 calc(100%/21 - 1px),#23262b calc(100%/21 - 1px) calc(100%/21))}
+.span{position:absolute;top:4px;bottom:4px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font:500 11px 'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden}
+.axis{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;color:var(--mute);font:500 11px 'JetBrains Mono',monospace}
+.axis div:last-child{display:flex;justify-content:space-between}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,72px);letter-spacing:-.04em}
+.contact h2 em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--gold)}
+.contact .box{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.contact .addr{font:500 15px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.contact .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="door">
+<header>
+<div class="wrap">
+<a class="brand" href="#top"><span class="mark">IJ</span><span><b>Ishaan Jain</b><small>Brand, growth &amp; global expansion</small></span></a>
+<nav aria-label="Primary">
+<a class="txt" href="#exhibitors">Exhibitors</a>
+<a class="txt" href="#timeline">Timeline</a>
+<a class="txt" href="#contact">Contact</a>
+<a class="txt" href="#resume">Résumé</a>
+<a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
+<a class="pill" href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a>
+<a class="pill solid" href="#contact">Book a meeting</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section id="expo" aria-label="The career expo">
+<img class="poster" id="poster" src="assets/entrance.jpg" alt="The entrance to Hall A at dusk">
+<canvas id="cv" aria-label="Interactive 3D exhibition: the entrance to Hall A, and six brand stalls inside" role="img"></canvas>
+<span class="loading mono" id="loading">OPENING THE DOORS…</span>
+<div class="layer" id="ui"></div>
+<button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Turn hall sound on"></button>
+</section>
+
+<section id="resume" aria-label="Résumé">
+<div class="wrap">
+<div class="cvbar"><a class="pill glass" href="#top">← Take the 3D tour</a><a class="pill solid pdf" hidden target="_blank" rel="noopener">Résumé PDF</a></div>
+<article class="paper" id="paper"></article>
+</div>
+</section>
+
+<section class="band" id="exhibitors">
+<div class="wrap">
+<div class="head"><h2>Exhibitor list · Hall A</h2><p>Six brands, one career. Pick a stall to walk straight to it and pick up its brochure.</p></div>
+<div class="grid" id="dir"></div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<div class="head"><h2>Twenty-one years on the floor</h2><p>When each stall was open, from school in Kolkata to a fragrance brand in Gurgaon.</p></div>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<div class="head"><h2>In their words</h2><p>From letters of recommendation written by my professors at St. Xavier’s University, Kolkata.</p></div>
+<div class="qs">
+<blockquote><p>“He has the depth of understanding concepts and can put theory into practice.”</p><cite><b>Dr. Vivek Kumar Verma</b>Assistant Professor, Faculty of Commerce and Management, St. Xavier’s University, Kolkata</cite></blockquote>
+<blockquote><p>“Ishaan would bring his unique optimism, skill, and passion along with his creativity into your class and your Institution as a whole.”</p><cite><b>Dr. Monalika Dey</b>Assistant Professor and Secretary, Board of Studies for B.M.S., St. Xavier’s University, Kolkata</cite></blockquote>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact">
+<div class="wrap contact">
+<h2>Book a meeting <em>at my stall.</em></h2>
+<div class="box">
+<img class="head-shot" id="shot" alt="Ishaan Jain" hidden>
+<span class="mono" style="color:var(--mute)">EMAIL</span>
+<span class="addr" id="addr">ishaan.jain2027@mastersunion.org</span>
+<div class="acts">
+<a class="pill solid" href="mailto:ishaan.jain2027@mastersunion.org">Email me</a>
+<button class="pill" type="button" id="copy">Copy address</button>
+<a class="pill" href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a>
+<a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
+</div>
+<p class="look" id="look" hidden></p>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Ishaan Jain · Gurgaon</span><span>The Career Expo · live 3D, built in Three.js</span></div></footer>
+
+<script>
+{
+const S = [
+  { id: 'school', mark: 'assets/logo-sxuk-crest.png', dpsLogo: 'assets/logo-dps-white.png', sxuLogo: 'assets/logo-sxuk-white.png', stallNo: 'A01', years: '2005 – 2023', word: "DPS · Xavier's", font: 'Playfair Display', weight: 700, primary: '#0F2A5C', ink: '#FFFFFF', accent: '#C9A227', wall: '#E9E4D8', carpet: '#1A2F55',
+    metric: '5', metricLabel: 'national case podiums', tagline: 'Schooling at DPS Megacity, B.Com (Hons) at St. Xavier’s University', place: 'Kolkata',
+    roles: [
+      { t: 'St. Xavier’s University, Kolkata', s: 'B.Com (Hons) · CGPA 7.85 / 10', d: '2020 – 2023' },
+      { t: 'Delhi Public School, Megacity', s: 'ISC XII 90.5% · ICSE X 91.6% (100/100 in Commerce)', d: '2005 – 2020' }
+    ],
+    metrics: [{ v: '₹10L+', k: 'sponsorship raised as XCMS Treasurer' }, { v: '5,000+', k: 'people fed in 5 Leo Club food drives' }, { v: '4k+', k: 'footfall across 4 events' }, { v: 'Top 10', k: 'of 500+, SRCC Business Conclave' }],
+    points: [
+      'Treasurer of XCMS (1 of 200): raised ₹10L+ from Linc Pens, Zink London and Plum; ran 4 events for 4k+ visitors with a 200+ team',
+      '1st in Finance and 2nd in Rebranding at UMANG 2022; 1st in Finance at Managedia 2022; 2nd in Finesse at XMC 2022',
+      'Top 10 of 500+ teams at the SRCC Business Conclave 2023',
+      'President, Leo Club (2021–22): fed 5,000+ people across 5 food drives with 20+ volunteers',
+      'At DPS: Interact Club Captain, and Director (1 of 8) of the Megabizzwq 2019 business quiz'
+    ] },
+  { id: 'dse', stallNo: 'A02', years: '2020 – 2023', word: 'Door Step Essentials', font: 'Space Grotesk', weight: 600, primary: '#1D4E89', ink: '#FFFFFF', accent: '#E2B77E', wall: '#F2ECE2', carpet: '#2D3B4E',
+    metric: '₹35L+', metricLabel: 'cross-border revenue', tagline: 'A bootstrapped cross-border e-commerce venture into four EU markets', place: 'Kolkata → Europe',
+    roles: [{ t: 'Founder, Door Step Essentials EU', s: 'Cross-border e-commerce, run alongside college', d: "APR'20 – MAR'23" }],
+    metrics: [{ v: '₹35L+', k: 'revenue, fully bootstrapped' }, { v: '4', k: 'markets: Germany, France, Italy, UK' }, { v: '3 yrs', k: 'built and run during a B.Com' }, { v: '0', k: 'outside funding' }],
+    points: [
+      'Started in April 2020 and scaled a cross-border e-commerce business from Kolkata into Europe',
+      'Generated ₹35L+ in revenue across Germany, France, Italy and the United Kingdom',
+      'Ran it bootstrapped, end to end: sourcing, listings, pricing and fulfilment',
+      'Built it while studying full time at St. Xavier’s University'
+    ] },
+  { id: 'zomato', logo: 'assets/logo-zomato-white.png', logoRatio: 5.04, stallNo: 'A03', years: '2023 – 2025', word: 'zomato', font: 'Poppins', weight: 800, italic: true, primary: '#E23744', ink: '#FFFFFF', accent: '#FFD7DB', wall: '#FFFFFF', carpet: '#5A1820',
+    metric: '23%', metricLabel: 'of Kolkata Dining GMV', tagline: 'Key Accounts Manager, Dining Out · Eternal Ltd.', place: 'Kolkata',
+    roles: [
+      { t: 'Key Accounts Manager, Dining Out', s: 'Eternal Ltd. (Zomato)', d: "SEP'23 – MAR'25" },
+      { t: 'Dining Out Intern', s: 'Eternal Ltd. (Zomato)', d: "JUN – SEP'23" }
+    ],
+    metrics: [{ v: '23%', k: 'of Kolkata Dining GMV managed' }, { v: '20%', k: 'of Dining Ads revenue, highest in the city' }, { v: '7–10×', k: 'average ROAS on ad campaigns' }, { v: '1 of 12', k: 'to hit 100% of target' }],
+    points: [
+      'Led the 2024 Gold Dining Carnival in Kolkata with 300+ partner restaurants',
+      'Lifted partner revenue 10× for Just Baked (50+ outlets) and 10 Downing Street',
+      'Kept 90%+ of key accounts year on year',
+      'As an intern, onboarded 100+ restaurants to Zomato Pay, a record',
+      'Earned the first full-time offer given to a Kolkata dining intern'
+    ] },
+  { id: 'linc', logo: 'assets/logo-linc-white.png', logoRatio: 3.73, stallNo: 'B01', years: '2025 – 2026', word: 'Linc', font: 'Poppins', weight: 700, primary: '#0255A6', ink: '#FFFFFF', accent: '#F8D855', wall: '#F4F6FA', carpet: '#14264A',
+    metric: '₹2 Cr+', metricLabel: 'new revenue in 3 quarters', tagline: 'Deputy Manager, Product Growth & Global Expansion', place: 'Kolkata',
+    roles: [{ t: 'Deputy Manager, Product Growth & Global Expansion', s: 'Linc Limited', d: "MAR'25 – JUN'26" }],
+    metrics: [{ v: '₹2 Cr+', k: 'new revenue in 3 quarters' }, { v: '50+', k: 'countries' }, { v: '₹35L', k: 'saved on exhibitions, 3 continents' }, { v: '10,000+', k: 'footfall at each of 3 expos' }],
+    points: [
+      'Launched Pentonic Pastel, Pentonic CLR and the Dust Free Eraser across APAC, MEA, Europe and LATAM',
+      'Won shelf space at Jumbo and Public (Greece) and Lulu and Carrefour (UAE)',
+      'Built custom packaging for UAE, Greece, Lebanon and Yemen; ran ATL, BTL and digital campaigns in 5 countries',
+      'Ran 3 expos with 100+ leads each; put up 120+ dealer boards in Jakarta and Oman',
+      "Designed the '50 Years of Linc' campaign; set up the lincpentonic.id and pentonicgreece channels"
+    ] },
+  { id: 'mu', logo: 'assets/logo-mu-white.png', logoRatio: 4.94, stallNo: 'B02', years: '2026 – now', word: "Masters' Union", font: 'Instrument Serif', weight: 400, primary: '#0A0A0A', ink: '#FFFFFF', accent: '#E8E1D3', wall: '#0A0A0A', carpet: '#1E1E1E',
+    metric: '20/400+', metricLabel: 'merit scholarship', tagline: 'PGP in Technology & Business Management, Gurgaon', place: 'Gurgaon',
+    roles: [{ t: 'PGP, Technology & Business Management', s: "Masters' Union, Gurgaon", d: '2026 – present' }],
+    metrics: [{ v: '20/400+', k: 'merit scholars in the cohort' }, { v: '1 of 9', k: 'FoCoS Club core committee' }, { v: 'Winner', k: 'Pepperfry One Day Challenge, 1 of 50 teams' }, { v: '5', k: 'experts on the NUCLEUS panel' }],
+    points: [
+      'Merit scholar: one of 20 picked from a cohort of 400+',
+      'Core committee of the Founder’s Office & Chief of Staff (FoCoS) Club, 1 of 9',
+      'Organised Founder Offline and NUCLEUS, with a Park+ speaker and a panel of 5 experts',
+      'Won the Pepperfry Consumer Behaviour One Day Challenge (1 of 50 teams) with a business diagnosis and an RCA-based 180-day action plan'
+    ] },
+  { id: 'ora', logo: 'assets/logo-ora-light.png', logoRatio: 0.92, stallNo: 'B03', years: '2026', word: 'ORA', font: 'Instrument Serif', weight: 400, primary: '#2A1A10', ink: '#F3E6CC', accent: '#D7B46A', wall: '#F3EBDD', carpet: '#3A2618',
+    metric: '₹2.5L+', metricLabel: 'revenue in 8 weeks', tagline: 'Premium gourmand fragrances, made in-house', place: 'Gurgaon',
+    roles: [{ t: 'Co-Founder, ORA Perfumes', s: 'D2C fragrance brand, built alongside the MBA', d: "JUL – SEP'26" }],
+    metrics: [{ v: '₹2.5L+', k: 'revenue in 8 weeks, from zero' }, { v: '4 · 8', k: 'scents · SKUs' }, { v: '25%+', k: 'perfume oil concentration' }, { v: '100%', k: 'in-house manufacturing and QC' }],
+    points: [
+      'Took a bootstrapped fragrance brand from zero to ₹2.5L+ in revenue in 8 weeks',
+      'Built a range of 4 scents across 8 SKUs at 25%+ oil concentration',
+      'Kept manufacturing and quality control fully in-house',
+      'Sold through Shopify and pop-up retail, owning the full acquisition and conversion funnel'
+    ] }
+];
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const expo = $('#expo'), ui = $('#ui');
+const SUBS = {
+  dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: '2005 – 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity · ICSE and ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
+    roles: [{ t: 'ISC (Class XII)', s: '90.5% overall', d: 'Class XII' }, { t: 'ICSE (Class X)', s: '91.6% overall · 100/100 in Commerce', d: 'Class X' }],
+    metrics: [{ v: '90.5%', k: 'ISC Class XII, overall' }, { v: '100/100', k: 'Commerce, ICSE Class X' }, { v: '91.6%', k: 'ICSE Class X, overall' }, { v: '1 of 8', k: 'Directors, Megabizzwq 2019' }],
+    points: ['Interact Club Captain', 'Director (1 of 8) of the Megabizzwq 2019 business quiz', 'A perfect 100/100 in Commerce in the ICSE board exams', 'Fifteen years at DPS Megacity, Kolkata'] },
+  sxu: { label: "St. Xavier's", logo: 'assets/logo-sxuk-white.png', logoRatio: 3.41, coverH: '92px', word: "St. Xavier's", years: '2020 – 2023', place: 'Kolkata', tagline: 'B.Com (Hons), St. Xavier’s University, Kolkata', metric: '5', metricLabel: 'national case podiums', gfxTitle: 'Case competitions',
+    roles: [{ t: 'B.Com (Hons)', s: 'St. Xavier’s University · CGPA 7.85 / 10', d: '2020 – 2023' }, { t: 'Treasurer, XCMS', s: '1 of 200 · ran a 200+ member team', d: 'College society' }, { t: 'President, Leo Club', s: '20+ volunteers, 5 food drives', d: '2021 – 22' }],
+    metrics: [{ v: '₹10L+', k: 'sponsorship raised as XCMS Treasurer' }, { v: '5,000+', k: 'people fed in 5 Leo Club food drives' }, { v: '4k+', k: 'footfall across 4 XCMS events' }, { v: 'Top 10', k: 'of 500+, SRCC Business Conclave' }],
+    points: ['Treasurer of XCMS (1 of 200): raised ₹10L+ from Linc Pens, Zink London and Plum', 'Ran 4 events for 4k+ visitors with a 200+ member team', '1st in Finance and 2nd in Rebranding at UMANG 2022; 1st in Finance at Managedia 2022; 2nd in Finesse at XMC 2022', 'Top 10 of 500+ teams at the SRCC Business Conclave 2023', '1st in Best Out of Waste at BONFIRE\'22, the inter-college management fest of The Bhawanipur Education Society College', 'President, Leo Club (2021–22): fed 5,000+ people across 5 food drives'] }
+};
+const GT = { dse: 'Route map', zomato: 'Kolkata Dining Out', linc: 'Global footprint', mu: 'The cohort', ora: 'Range and launch' };
+const st = { stage: 'entrance', sel: null, open: false, sub: 'dps' };
+let api = null, pending = null, wasOpen = false;
+
+const sq = (s) => (s.logoRatio || 3) < 2;
+const wordCss = (s) => `font-family:'${s.font}',serif;font-weight:${s.weight};font-style:${s.italic ? 'italic' : 'normal'};letter-spacing:${s.font === 'Poppins' ? '-0.5px' : '0'}`;
+const brand = (s, size, h, pos) => s.logo
+  ? `<span class="logo" role="img" aria-label="${esc(s.word)} logo" style="height:${h};background-image:url('${s.logo}');background-position:${pos || 'left center'}"></span>`
+  : `<span class="word" style="font-size:${size}px;${wordCss(s)}">${s.mark ? `<span class="crest" role="img" aria-label="Crest" style="background-image:url('${s.mark}')"></span>` : ''}${esc(s.word)}</span>`;
+// a centred mark sized by visual area, so wide and square logos carry the same weight
+const mark = (s, area, maxH, fs) => {
+  if (s.logo) { const BOOST = { ora: 1.75, mu: 1.2, linc: 0.72, zomato: 0.92 }; const r = s.logoRatio || 3, h = Math.min(maxH, Math.sqrt(area * (BOOST[s.id] || 1) / r)); return `<span class="logo" role="img" aria-label="${esc(s.word)} logo" style="width:${Math.round(r * h)}px;max-width:100%;height:${Math.round(h)}px;background-image:url('${s.logo}');background-position:center"></span>`; }
+  return `<span class="word wc" style="font-size:${fs}px;${wordCss(s)}">${s.mark ? `<span class="crest" role="img" aria-label="Crest" style="background-image:url('${s.mark}')"></span>` : ''}<span>${esc(s.word)}</span></span>`;
+};
+const idx = (id) => Math.max(0, S.findIndex((s) => s.id === id));
+
+function visit(id) {
+  if (!api) { Object.assign(st, { stage: 'stall', sel: id, open: true }); render(); return; }
+  if (st.stage === 'entrance') { pending = id; api.enter(); return; }
+  if (st.stage === 'entering' || st.stage === 'walking') return;
+  Object.assign(st, { open: false, sel: id }); render(); api.select(id);
+}
+const enter = () => { if (api) api.enter(); else { st.stage = 'hall'; render(); } };
+const exit = () => { st.open = false; if (api) api.exit(); else { st.stage = 'entrance'; render(); } };
+const back = () => { st.open = false; if (api) api.back(); else { st.stage = 'hall'; render(); } };
+const step = (d) => visit(S[(idx(st.sel) + d + S.length) % S.length].id);
+
+const gfx = (s, sub) => {
+  const T = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Inter, Arial, sans-serif" font-size="${o.fs || 15}" font-weight="${o.fw || 500}" fill="${o.fill || '#2A2824'}" text-anchor="${o.a || 'start'}">${String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+  const ink = s.id === 'mu' ? '#0A0A0A' : s.primary;
+  const svg = (h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 ${h}" width="600" height="${h}">${body}</svg>`;
+  const bars = (rows) => rows.map(([k, v, lab], i) => { const y = 26 + i * 54; return T(0, y, k, { fill: '#5C5850' }) + `<rect x="0" y="${y + 10}" width="510" height="16" rx="8" fill="#E7E2D7"/><rect x="0" y="${y + 10}" width="${(510 * v) / 100}" height="16" rx="8" fill="${ink}"/>` + T(600, y + 25, lab, { fs: 22, fw: 700, a: 'end' }); }).join('');
+  if (s.id === 'school' && sub === 'dps') return svg(170, bars([['ISC Class XII, overall', 90.5, '90.5%'], ['Commerce, ICSE Class X', 100, '100'], ['ICSE Class X, overall', 91.6, '91.6%']]));
+  if (s.id === 'school') {
+    const rows = [['UMANG 2022', 'Finance', '1st'], ['UMANG 2022', 'Rebranding', '2nd'], ['Managedia 2022', 'Finance', '1st'], ['XMC 2022', 'Finesse', '2nd'], ['SRCC Business Conclave 2023', 'of 500+ teams', 'Top 10']];
+    return svg(200, rows.map(([e, c, p], i) => { const y = 6 + i * 39, col = p === '1st' ? '#C9A227' : p === '2nd' ? '#A7A9AD' : s.primary; return `<rect x="0" y="${y}" width="600" height="33" rx="8" fill="${i % 2 ? '#F3EFE6' : '#ECE6DA'}"/><circle cx="20" cy="${y + 16.5}" r="9" fill="${col}"/>` + T(40, y + 22, e, { fw: 600 }) + T(330, y + 22, c, { fill: '#5C5850' }) + T(588, y + 22, p, { fw: 700, a: 'end', fill: p === 'Top 10' ? s.primary : '#2A2824' }); }).join(''));
+  }
+  if (s.id === 'dse') {
+    const P = { UK: [150, 52], DE: [258, 74], FR: [176, 120], IT: [282, 158] }, K = [560, 170];
+    let b = `<rect width="600" height="200" rx="12" fill="${s.primary}"/>`;
+    for (let x = 20; x < 600; x += 24) for (let y = 16; y < 200; y += 24) b += `<circle cx="${x}" cy="${y}" r="1.2" fill="rgba(255,255,255,0.18)"/>`;
+    Object.values(P).forEach(([x, y]) => { b += `<path d="M${K[0]} ${K[1]} Q ${(x + K[0]) / 2} ${Math.min(y, K[1]) - 90} ${x} ${y}" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`; });
+    Object.entries(P).forEach(([n, [x, y]]) => { b += `<circle cx="${x}" cy="${y}" r="7" fill="${s.accent}"/>` + T(x + 13, y + 6, n, { fs: 17, fw: 700, fill: '#fff' }); });
+    b += `<circle cx="${K[0]}" cy="${K[1]}" r="7" fill="#fff"/>` + T(K[0] - 12, K[1] + 6, 'Kolkata', { fs: 15, fw: 600, fill: '#fff', a: 'end' }) + T(24, 186, 'FOUR EU MARKETS, SHIPPED FROM KOLKATA', { fs: 12, fw: 600, fill: 'rgba(255,255,255,0.75)' });
+    return svg(200, b);
+  }
+  if (s.id === 'zomato') {
+    let b = bars([['Share of Kolkata Dining GMV managed', 23, '23%'], ['Share of city Dining Ads revenue', 20, '20%'], ['Key accounts retained year on year', 90, '90%+']]);
+    b += T(0, 186, 'Average ROAS', { fill: '#5C5850' }); for (let k = 0; k < 10; k++) b += `<rect x="${130 + k * 30}" y="170" width="22" height="22" rx="5" fill="${k < 7 ? ink : k < 10 ? '#F3C3C8' : '#E7E2D7'}"/>`;
+    return svg(200, b + T(600, 188, '7–10×', { fs: 22, fw: 700, a: 'end' }));
+  }
+  if (s.id === 'linc') {
+    const chip = (x, y, w, txt, fill, col) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="${fill}"/>` + T(x + w / 2, y + 20, txt, { fs: 14, fw: 600, a: 'middle', fill: col });
+    let b = T(0, 16, 'REGIONS', { fs: 12, fw: 700, fill: '#8A857B' });
+    ['APAC', 'MEA', 'Europe', 'LATAM'].forEach((r, i) => { b += chip(i * 150, 26, 140, r, s.primary, '#fff'); });
+    b += T(0, 86, 'KEY MARKETS', { fs: 12, fw: 700, fill: '#8A857B' });
+    ['UAE', 'Greece', 'Lebanon', 'Yemen', 'Indonesia', 'Oman'].forEach((m, i) => { b += chip(i * 100, 96, 92, m, s.accent, '#14264A'); });
+    b += T(0, 156, 'LAUNCHED', { fs: 12, fw: 700, fill: '#8A857B' });
+    ['Pentonic Pastel', 'Pentonic CLR', 'Dust Free Eraser'].forEach((p, i) => { b += chip(i * 200, 166, 190, p, '#E7E2D7', '#2A2824'); });
+    b += T(0, 226, 'TRADE FAIRS I PLANNED AND RAN', { fs: 12, fw: 700, fill: '#8A857B' });
+    ['Brazil', 'UAE', 'Saudi Arabia', 'Germany'].forEach((c, i) => { b += chip(i * 150, 236, 140, c, '#14264A', '#fff'); });
+    return svg(270, b);
+  }
+  if (s.id === 'mu') {
+    let b = ''; const hot = new Set(); let seed = 7; while (hot.size < 20) { seed = (seed * 9301 + 49297) % 233280; hot.add(Math.floor((seed / 233280) * 400)); }
+    for (let i = 0; i < 400; i++) { const x = 8 + (i % 40) * 14.8, y = 10 + Math.floor(i / 40) * 14; b += `<circle cx="${x}" cy="${y}" r="${hot.has(i) ? 5 : 3.4}" fill="${hot.has(i) ? '#0A0A0A' : '#D8D1C4'}"/>`; }
+    return svg(190, b + T(0, 180, '20 merit scholars picked from a cohort of 400+', { fs: 15, fw: 600 }));
+  }
+  if (s.id === 'ora') {
+    const cols = ['#D7B46A', '#8A5A3B', '#C98E6E', '#5B3A26'];
+    let b = '';
+    for (let k = 0; k < 8; k++) { const x = 10 + k * 74, c = cols[Math.floor(k / 2)]; b += `<rect x="${x + 18}" y="8" width="14" height="12" rx="2" fill="#C9A35A"/><rect x="${x}" y="20" width="50" height="62" rx="8" fill="${c}"/><rect x="${x + 8}" y="40" width="34" height="18" rx="3" fill="rgba(255,255,255,0.75)"/>`; }
+    b += T(0, 108, '4 scents · 8 SKUs · 25%+ perfume oil', { fs: 15, fw: 600 });
+    b += `<line x1="20" y1="160" x2="580" y2="160" stroke="#D8D1C4" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="160" x2="580" y2="160" stroke="${s.primary}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 10"/><circle cx="20" cy="160" r="8" fill="#D8D1C4"/><circle cx="580" cy="160" r="10" fill="${s.accent}"/>`;
+    b += T(20, 192, 'Week 0 · ₹0', { fs: 14, fill: '#5C5850' }) + T(580, 192, 'Week 8 · ₹2.5L+', { fs: 14, fw: 700, a: 'end' }) + T(20, 142, 'Bootstrapped, made in-house', { fs: 13, fill: '#8A857B' });
+    return svg(200, b);
+  }
+  return '';
+};
+function brochure() {
+  const i = idx(st.sel), base = S[i], isSchool = base.id === 'school';
+  const s = isSchool ? { ...base, ...SUBS[st.sub], mark: SUBS[st.sub].useMark ? base.mark : null } : base;
+  const big = s.id === 'zomato' || s.id === 'mu' ? s.ink : s.accent;
+  const dot = s.id === 'mu' ? '#0A0A0A' : s.id === 'zomato' ? s.primary : s.id === 'school' ? s.primary : s.accent;
+  const ink = s.id === 'mu' ? '#0A0A0A' : s.primary;
+  const coverH = s.coverH || (s.logo ? (sq(s) ? '160px' : '64px') : 'auto');
+  const gfxCard = `<div class="gfx"><span class="lbl" style="color:${ink}">${esc((isSchool ? s.gfxTitle : GT[s.id]).toUpperCase())}</span>${gfx(s, st.sub)}</div>`;
+  const tog = isSchool ? `<div class="tog" role="group" aria-label="Choose a school" style="--tc:${s.primary}">${['dps', 'sxu'].map((k) => `<button type="button" data-sub="${k}" aria-pressed="${st.sub === k}">${esc(SUBS[k].label.toUpperCase())}</button>`).join('')}</div>` : '';
+  return `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(s.word)} brochure">
+  <div class="bar">
+    <button class="pill glass" type="button" data-act="back">← Back to the hall</button>
+    <span class="mono">BROCHURE · STALL ${esc(s.stallNo)} · ${i + 1} OF 6</span>
+    <div class="nav2"><button class="pill glass" type="button" data-act="prev" aria-label="Previous stall">← ${esc(S[(i + 5) % 6].word)}</button><button class="pill glass" type="button" data-act="next" aria-label="Next stall">${esc(S[(i + 1) % 6].word)} →</button></div>
+  </div>
+  <div class="bro">
+    <div class="cover" style="background:${s.primary};color:${s.ink}">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="lbl" style="display:flex;justify-content:space-between;opacity:.8"><span>STALL ${esc(s.stallNo)}</span><span>${esc(s.years)}</span></div>
+        ${tog}
+        ${brand(s, isSchool ? 40 : 46, coverH)}
+        <div style="width:60px;height:5px;background:${s.accent}"></div>
+        <p class="tag">${esc(s.tagline)}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span class="big" style="color:${big}">${esc(s.metric)}</span><span style="font-size:14px;opacity:.85">${esc(s.metricLabel)}</span></div>
+      ${s.story ? `<div class="gfx scard"><span class="lbl" style="color:${ink}">ONE WIN, IN THREE LINES</span><div class="story"><div><b>CHALLENGE</b><span>${esc(s.story.c)}</span></div><div><b>WHAT I DID</b><span>${esc(s.story.d)}</span></div><div><b>RESULT</b><span>${esc(s.story.r)}</span></div></div></div>` : ''}
+      ${s.story ? '' : gfxCard}
+    </div>
+    <div class="page">
+      <span class="lbl" style="color:${ink}">THE ROLE</span>
+      <div class="roles">${s.roles.map((r) => `<div class="role"><b>${esc(r.t)}</b><span>${esc(r.s)}</span><i>${esc(r.d)}</i></div>`).join('')}</div>
+      <div class="mets">${s.metrics.map((m) => `<div class="met"><b style="color:${ink}">${esc(m.v)}</b><span>${esc(m.k)}</span></div>`).join('')}</div>
+      <span class="lbl" style="color:${ink}">HIGHLIGHTS</span>
+      <ul class="pts" style="--dot:${dot}">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      ${s.story ? gfxCard.replace('class="gfx"', 'class="gfx inpage"') : ''}
+      ${s.quote ? `<div class="quote" style="--q:${ink}">“${esc(s.quote.t)}”<cite>${esc(s.quote.by)}</cite></div>` : ''}
+      ${s.photos && s.photos.length ? `<span class="lbl" style="color:${ink}">PROOF</span><div class="gal">${s.photos.map((ph) => `<figure><button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"><span>${esc(ph.cap || '')}</span></button></figure>`).join('')}</div>` : ''}
+      <div class="foot"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact" style="background:${ink};color:#fff">Get in touch</a></div>
+    </div>
+  </div>
+</div>`;
+}
+
+function render() {
+  const s = S[idx(st.sel)];
+  let h = '';
+  const door = st.stage === 'entrance' || st.stage === 'entering';
+  if (door && !document.body.classList.contains('door')) window.scrollTo(0, 0);
+  document.body.classList.toggle('door', door && !document.body.classList.contains('cvmode'));
+  if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#resume">Skip the tour: résumé view</a></div>`;
+  if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
+  if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK AROUND · CLICK A STALL</span></div>
+    <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}</div>`;
+  if (st.open) h = brochure();
+  ui.innerHTML = h;
+  $('#poster').src = st.stage === 'entrance' || st.stage === 'entering' ? 'assets/entrance.jpg' : 'assets/hall.jpg';
+  if (st.open && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
+  else if (!st.open && wasOpen && S.some((b) => '#' + b.id === location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  wasOpen = st.open;
+}
+
+ui.addEventListener('click', (e) => {
+  const zm = e.target.closest('[data-zoom]'); if (zm) { const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Enlarged photo'); lb.innerHTML = `<img src="${zm.dataset.zoom}" alt=""><p></p><button class="pill glass" type="button">Close</button>`; lb.querySelector('p').textContent = zm.dataset.cap; lb.addEventListener('click', () => lb.remove()); document.body.appendChild(lb); lb.querySelector('button').focus(); return; }
+  const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
+  const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), contact: () => { st.open = false; if (api) api.back(); render(); } })[a.dataset.act]();
+});
+window.addEventListener('keydown', (e) => {
+  const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.remove(); return; }
+  if (!st.open) return;
+  if (e.key === 'Escape') back();
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+const cvMode = () => { const on = location.hash === '#resume'; document.body.classList.toggle('cvmode', on); if (on) { document.body.classList.remove('door'); window.scrollTo(0, 0); } else render(); };
+const fromHash = () => { const id = location.hash.slice(1); if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
+window.addEventListener('hashchange', fromHash);
+
+$('#dir').innerHTML = S.map((b) => `<button class="card" type="button" data-go="${b.id}" aria-label="Visit the ${esc(b.word)} stall"><div class="face" style="background:${b.primary};color:${b.ink}">${mark(b, 5200, 56, 20)}</div><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><b>${esc(b.metric)}</b><span class="l">${esc(b.metricLabel)}</span></button>`).join('');
+$('#dir').addEventListener('click', (e) => { const c = e.target.closest('[data-go]'); if (!c) return; expo.scrollIntoView({ behavior: 'smooth' }); visit(c.dataset.go); });
+
+const Y0 = 2005, Y1 = 2026.99;
+const span = { school: [2005, 2023.4], dse: [2020.25, 2023.2], zomato: [2023.45, 2025.2], linc: [2025.2, 2026.5], mu: [2026.4, 2026.99], ora: [2026.5, 2026.75] };
+$('#tl').innerHTML = S.map((b) => { const [a, z] = span[b.id]; const w = Math.max(1.6, ((z - a) / (Y1 - Y0)) * 100), l = Math.min(100 - w, ((a - Y0) / (Y1 - Y0)) * 100), dark = b.id === 'mu' || b.id === 'ora'; return `<div class="row"><div class="n"><b>${esc(b.word)}</b>${esc(b.roles[0].t.split(',')[0])}</div><div class="track"><span class="span" style="left:${l}%;width:${w}%;background:${dark ? b.accent : b.primary};color:${dark ? b.primary : b.ink}" title="${esc(b.years)}">${w > 16 ? esc(b.years) : ''}</span></div></div>`; }).join('') + `<div class="axis"><div></div><div><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2026</span></div></div>`;
+
+$('#copy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText($('#addr').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy above'; } setTimeout(() => { e.target.textContent = 'Copy address'; }, 2200); });
+
+/* ---- profile: fill these in as material arrives ---- */
+SUBS.dps.photos = [{ src: 'assets/photo-dps-relief.jpg', alt: 'Handing out relief kits at a DPS Megacity community drive', cap: 'Handing out relief kits at a DPS Megacity community drive' }];
+SUBS.sxu.photos = [
+  { src: 'assets/trophy-managedia-finance.jpg', alt: 'Managedia 2022 Finance Winner trophy', cap: 'Managedia 2022 · Finance · Winner (trophy)' },
+  { src: 'assets/cert-managedia22.jpg', alt: 'Managedia 2022 certificate: Winner for Finance', cap: 'Managedia 2022 · Finance · Winner (certificate)' },
+  { src: 'assets/cert-xmc22.jpg', alt: 'XMC 2022 certificate of merit: 2nd position in Finesse', cap: 'XMC 2022 · Finesse · 2nd position' },
+  { src: 'assets/cert-bonfire22.jpg', alt: "BONFIRE'22 certificate: 1st in Best Out of Waste", cap: "BONFIRE'22 · Best Out of Waste · 1st" }
+];
+SUBS.sxu.quote = { t: 'He also possesses other good qualities like innovative thinking, problem solving, creativity, entrepreneurial spirit, leadership, confidence, and the self-belief to try something new.', by: 'Dr. Monalika Dey, Assistant Professor, Faculty of Commerce & Management, St. Xavier’s University, Kolkata' };
+S.find((s) => s.id === 'zomato').story = {
+  c: 'After I hit 100% of my intern target, my manager told me she wasn’t keen to hire me: she didn’t think I was a culture fit.',
+  d: 'Zomato prizes ownership and hustle, so I asked for any target, on one condition: if I hit it, she’d hire me. She set 50 restaurant acquisitions in a month. I closed 55.',
+  r: 'I was hired. By the time I left, I had built the largest portfolio in the city by GMV and monthly ads revenue, and was the only one to hit 100% of target throughout my tenure.'
+};
+S.find((s) => s.id === 'linc').story = {
+  c: 'Hired to drive e-com and q-com growth, I was moved to the Founders’ Office a week in, doing whatever the founders and directors did, without knowing anything about manufacturing or exports.',
+  d: 'I went through years of Linc’s data, made multiple factory visits to learn the manufacturing process, and learned export software like EXIM to understand the market.',
+  r: 'I became the youngest employee to plan and run international trade fairs, in Brazil, the UAE, Saudi Arabia and Germany, and drove ₹2 Cr+ from new product launches in export markets.'
+};
+S.find((s) => s.id === 'ora').story = {
+  c: 'Masters’ Union’s first-month challenge was dropshipping. I had done it before and wanted to try something different.',
+  d: 'I launched my own perfume brand. I sourced raw materials and packaging from Delhi NCR’s wholesale markets and, too tight on capital for a bottler, mixed and bottled every unit myself.',
+  r: '₹2.5L+ in sales in 8 weeks, through offline pop-up stalls across Gurgaon.'
+};
+const PROFILE = { pdf: 'Ishaan-Jain-Resume.pdf', headshot: 'assets/headshot.jpg', lookingFor: '' };
+S.find((s) => s.id === 'linc').photos = [{ src: 'assets/photo-linc-expo.jpg', alt: 'At the Pentonic stand at an international trade show, with visiting buyers', cap: 'At the Pentonic stand, meeting buyers at an international trade show' }];
+S.find((s) => s.id === 'mu').photos = [{ src: 'assets/cert-pepperfry-odc.jpg', alt: "Masters' Union certificate: Winner, Consumer Behaviour One Day Challenge", cap: "Certificate: Winner, Consumer Behaviour One Day Challenge (Pepperfry)" }, { src: 'assets/photo-mu-odc.jpg', alt: "Holding the One Day Challenge winner's trophy at Masters' Union", cap: "Winner, Consumer Behaviour One Day Challenge with Pepperfry" }];
+document.querySelectorAll('.pdf').forEach((a) => { if (PROFILE.pdf) { a.href = PROFILE.pdf; a.hidden = false; } });
+if (PROFILE.headshot) { const im = $('#shot'); im.src = PROFILE.headshot; im.hidden = false; }
+if (PROFILE.lookingFor) { const l = $('#look'); l.textContent = PROFILE.lookingFor; l.hidden = false; }
+
+/* ---- one-page résumé view, built from the same data as the brochures ---- */
+{
+  const by = (id) => S.find((s) => s.id === id);
+  const nums = (ms) => `<div class="nums">${ms.map((m) => `<span><b>${esc(m.v)}</b> ${esc(m.k)}</span>`).join('')}</div>`;
+  const job = (when, title, org, pts, ms) => `<div class="job"><span class="when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="org">${esc(org)}</p><ul>${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>${ms ? nums(ms) : ''}</div></div>`;
+  const ora = by('ora'), linc = by('linc'), zom = by('zomato'), dse = by('dse'), mu = by('mu');
+  $('#paper').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${PROFILE.headshot ? `<img src="${PROFILE.headshot}" alt="Ishaan Jain" style="width:88px;height:88px;border-radius:50%;object-fit:cover">` : ''}
+      <h1>Ishaan Jain</h1>
+      <p class="sub">Brand, growth &amp; global expansion · Gurgaon</p>
+      <div class="row2"><a href="mailto:ishaan.jain2027@mastersunion.org">ishaan.jain2027@mastersunion.org</a><span>·</span><a href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a></div>
+      ${PROFILE.lookingFor ? `<p class="look">${esc(PROFILE.lookingFor)}</p>` : ''}
+    </div>
+    <section><h2>SUMMARY</h2><p style="margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#2A2824">International business and growth professional with experience expanding consumer brands across 50+ countries. Generated ₹2 Cr+ incremental revenue in 3 quarters through global product launches and built a ₹35 lakh+ cross-border e-commerce venture. Skilled in export marketing, distributor development, key account management and commercial growth.</p></section>
+    <section><h2>EXPERIENCE</h2>
+      ${job(ora.roles[0].d, ora.roles[0].t, ora.roles[0].s, ora.points, ora.metrics)}
+      ${job(linc.roles[0].d, linc.roles[0].t, 'Linc Limited · Kolkata', linc.points, linc.metrics)}
+      ${job("JUN'23 – MAR'25", zom.roles[0].t, 'Eternal Ltd. (Zomato) · Kolkata · joined as Dining Out intern, Jun – Sep\'23', zom.points, zom.metrics)}
+      ${job(dse.roles[0].d, dse.roles[0].t, dse.roles[0].s, dse.points, dse.metrics)}
+    </section>
+    <section><h2>EDUCATION</h2>
+      ${job(mu.roles[0].d, mu.roles[0].t, mu.roles[0].s, mu.points)}
+      ${job('2020 – 2023', 'B.Com (Hons) · CGPA 7.85 / 10', "St. Xavier's University, Kolkata", SUBS.sxu.points, SUBS.sxu.metrics)}
+      ${job('2005 – 2020', 'ISC XII 90.5% · ICSE X 91.6% (100/100 in Commerce)', 'Delhi Public School, Megacity, Kolkata', SUBS.dps.points)}
+    </section>
+    <section><h2>LEADERSHIP</h2>
+      ${job("JUL'26 – JUN'27", "Core Member, FoCoS Club", "Masters' Union · Gurgaon", ["Selected as 1 of 9 core committee members, organising the club's college events", "Organised Founder Offline and NUCLEUS, securing a Park+ Founders' Office speaker and a panel of 5 industry experts"])}
+      ${job("JUN'22 – MAY'23", 'Treasurer and Board Member, XCMS', "Xavier's Commerce and Management Society · Kolkata", ['Raised ₹10 lakh+ in sponsorship from Linc Pens, Zink London and Plum', 'Executed 4 inter-college events with 4k+ footfall, leading a 200+ member team'])}
+      ${job('2021 – 2022', 'President, Leo Club of Kolkata Sealdah', 'Kolkata', ['Provided nutrition to 5,000+ people through 5 large-scale food drives under Spreading Smiles', 'Directed a 20+ member volunteer team across social impact initiatives'])}
+    </section>
+    <section><h2>SKILLS</h2><div class="nums" style="margin-top:12px">${['International Business Development', 'Trade Marketing', 'Key Account Management', 'Business Strategy', 'Microsoft 365', 'Google AI Studio', 'E-Commerce Operations', 'SEO'].map((k) => `<span>${esc(k)}</span>`).join('')}</div></section>`;
+}
+
+/* ---- optional hall ambience, generated in the browser; off until asked ---- */
+{
+  const btn = $('#snd');
+  const icon = (on) => on
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  btn.innerHTML = icon(false);
+  let ctx = null, master = null, timer = null, on = false;
+  const build = () => {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    const ir = ctx.createBuffer(2, ctx.sampleRate * 2.6, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 2.6); }
+    const verb = ctx.createConvolver(); verb.buffer = ir; const wet = ctx.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
+    const room = ctx.createBufferSource(); room.buffer = buf; room.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; const rg = ctx.createGain(); rg.gain.value = 0.35;
+    room.connect(lp); lp.connect(rg); rg.connect(master); room.start();
+    const voices = [];
+    for (let v = 0; v < 6; v++) {
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = 1.6 + Math.random();
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 320 + Math.random() * 700; bp.Q.value = 4;
+      const g = ctx.createGain(); g.gain.value = 0; src.connect(bp); bp.connect(g); g.connect(verb); g.connect(master); src.start(0, Math.random() * 3);
+      voices.push({ g, bp });
+    }
+    timer = setInterval(() => { const t = ctx.currentTime; voices.forEach((vc) => { vc.g.gain.setTargetAtTime(Math.random() < 0.45 ? 0.16 + Math.random() * 0.22 : 0.02, t, 0.12); vc.bp.frequency.setTargetAtTime(300 + Math.random() * 800, t, 0.3); }); }, 320);
+  };
+  btn.addEventListener('click', async () => {
+    try {
+      if (!ctx) build();
+      on = !on; if (on) await ctx.resume();
+      master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.4);
+      btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Turn hall sound off' : 'Turn hall sound on'); btn.innerHTML = icon(on);
+    } catch (err) { btn.hidden = true; }
+  });
+}
+
+render();
+if (location.hash === '#resume') cvMode();
+let tries = 0;
+function boot() {
+  if (!window.IJ3D || !window.IJ3D.expo2) { if (++tries > 200) { expo.classList.add('nogl'); fromHash(); return; } setTimeout(boot, 150); return; }
+  let r;
+  try {
+    r = window.IJ3D.expo2($('#cv'), {
+      stalls: S, paveNormal: 'assets/pave-normal.jpg',
+      onStage: (stage, id) => {
+        st.stage = stage; if (id) st.sel = id; if (stage !== 'stall') st.open = false; render();
+        if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => visit(p), 200); }
+      },
+      onArrive: (id) => { st.sel = id; st.open = true; render(); }
+    });
+  } catch (err) { expo.classList.add('nogl'); fromHash(); return; }
+  Promise.resolve(r).then((a) => { api = a; requestAnimationFrame(() => expo.classList.add('ready')); fromHash(); }, () => { expo.classList.add('nogl'); fromHash(); });
+}
+boot();
+}
+</script>
+<script src="expo.js" async></script>
+</body>
+</html>
