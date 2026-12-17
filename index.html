@@ -139,6 +139,24 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 .crest{flex:none;width:1.3em;height:1.6em;background:center/contain no-repeat}
 @media(max-width:720px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;left:12px;right:12px;bottom:12px}.chip{min-height:72px;padding:8px}.chip .lg{min-height:56px}.chip .wc{font-size:14px!important}.chip .mono{display:none}.hint{display:none}}
 
+/* lounge */
+.lchip{background:#2a1f17;color:#FFE2A8;box-shadow:inset 0 0 0 2px var(--gold)}
+.lchip .mono{color:var(--gold)}
+.lchip .lw{font:italic 400 30px/1 'Instrument Serif',serif;color:#FFE2A8}
+.lrow{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lit{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(243,198,119,.45);background:rgba(10,11,14,.8);color:#E9E5DC;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.lit b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(243,198,119,.16);color:var(--gold);font:600 13px 'Space Grotesk',sans-serif}
+.lit[aria-pressed=true]{background:var(--gold);color:#0E0F12;border-color:var(--gold)}.lit[aria-pressed=true] b{background:#0E0F12}
+.lcard{position:absolute;right:24px;bottom:84px;width:min(380px,calc(100% - 48px));background:#FBF9F4;color:#1A1A1A;border-radius:18px;padding:20px 22px 14px;box-shadow:0 24px 44px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px}
+.lcard .lab{font-size:11px;letter-spacing:.14em;color:#8A857B}
+.lcard h3{margin:0;font:400 32px/1.1 'Instrument Serif',serif;color:#1A1A1A}
+.lcard p{margin:0;font-size:15px;line-height:1.55;color:#3E3B36}
+.lthumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}
+.lthumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:1}.lthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid #E7E2D7}
+.lnav button{border:0;background:none;padding:8px 0;min-height:40px;font:500 13px Inter,sans-serif;color:#5C5850;cursor:pointer}
+.lnav button:hover{color:#1A1A1A}
+
 /* brochure */
 .dlg{position:absolute;inset:0;background:rgba(6,7,9,.62);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column;gap:14px}
 .dlg>*{flex-shrink:0}
@@ -263,6 +281,7 @@ section.band{padding:52px 0}
 .award .laurel{width:30px;height:30px}
 .award .proof{font-size:12px;gap:8px}.award .proof img{width:36px;height:36px}
 }
+@media(max-width:720px){.lchip{grid-column:1/-1;min-height:46px!important;flex-direction:row!important;justify-content:center;align-items:center!important;gap:12px!important}.lchip .lg{flex:none!important;min-height:0!important}.lchip .mono{display:inline!important}.lchip .lw{font-size:24px}.lrow{left:0;right:0;bottom:12px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 12px;scrollbar-width:none}.lrow::-webkit-scrollbar{display:none}.lit{flex:none;min-height:40px;font-size:13px}.lcard{left:12px;right:12px;width:auto;bottom:64px;max-height:48svh;overflow:auto;padding:16px 18px 10px}.lcard h3{font-size:26px}}
 body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -424,7 +443,23 @@ const SUBS = {
     points: ['Treasurer of XCMS (1 of 200): raised ₹10L+ from Linc Pens, Zink London and Plum', 'Ran 4 events for 4k+ visitors with a 200+ member team', '1st in Finance and 2nd in Rebranding at UMANG 2022; 1st in Finance at Managedia 2022; 2nd in Finesse at XMC 2022', 'Top 10 of 500+ teams at the SRCC Business Conclave 2023', '1st in Best Out of Waste at BONFIRE\'22, the inter-college management fest of The Bhawanipur Education Society College', 'President, Leo Club (2021–22): fed 5,000+ people across 5 food drives'] }
 };
 const GT = { dse: 'Route map', zomato: 'Kolkata Dining Out', linc: 'Global footprint', mu: 'The cohort', ora: 'Range and launch' };
-const st = { stage: 'entrance', sel: null, open: false, sub: 'dps' };
+/* ---- the lounge: life outside work (fill in your own details) ---- */
+const LOUNGE = {
+  book: { title: '', author: '' },
+  trip: { from: '', to: '' },
+  photos: [], // e.g. { src: 'assets/life-1.jpg', label: 'Goa, 2024' }
+  items: [
+    { id: 'book', label: 'Reading', title: '[Book title]', line: '[One line on why this book stayed with you.]' },
+    { id: 'phones', label: 'On repeat', title: '[Artist, album or podcast]', line: '[What you play when you need to focus, or to switch off.]' },
+    { id: 'passport', label: 'Travel', title: '[Favourite place]', line: '[A trip you still talk about, and what it taught you.]' },
+    { id: 'camera', label: 'Weekends', title: '[What a free Saturday looks like]', line: '[A hobby you make time for.]' },
+    { id: 'coffee', label: 'How I start the day', title: '[Your morning ritual]', line: '[The small habit that keeps you going.]' },
+    { id: 'ball', label: 'Sport', title: '[The game you play or follow]', line: '[Your team, your position, or your proudest match.]' },
+    { id: 'wall', label: 'Photo wall', title: 'Off the clock', line: '[A line about the people and places in these photos.]' }
+  ]
+};
+const LI = LOUNGE.items;
+const st = { stage: 'entrance', sel: null, open: false, sub: 'dps', item: null };
 let api = null, pending = null, wasOpen = false;
 
 const sq = (s) => (s.logoRatio || 3) < 2;
@@ -449,6 +484,8 @@ const enter = () => { if (api) api.enter(); else { st.stage = 'hall'; render(); 
 const exit = () => { st.open = false; if (api) api.exit(); else { st.stage = 'entrance'; render(); } };
 const back = () => { st.open = false; render(); if (api) api.back(); else { st.stage = 'hall'; render(); } };
 const step = (d) => visit(S[(idx(st.sel) + d + S.length) % S.length].id);
+const goLoungeUI = () => { if (!api || !api.goLounge) return; if (st.stage === 'entrance') { pending = 'lounge'; api.enter(); } else if (st.stage === 'hall') api.goLounge(); };
+const lstep = (d) => { const k = LI.findIndex((x) => x.id === st.item); api && api.loungeFocus(LI[(k + d + LI.length) % LI.length].id); };
 
 const gfx = (s, sub) => {
   const T = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Inter, Arial, sans-serif" font-size="${o.fs || 15}" font-weight="${o.fw || 500}" fill="${o.fill || '#2A2824'}" text-anchor="${o.a || 'start'}">${String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
@@ -555,7 +592,14 @@ function render() {
   if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#resume">Skip the tour: résumé view</a></div>`;
   if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
   if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK AROUND · CLICK A STALL</span></div>
-    <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}</div>`;
+    <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}<button class="chip lchip" type="button" data-act="lounge" aria-label="Visit the lounge: life off the clock"><span class="mono">THE LOUNGE</span><span class="lg"><span class="lw">off the clock</span></span></button></div>`;
+  if (st.stage === 'lounge-entering') h = `<span class="moving mono">WALKING INTO THE LOUNGE…</span>`;
+  if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
+    const k = LI.findIndex((x) => x.id === st.item), it = LI[k];
+    const card = it && st.stage === 'lounge' ? `<div class="lcard rise" role="dialog" aria-label="${esc(it.label)}"><span class="lab mono">${k + 1} OF ${LI.length} · ${esc(it.label.toUpperCase())}</span><h3>${esc(it.title)}</h3><p>${esc(it.line)}</p>${it.id === 'wall' && LOUNGE.photos.length ? `<div class="lthumbs">${LOUNGE.photos.map((ph) => `<button type="button" data-zoom="${esc(ph.src)}" data-cap="${esc(ph.label || '')}" aria-label="Open photo: ${esc(ph.label || '')}"><img src="${esc(ph.src)}" alt=""></button>`).join('')}</div>` : ''}<div class="lnav"><button type="button" data-act="lprev">← ${esc(LI[(k + LI.length - 1) % LI.length].label)}</button><button type="button" data-act="lnext">${esc(LI[(k + 1) % LI.length].label)} →</button></div></div>` : '';
+    h = `<div class="top"><button class="pill glass" type="button" data-act="${it ? 'lback' : 'lleave'}">${it ? '← The lounge' : '← Back to the hall'}</button><span class="hint mono">THE LOUNGE · TAP ANYTHING NUMBERED</span></div>${card}
+    <div class="lrow rise">${LI.map((x, i) => `<button class="lit" type="button" data-item="${x.id}" aria-pressed="${x.id === st.item}"><b>${i + 1}</b>${esc(x.label)}</button>`).join('')}</div>`;
+  }
   if (st.open) h = brochure();
   ui.innerHTML = h;
   const ps = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
@@ -575,18 +619,20 @@ ui.addEventListener('click', (e) => {
   const zm = e.target.closest('[data-zoom]'); if (zm) { openZoom(zm.dataset.zoom, zm.dataset.cap); return; }
   const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
   const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
+  const li = e.target.closest('[data-item]'); if (li) { if (api) api.loungeFocus(li.dataset.item); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
-  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
+  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
 });
 window.addEventListener('keydown', (e) => {
   const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.remove(); return; }
+  if (st.stage === 'lounge' && api) { if (e.key === 'Escape') (st.item ? api.loungeBack : api.leaveLounge)(); if (e.key === 'ArrowRight') lstep(1); if (e.key === 'ArrowLeft') lstep(-1); return; }
   if (!st.open) return;
   if (e.key === 'Escape') back();
   if (e.key === 'ArrowRight') step(1);
   if (e.key === 'ArrowLeft') step(-1);
 });
 const cvMode = () => { const on = location.hash === '#resume'; document.body.classList.toggle('cvmode', on); if (on) { document.body.classList.remove('door'); window.scrollTo(0, 0); } else render(); };
-const fromHash = () => { const id = location.hash.slice(1); if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
+const fromHash = () => { const id = location.hash.slice(1); if (id === 'lounge') { goLoungeUI(); return; } if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
 window.addEventListener('hashchange', fromHash);
 
 const RECS = [{"n": "Shahrukh Moin Khan", "t": "Founder at 7 Lakes Consulting", "r": "Was Ishaan’s mentor", "d": "November 2026", "x": "I was particularly impressed by his ability to think beyond conventional approaches and tackle problems with a fresh perspective. He possesses a strong problem-solving mindset, combining creativity with logical reasoning to arrive at thoughtful and effective solutions. What truly stands out is his willingness to question assumptions, explore unconventional ideas, and look at challenges from multiple angles. These qualities, coupled with his curiosity and analytical approach, make him a promising individual with great potential. I am confident that he will continue to make meaningful contributions wherever he goes and wish him the very best in his future endeavours.", "p": "I was particularly impressed by his ability to think beyond conventional approaches and tackle problems with a fresh perspective."}, {"n": "Ankur Tewari", "t": "Head of Sales, Ex Ferrero | Aircel | Cadbury", "r": "Senior to Ishaan, but didn't manage him directly", "d": "June 2026", "x": "Ishaan Jain is an exceptionally focused individual who picks up new challenges very quickly. He actively unlearns , owns up his mistakes, and continuously improves — a mindset that’s critical in fast-evolving environment.Ishaan collates data methodically, bringing clarity and precision to decision-making. Despite his young age, he demonstrates a level of maturity and strategic thinking that's truly impressive.\nOne of his strongest traits is how he uses technology to the fullest — leveraging tools and digital solutions to streamline workflows, enhance efficiency, and drive results. This tech-savvy approach, combined with his analytical rigor and accountability, makes him a highly valuable asset in any growth-oriented organization.", "p": "Despite his young age, he demonstrates a level of maturity and strategic thinking that's truly impressive."}, {"n": "Mayank Sagar", "t": "Assistant Marketing Manager @ Linc (Pentonic)", "r": "Worked with Ishaan on the same team", "d": "May 2026", "x": "I had the pleasure of working closely with Ishaan Jain during our time at Linc, where he handled the Export Division as Deputy Manager – International Marketing. Ishaan brings a strong blend of strategic thinking, market understanding, and execution capability to the table. What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail. He has a calm and solution-oriented approach, especially during high-pressure situations and tight timelines.\n\nHis understanding of brand communication, coordination with cross-functional teams, and ability to maintain strong relationships with stakeholders made him a valuable asset to the organization. Beyond his professional capabilities, Ishaan is also a dependable colleague and a great team player who is always willing to support and collaborate.\n\nI genuinely appreciate the time we worked together and would highly recommend him to any organization looking for a sincere, capable, and growth-oriented marketing professional. Wishing him continued success ahead.", "p": "What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail."}, {"n": "Madhav Poddar", "t": "ISB Co’27 | Founding Member, Pyvot | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "April 2025", "x": "I had the opportunity to work closely with Ishaan during his time as a Key Account Manager at Zomato, and his dedication and thoughtful approach to work was exemplary.\n\nHe brings a sharp, curious mindset and always takes the initiative to look at problems from a unique viewpoint. He always backs his ideas with strong research and a deep understanding of all fields. His ability to think creatively and critically made him a valuable voice in team discussions. His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.\n\nI am confident that he will add value wherever he goes.", "p": "His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach."}, {"n": "Harman Singh", "t": "Key Accounts Manager at Toprankers | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "March 2025", "x": "I’ve had the pleasure of working with Ishaan, and I can confidently say he is a top-tier sales and account management professional. His ability to build strong client relationships, identify growth opportunities, and drive results is truly impressive. Beyond his skills, he brings professionalism, dedication, and a strategic mindset to every interaction.", "p": "I can confidently say he is a top-tier sales and account management professional."}, {"n": "Palak Jain", "t": "Social Media @ District By Zomato", "r": "Worked with Ishaan on different teams", "d": "March 2025", "x": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move! There’s never a dull moment with him around; he hums his way through challenges with a big smile and an even bigger dose of positivity. It’s been amazing to be a small part of his journey, and I have no doubt he’s headed for something incredible!", "p": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move!"}, {"n": "Dr. Vivek K. Verma", "t": "Assistant Professor, Program Co-Ordinator", "r": "Was Ishaan’s teacher", "d": "July 2023", "x": "It is with great enthusiasm and genuine admiration that I provide a heartfelt recommendation for my exceptional former student, Ishaan. Throughout his university journey, Ishaan's passion for the finance domain shone brightly, as did his unwavering dedication to excellence. With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me through his abilities, knowledge and the numerous projects he undertook. Beyond his academic achievements, Ishaan's personal qualities of curiosity and a hunger for knowledge are truly commendable. I firmly believe that Ishaan will continue to thrive and make significant contributions in any academic or industrial role he pursues. It was an absolute privilege to teach and collaborate with Ishaan, and I wholeheartedly endorse him for his bright future ahead in any future course of actions. Keep it up Good luck for your future endeavors Ishaan. Have a great career ahead.", "p": "With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me."}, {"n": "Bidisha Roy", "t": "Heading Entrepreneurship & Incubation, Amity University | Former Executive Director, St. Xavier’s University", "r": "Was Ishaan’s mentor", "d": "May 2023", "x": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills, along with high capabilities for end-to-end handling of Conferences. He played significant role in Coordination of ‘National Seminar on Insurance’ organized by the Centre for Incubation, Consultancy & Entrepreneurship (CICE) of St. Xavier’s University, Kolkata.", "p": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills."}];
@@ -737,10 +783,10 @@ function boot() {
   let r;
   try {
     r = window.IJ3D.expo2($('#cv'), {
-      stalls: S, paveNormal: 'assets/pave-normal.jpg',
+      stalls: S, lounge: LOUNGE, paveNormal: 'assets/pave-normal.jpg',
       onStage: (stage, id) => {
-        st.stage = stage; if (id) st.sel = id; if (stage !== 'stall') st.open = false; render();
-        if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => visit(p), 200); }
+        st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render();
+        if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => (p === 'lounge' ? api.goLounge() : visit(p)), 200); }
       },
       onArrive: (id) => { st.sel = id; st.open = true; render(); }
     });
