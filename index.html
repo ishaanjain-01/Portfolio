@@ -95,6 +95,22 @@ body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not
 .lb p{color:#E9E5DC;margin:0;font-size:14px;text-align:center}
 .quote{padding:14px 16px;border-radius:12px;background:#F4F0E7;border-left:4px solid var(--q);font-size:14px;line-height:1.55;color:#2A2824}
 .quote cite{display:block;margin-top:6px;font:500 12px Inter,sans-serif;font-style:normal;color:#5C5850}
+.recs{columns:3 300px;column-gap:16px}
+.rec{break-inside:avoid;margin:0 0 16px;padding:24px 22px 20px;border-radius:18px;background:linear-gradient(180deg,#15171b,#101215);border:1px solid #23262c;display:flex;flex-direction:column;gap:16px}
+.rec .qm{font:400 64px/0.6 'Instrument Serif',serif;color:var(--gold);height:26px}
+.rec blockquote{margin:0;font:400 23px/1.32 'Instrument Serif',serif;color:var(--ink)}
+.rec figcaption{display:flex;gap:12px;align-items:center}
+.rec .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#22252b;color:var(--gold);font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.04em}
+.rec .who b{display:block;font:600 15px 'Space Grotesk',sans-serif;color:var(--ink)}
+.rec .who span{display:block;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.rec .who i{display:block;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8d8a83;font-style:normal;margin-top:3px;text-transform:uppercase}
+.rec .more{align-self:flex-start;padding:0;border:0;background:none;color:var(--gold);font:500 13px Inter,sans-serif;cursor:pointer;min-height:32px}
+.rbox{position:fixed;inset:0;z-index:50;background:rgba(6,7,9,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+.rbox article{max-width:640px;width:100%;max-height:86vh;overflow:auto;background:#FBF9F4;color:#1A1A1A;border-radius:18px;padding:30px 30px 24px;display:flex;flex-direction:column;gap:14px}
+.rbox p{margin:0;font-size:16px;line-height:1.65;white-space:pre-line}
+.rbox .lab{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8A857B}
+.rbox h3{font:600 20px 'Space Grotesk',sans-serif}
+.rbox .t{font-size:13px;color:#5C5850;margin-top:-8px}
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
 .qs blockquote{margin:0;padding:24px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
 .qs p{margin:0;font:400 22px/1.4 'Instrument Serif',serif;color:var(--ink)}
@@ -211,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <a class="txt" href="#contact">Contact</a>
 <a class="txt" href="#resume">Résumé</a>
 <a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
-<a class="pill" href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a>
+<a class="pill" href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a>
 <a class="pill solid" href="#contact">Book a meeting</a>
 </nav>
 </div>
@@ -249,11 +265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="words">
 <div class="wrap">
-<div class="head"><h2>In their words</h2><p>From letters of recommendation written by my professors at St. Xavier’s University, Kolkata.</p></div>
-<div class="qs">
-<blockquote><p>“He has the depth of understanding concepts and can put theory into practice.”</p><cite><b>Dr. Vivek Kumar Verma</b>Assistant Professor, Faculty of Commerce and Management, St. Xavier’s University, Kolkata</cite></blockquote>
-<blockquote><p>“Ishaan would bring his unique optimism, skill, and passion along with his creativity into your class and your Institution as a whole.”</p><cite><b>Dr. Monalika Dey</b>Assistant Professor and Secretary, Board of Studies for B.M.S., St. Xavier’s University, Kolkata</cite></blockquote>
-</div>
+<div class="head"><h2>In their words</h2><p>Recommendations from my LinkedIn, word for word. <a href="https://www.linkedin.com/in/theishaanjain/" style="color:var(--gold)">See them on LinkedIn</a></p></div>
+<div class="recs" id="recs"></div>
 </div>
 </section>
 
@@ -267,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="acts">
 <a class="pill solid" href="mailto:ishaan.jain2027@mastersunion.org">Email me</a>
 <button class="pill" type="button" id="copy">Copy address</button>
-<a class="pill" href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a>
+<a class="pill" href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a>
 <a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
 </div>
 <p class="look" id="look" hidden></p>
@@ -526,6 +539,18 @@ window.addEventListener('hashchange', fromHash);
 
 $('#dir').innerHTML = S.map((b) => `<button class="card" type="button" data-go="${b.id}" aria-label="Visit the ${esc(b.word)} stall"><div class="face" style="background:${b.primary};color:${b.ink}">${mark(b, 7600, 72, 24)}</div><div class="cbody"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><b>${esc(b.metric)}</b><span class="l">${esc(b.metricLabel)}</span><span class="go">Visit the stall <span aria-hidden="true">→</span></span></div></button>`).join('');
 $('#dir').addEventListener('click', (e) => { const c = e.target.closest('[data-go]'); if (!c) return; expo.scrollIntoView({ behavior: 'smooth' }); visit(c.dataset.go); });
+const RECS = [{"n": "Mayank Sagar", "t": "Assistant Marketing Manager @ Linc (Pentonic)", "r": "Worked with Ishaan on the same team", "d": "May 2026", "x": "I had the pleasure of working closely with Ishaan Jain during our time at Linc, where he handled the Export Division as Deputy Manager – International Marketing. Ishaan brings a strong blend of strategic thinking, market understanding, and execution capability to the table. What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail. He has a calm and solution-oriented approach, especially during high-pressure situations and tight timelines.\n\nHis understanding of brand communication, coordination with cross-functional teams, and ability to maintain strong relationships with stakeholders made him a valuable asset to the organization. Beyond his professional capabilities, Ishaan is also a dependable colleague and a great team player who is always willing to support and collaborate.\n\nI genuinely appreciate the time we worked together and would highly recommend him to any organization looking for a sincere, capable, and growth-oriented marketing professional. Wishing him continued success ahead.", "p": "What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail."}, {"n": "Ankur Tewari", "t": "Head of Sales, Ex Ferrero | Aircel | Cadbury", "r": "Senior to Ishaan, but didn't manage him directly", "d": "June 2026", "x": "Ishaan Jain is an exceptionally focused individual who picks up new challenges very quickly. He actively unlearns , owns up his mistakes, and continuously improves — a mindset that’s critical in fast-evolving environment.Ishaan collates data methodically, bringing clarity and precision to decision-making. Despite his young age, he demonstrates a level of maturity and strategic thinking that's truly impressive.\nOne of his strongest traits is how he uses technology to the fullest — leveraging tools and digital solutions to streamline workflows, enhance efficiency, and drive results. This tech-savvy approach, combined with his analytical rigor and accountability, makes him a highly valuable asset in any growth-oriented organization.", "p": "Despite his young age, he demonstrates a level of maturity and strategic thinking that's truly impressive."}, {"n": "Madhav Poddar", "t": "ISB Co’27 | Founding Member, Pyvot | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "April 2025", "x": "I had the opportunity to work closely with Ishaan during his time as a Key Account Manager at Zomato, and his dedication and thoughtful approach to work was exemplary.\n\nHe brings a sharp, curious mindset and always takes the initiative to look at problems from a unique viewpoint. He always backs his ideas with strong research and a deep understanding of all fields. His ability to think creatively and critically made him a valuable voice in team discussions. His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.\n\nI am confident that he will add value wherever he goes.", "p": "His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach."}, {"n": "Harman Singh", "t": "Key Accounts Manager at Toprankers | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "March 2025", "x": "I’ve had the pleasure of working with Ishaan, and I can confidently say he is a top-tier sales and account management professional. His ability to build strong client relationships, identify growth opportunities, and drive results is truly impressive. Beyond his skills, he brings professionalism, dedication, and a strategic mindset to every interaction.", "p": "I can confidently say he is a top-tier sales and account management professional."}, {"n": "Palak Jain", "t": "Social Media @ District By Zomato", "r": "Worked with Ishaan on different teams", "d": "March 2025", "x": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move! There’s never a dull moment with him around; he hums his way through challenges with a big smile and an even bigger dose of positivity. It’s been amazing to be a small part of his journey, and I have no doubt he’s headed for something incredible!", "p": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move!"}, {"n": "Dr. Vivek K. Verma", "t": "Assistant Professor, Program Co-Ordinator", "r": "Was Ishaan’s teacher", "d": "July 2023", "x": "It is with great enthusiasm and genuine admiration that I provide a heartfelt recommendation for my exceptional former student, Ishaan. Throughout his university journey, Ishaan's passion for the finance domain shone brightly, as did his unwavering dedication to excellence. With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me through his abilities, knowledge and the numerous projects he undertook. Beyond his academic achievements, Ishaan's personal qualities of curiosity and a hunger for knowledge are truly commendable. I firmly believe that Ishaan will continue to thrive and make significant contributions in any academic or industrial role he pursues. It was an absolute privilege to teach and collaborate with Ishaan, and I wholeheartedly endorse him for his bright future ahead in any future course of actions. Keep it up Good luck for your future endeavors Ishaan. Have a great career ahead.", "p": "With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me."}, {"n": "Bidisha Roy", "t": "Heading Entrepreneurship & Incubation, Amity University | Former Executive Director, St. Xavier’s University", "r": "Was Ishaan’s mentor", "d": "May 2023", "x": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills, along with high capabilities for end-to-end handling of Conferences. He played significant role in Coordination of ‘National Seminar on Insurance’ organized by the Centre for Incubation, Consultancy & Entrepreneurship (CICE) of St. Xavier’s University, Kolkata.", "p": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills."}, {"n": "Carmel De Rosario", "t": "Senior Human Resources Executive at Infiflex Technologies", "r": "Was Ishaan’s client", "d": "March 2023", "x": "Ishaan is a smart and hard worker who is good at multi-tasking and team handling.", "p": "Ishaan is a smart and hard worker who is good at multi-tasking and team handling."}, {"n": "Shania Williams", "t": "Business Development Executive at Accops", "r": "Was Ishaan’s client", "d": "March 2023", "x": "Ishaan is disciplined and functions very well under pressure.", "p": "Ishaan is disciplined and functions very well under pressure."}];
+const initials = (n) => n.replace(/^Dr\.\s*/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+$('#recs').innerHTML = RECS.map((r, i) => `<figure class="rec"><div class="qm" aria-hidden="true">“</div><blockquote>${esc(r.p)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(initials(r.n))}</span><span class="who"><b>${esc(r.n)}</b><span>${esc(r.t)}</span><i>${esc(r.r)} · ${esc(r.d)}</i></span></figcaption>${r.x.trim() !== r.p.trim() ? `<button class="more" type="button" data-rec="${i}">Read the full recommendation →</button>` : ''}</figure>`).join('');
+$('#recs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rec]'); if (!b) return; const r = RECS[+b.dataset.rec];
+  const box = document.createElement('div'); box.className = 'rbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Recommendation from ' + r.n);
+  box.innerHTML = `<article><span class="lab"></span><h3></h3><span class="t"></span><p></p><button class="pill solid" type="button" style="align-self:flex-start">Close</button></article>`;
+  box.querySelector('.lab').textContent = 'LINKEDIN RECOMMENDATION · ' + r.d.toUpperCase(); box.querySelector('h3').textContent = r.n; box.querySelector('.t').textContent = r.t + ' · ' + r.r; box.querySelector('p').textContent = r.x;
+  box.addEventListener('click', (ev) => { if (ev.target === box || ev.target.closest('button')) box.remove(); });
+  document.body.appendChild(box); box.querySelector('button').focus();
+});
+window.addEventListener('keydown', (e) => { const rb = document.querySelector('.rbox'); if (rb && e.key === 'Escape') rb.remove(); });
 const AWARDS = [
   { t: 'Winner', e: 'Consumer Behaviour One Day Challenge', o: 'Masters’ Union × Pepperfry', y: '2026', img: 'assets/cert-pepperfry-odc.jpg', cap: 'Certificate: Winner, Consumer Behaviour One Day Challenge' },
   { t: 'Merit scholar', e: 'One of 20 picked from a cohort of 400+', o: 'Masters’ Union', y: '2026' },
@@ -567,6 +592,8 @@ S.find((s) => s.id === 'ora').story = {
   d: 'I launched my own perfume brand. I sourced raw materials and packaging from Delhi NCR’s wholesale markets and, too tight on capital for a bottler, mixed and bottled every unit myself.',
   r: '₹2.5L+ in sales in 8 weeks, through offline pop-up stalls across Gurgaon.'
 };
+S.find((s) => s.id === 'zomato').quote = { t: 'His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.', by: 'Madhav Poddar, ISB Co’27 · Ex-Zomato · worked with Ishaan on the same team (LinkedIn recommendation)' };
+S.find((s) => s.id === 'linc').quote = { t: 'What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail.', by: 'Mayank Sagar, Assistant Marketing Manager @ Linc (Pentonic) · worked with Ishaan on the same team (LinkedIn recommendation)' };
 const PROFILE = { pdf: 'Ishaan-Jain-Resume.pdf', headshot: 'assets/headshot.jpg', lookingFor: '' };
 S.find((s) => s.id === 'linc').photos = [{ src: 'assets/photo-linc-expo.jpg', alt: 'At the Pentonic stand at an international trade show, with visiting buyers', cap: 'At the Pentonic stand, meeting buyers at an international trade show' }];
 S.find((s) => s.id === 'mu').photos = [{ src: 'assets/cert-pepperfry-odc.jpg', alt: "Masters' Union certificate: Winner, Consumer Behaviour One Day Challenge", cap: "Certificate: Winner, Consumer Behaviour One Day Challenge (Pepperfry)" }, { src: 'assets/photo-mu-odc.jpg', alt: "Holding the One Day Challenge winner's trophy at Masters' Union", cap: "Winner, Consumer Behaviour One Day Challenge with Pepperfry" }];
@@ -585,7 +612,7 @@ if (PROFILE.lookingFor) { const l = $('#look'); l.textContent = PROFILE.lookingF
       ${PROFILE.headshot ? `<img src="${PROFILE.headshot}" alt="Ishaan Jain" style="width:88px;height:88px;border-radius:50%;object-fit:cover">` : ''}
       <h1>Ishaan Jain</h1>
       <p class="sub">Brand, growth &amp; global expansion · Gurgaon</p>
-      <div class="row2"><a href="mailto:ishaan.jain2027@mastersunion.org">ishaan.jain2027@mastersunion.org</a><span>·</span><a href="https://www.linkedin.com/in/ishaan-jain-b99033201/">LinkedIn</a></div>
+      <div class="row2"><a href="mailto:ishaan.jain2027@mastersunion.org">ishaan.jain2027@mastersunion.org</a><span>·</span><a href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a></div>
       ${PROFILE.lookingFor ? `<p class="look">${esc(PROFILE.lookingFor)}</p>` : ''}
     </div>
     <section><h2>SUMMARY</h2><p style="margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#2A2824">International business and growth professional with experience expanding consumer brands across 50+ countries. Generated ₹2 Cr+ incremental revenue in 3 quarters through global product launches and built a ₹35 lakh+ cross-border e-commerce venture. Skilled in export marketing, distributor development, key account management and commercial growth.</p></section>
