@@ -237,6 +237,20 @@ section.band{padding:72px 0;border-top:1px solid var(--line)}
 .awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1000px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.awards{grid-template-columns:minmax(0,1fr)}}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}}
+.ecard{display:flex;flex-direction:column;padding:0;border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;background:#111317;border:1px solid #23262c;color:var(--ink);font:inherit;transition:transform .25s ease,border-color .25s ease}
+.ecard:hover{transform:translateY(-3px);border-color:#3a3d44}
+.ecard .eh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px}
+.ecard .eh .logo{flex:1;max-width:190px}
+.ecard .eh .mono{color:rgba(255,255,255,.8);font-size:11px;letter-spacing:.12em;white-space:nowrap}
+.ecard .eb{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px}
+.ecard .eb b{font:400 26px/1.15 'Instrument Serif',serif}
+.ecard .eo{font-size:13px;color:var(--mute)}
+.ecard ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.ecard li{display:flex;gap:9px;font-size:13.5px;line-height:1.45;color:#D9D5CC}
+.ecard li::before{content:'';flex:none;width:6px;height:6px;border-radius:2px;margin-top:7px;background:var(--gold)}
+.ecard .go{margin-top:10px;font-size:13px;font-weight:500;color:var(--gold)}
 .award{display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:18px;background:linear-gradient(180deg,#15171b,#101215);border:1px solid #23262c}
 .award .laurel{width:40px;height:40px;color:var(--gold);margin-bottom:4px}
 .award .laurel svg{width:100%;height:100%}
@@ -315,7 +329,7 @@ body.lock{overflow:hidden}
 <a class="txt" href="#words">Recommendations</a>
 <a class="txt" href="#recognition">Recognition</a>
 <a class="txt" href="#contact">Contact</a>
-<a class="txt" href="#resume">Résumé</a>
+<a class="txt" href="#education">Education</a>
 <a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
 <a class="pill" href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a>
 <a class="pill solid" href="#contact">Book a meeting</a>
@@ -343,6 +357,13 @@ body.lock{overflow:hidden}
 <div class="wrap">
 <div class="head"><h2>Recognition</h2><p>Wins and selections along the way. Where there is a certificate or trophy, you can open it.</p></div>
 <div class="awards" id="awards"></div>
+</div>
+</section>
+
+<section class="band" id="education">
+<div class="wrap">
+<div class="head"><h2>Education</h2><p>Fifteen years at DPS Megacity, a B.Com at St. Xavier’s, and now a PGP at Masters’ Union. Each one has a stall in the hall.</p></div>
+<div class="edu" id="edu"></div>
 </div>
 </section>
 
@@ -600,7 +621,7 @@ function brochure() {
       <ul class="pts" style="--dot:${dot}">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
       ${s.story ? gfxCard.replace('class="gfx"', 'class="gfx inpage"') : ''}
       ${s.quote ? `<div class="quote" style="--q:${ink}">“${esc(s.quote.t)}”<cite>${esc(s.quote.by)}</cite></div>` : ''}
-      ${s.photos && s.photos.length ? `<span class="lbl" style="color:${ink}">PROOF</span><div class="gal">${s.photos.map((ph) => `<figure><button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"><span>${esc(ph.cap || '')}</span></button></figure>`).join('')}</div>` : ''}
+      ${s.photos && s.photos.length ? `<span class="lbl" style="color:${ink}">IN PICTURES</span><div class="gal">${s.photos.map((ph) => `<figure><button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"><span>${esc(ph.cap || '')}</span></button></figure>`).join('')}</div>` : ''}
       <div class="foot"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact" style="background:${ink};color:#fff">Get in touch</a></div>
     </div>
   </div>
@@ -614,8 +635,8 @@ function render() {
   let h = '';
   const door = st.stage === 'entrance' || st.stage === 'entering';
   if (door && !document.body.classList.contains('door')) window.scrollTo(0, 0);
-  document.body.classList.toggle('door', door && !document.body.classList.contains('cvmode'));
-  if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#resume">Skip the tour: résumé view</a></div>`;
+  document.body.classList.toggle('door', door && !st.skipped && !document.body.classList.contains('cvmode'));
+  if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#recognition" data-act="skip">Skip the tour</a></div>`;
   if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
   if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK AROUND · CLICK A STALL</span></div>
     <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}${LOUNGE_ON ? `<button class="chip lchip" type="button" data-act="lounge" aria-label="Visit the lounge: life off the clock"><span class="mono">THE LOUNGE</span><span class="lg"><span class="lw">off the clock</span></span></button>` : ''}</div>`;
@@ -646,8 +667,8 @@ ui.addEventListener('click', (e) => {
   const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
   const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
   const li = e.target.closest('[data-item]'); if (li) { if (api) api.loungeFocus(li.dataset.item); return; }
-  const a = e.target.closest('[data-act]'); if (!a) return;
-  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
+  const a = e.target.closest('[data-act]'); if (!a) return; if (a.tagName === 'A') e.preventDefault();
+  ({ skip: () => { st.skipped = true; render(); requestAnimationFrame(() => $('#recognition').scrollIntoView({ behavior: 'smooth' })); }, enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
 });
 window.addEventListener('keydown', (e) => {
   const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.remove(); return; }
@@ -679,6 +700,13 @@ $('#recs').addEventListener('click', (e) => {
   document.body.appendChild(box); box.querySelector('button').focus();
 });
 window.addEventListener('keydown', (e) => { const rb = document.querySelector('.rbox'); if (rb && e.key === 'Escape') rb.remove(); });
+const EDU = [
+  { go: 'mu', logo: 'assets/logo-mu-white.png', ratio: 4.94, bg: '#0A0A0A', y: '2026 – present', t: 'PGP in Technology & Business Management', o: 'Masters’ Union, Gurgaon', p: ['Merit scholarship: one of 20 from a cohort of 400+', 'Core committee of the FoCoS Club, 1 of 9', 'Winner, Pepperfry Consumer Behaviour One Day Challenge'] },
+  { go: 'school', sub: 'sxu', logo: 'assets/logo-sxuk-white.png', ratio: 3.2, bg: '#0F2A5C', y: '2020 – 2023', t: 'B.Com (Hons) · CGPA 7.85 / 10', o: 'St. Xavier’s University, Kolkata', p: ['Elected Treasurer of XCMS, 1 of 200', '5 podium finishes at national inter-college competitions', 'Top 10 of 2,000+ teams, SRCC Business Conclave 2023'] },
+  { go: 'school', sub: 'dps', logo: 'assets/logo-dps-white.png', ratio: 3.2, bg: '#04733F', y: '2005 – 2020', t: 'ISC 90.5% · ICSE 91.6%', o: 'Delhi Public School Megacity, Kolkata', p: ['100/100 in Commerce, ICSE Class 10', 'Captain of the Interact Club (Social Wing)', 'Board of Directors (1 of 8), Megabizz 2019'] }
+];
+$('#edu').innerHTML = EDU.map((e, i) => `<button class="ecard" type="button" data-edu="${i}" aria-label="Open the ${esc(e.o)} brochure"><div class="eh" style="background:${e.bg}"><span class="logo" role="img" aria-label="${esc(e.o)} logo" style="background-image:url('${e.logo}');height:46px;background-position:left center"></span><span class="mono">${esc(e.y)}</span></div><div class="eb"><b>${esc(e.t)}</b><span class="eo">${esc(e.o)}</span><ul>${e.p.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><span class="go">Open the brochure →</span></div></button>`).join('');
+$('#edu').addEventListener('click', (ev) => { const c = ev.target.closest('[data-edu]'); if (!c) return; const e = EDU[+c.dataset.edu]; if (e.sub) st.sub = e.sub; expo.scrollIntoView({ behavior: 'smooth' }); visit(e.go); });
 const AWARDS = [
   { t: 'Winner', e: 'Consumer Behaviour One Day Challenge', o: 'Masters’ Union × Pepperfry', y: '2026', img: 'assets/cert-pepperfry-odc.jpg', cap: 'Certificate: Winner, Consumer Behaviour One Day Challenge' },
   { t: 'Merit scholar', e: 'One of 20 picked from a cohort of 400+', o: 'Masters’ Union', y: '2026' },
@@ -690,7 +718,7 @@ const AWARDS = [
   { t: 'Winner, Best Out of Waste', e: 'BONFIRE’22', o: 'The Bhawanipur Education Society College', y: '2022', img: 'assets/cert-bonfire22.jpg', cap: 'BONFIRE’22 · Best Out of Waste · 1st' }
 ];
 const LAUREL = '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 40c-7-4-10-12-8-21"/><path d="M31 40c7-4 10-12 8-21"/><path d="M12 33c-3 0-5-2-6-4 3-1 5 0 6 4z"/><path d="M10 26c-3-1-4-3-4-5 3 0 4 2 4 5z"/><path d="M10 19c-2-2-2-4-1-6 2 1 3 3 1 6z"/><path d="M36 33c3 0 5-2 6-4-3-1-5 0-6 4z"/><path d="M38 26c3-1 4-3 4-5-3 0-4 2-4 5z"/><path d="M38 19c2-2 2-4 1-6-2 1-3 3-1 6z"/><path d="M24 12l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5-3.6-3.5 5-.7z"/></g></svg>';
-$('#awards').innerHTML = AWARDS.map((a) => `<article class="award"><div class="laurel">${LAUREL}</div><span class="mono">${esc(a.y)}</span><h3>${esc(a.t)}</h3><p class="ev">${esc(a.e)}</p><p class="org">${esc(a.o)}</p>${a.img ? `<button type="button" class="proof" data-zoom="${a.img}" data-cap="${esc(a.cap)}"><img src="${a.img}" alt="" loading="lazy"><span>View the proof</span></button>` : ''}</article>`).join('');
+$('#awards').innerHTML = AWARDS.map((a) => `<article class="award"><div class="laurel">${LAUREL}</div><span class="mono">${esc(a.y)}</span><h3>${esc(a.t)}</h3><p class="ev">${esc(a.e)}</p><p class="org">${esc(a.o)}</p>${a.img ? `<button type="button" class="proof" data-zoom="${a.img}" data-cap="${esc(a.cap)}"><img src="${a.img}" alt="" loading="lazy"><span>${/trophy/.test(a.img) ? 'See the trophy' : 'See the certificate'} →</span></button>` : ''}</article>`).join('');
 $('#awards').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, z.dataset.cap); });
 
 
