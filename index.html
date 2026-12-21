@@ -252,7 +252,8 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 .lcard h3{margin:0;font:400 32px/1.1 'Instrument Serif',serif;color:#1A1A1A}
 .lcard p{margin:0;font-size:15px;line-height:1.55;color:#3E3B36}
 .lthumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}
-.lthumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:1}.lthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lchips{display:flex;flex-wrap:wrap;gap:5px}.lchips span{font:500 11px Inter,sans-serif;color:#5C4A40;background:#F1E9DC;border-radius:999px;padding:3px 9px}
+.lthumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}.lthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .lnav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid #E7E2D7}
 .lnav button{border:0;background:none;padding:8px 0;min-height:40px;font:500 13px Inter,sans-serif;color:#5C5850;cursor:pointer}
 .lnav button:hover{color:#1A1A1A}
@@ -316,6 +317,26 @@ section.band{padding:72px 0;border-top:1px solid var(--line)}
 .awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1000px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.awards{grid-template-columns:minmax(0,1fr)}}
+.oem{font:italic 400 1.08em 'Instrument Serif',serif;color:var(--gold);letter-spacing:0}
+.olink{color:var(--gold)}
+.otable{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);background:#E9E4DA}
+.otable img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.opin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:rgba(14,15,18,.86);color:var(--gold);font:600 16px 'Space Grotesk',sans-serif;box-shadow:0 0 0 2px var(--gold),0 8px 18px rgba(0,0,0,.35);transition:transform .2s ease}
+.opin:hover{transform:translate(-50%,-50%) scale(1.08)}
+.opin::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(243,198,119,.55);animation:opulse 2.2s ease-out infinite}
+.opin[aria-expanded=true]{background:var(--gold);color:#0E0F12}.opin[aria-expanded=true]::after{display:none}
+@keyframes opulse{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.ocard{position:absolute;width:min(340px,40%);background:#FBF9F4;color:#1A1A1A;border-radius:16px;padding:16px 18px 14px;box-shadow:0 24px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:7px;z-index:3;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.ocard .lab{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8A857B}
+.ocard h3{margin:0;font:400 26px/1.1 'Instrument Serif',serif;color:#1A1A1A}
+.ocard p{margin:0;font-size:13.5px;line-height:1.5;color:#3E3B36}
+.ocard .lthumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.olist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.oit{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font:500 13px Inter,sans-serif;color:#D9D5CC;cursor:pointer;text-align:left}
+.oit b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(243,198,119,.14);color:var(--gold);font:600 12px 'Space Grotesk',sans-serif}
+.oit[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
+@media(max-width:1000px){.olist{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.otable{border-radius:16px}.opin{width:30px;height:30px;font-size:13px}.ocard{position:static;width:auto;margin-top:12px}.olist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .award{display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:18px;background:linear-gradient(180deg,#15171b,#101215);border:1px solid #23262c}
 .award .laurel{width:40px;height:40px;color:var(--gold);margin-bottom:4px}
 .award .laurel svg{width:100%;height:100%}
@@ -393,6 +414,7 @@ body.lock{overflow:hidden}
 <nav aria-label="Primary">
 <a class="txt" href="#words">Recommendations</a>
 <a class="txt" href="#recognition">Recognition</a>
+<a class="txt" href="#offclock">Off the clock</a>
 <a class="txt" href="#contact">Contact</a>
 <a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
 <a class="pill" href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a>
@@ -422,6 +444,14 @@ body.lock{overflow:hidden}
 <div class="wrap">
 <div class="head"><h2>Recognition</h2><p>Wins and selections along the way. Where there is a certificate or trophy, you can open it.</p></div>
 <div class="awards" id="awards"></div>
+</div>
+</section>
+
+<section class="band" id="offclock">
+<div class="wrap">
+<div class="head"><h2>Off the <em class="oem">clock</em></h2><p>The stalls show the work. This is what’s on my table when the expo closes. Tap anything, or <a href="#lounge" class="olink">walk into the lounge →</a></p></div>
+<div class="otable" id="otable"><img src="assets/life/flatlay.jpg" srcset="assets/life/flatlay-s.jpg 800w, assets/life/flatlay.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="A table with a food-drive ration kit, headphones, a passport and boarding pass, polaroids, a film camera, a cricket ball and a coffee" loading="lazy"></div>
+<div class="olist" id="olist"></div>
 </div>
 </section>
 
@@ -547,21 +577,23 @@ const SUBS = {
 };
 const GT = { dse: 'Route map', zomato: 'Kolkata Dining Out', linc: 'Global footprint', mu: 'The cohort', ora: 'Range and launch' };
 /* ---- the lounge: life outside work (fill in your own details) ---- */
+const LIFE = (n, cap) => ({ src: `assets/life/${n}.jpg`, thumb: `assets/life/${n}-s.jpg`, label: cap, cap });
 const LOUNGE = {
-  book: { title: '', author: '' },
-  trip: { from: '', to: '' },
-  photos: [], // e.g. { src: 'assets/life-1.jpg', label: 'Goa, 2024' }
+  trip: { from: 'CCU', to: 'GOI' },
+  passportLine: '6 countries · 3 continents',
+  give: { club: 'LEO CLUB · KOLKATA SEALDAH', line: '5 DRIVES · 5,000+ PEOPLE FED' },
+  photos: [LIFE('wall-convocation-2024', 'Graduation, 2024'), LIFE('wall-hampta-2024', 'Hampta Pass, 2024'), LIFE('wall-goa-2024', 'Goa, 2024'), LIFE('wall-babylon-2022', 'Kolkata, 2022'), LIFE('wall-goa-2026', 'Goa, 2026')],
   items: [
-    { id: 'book', label: 'Reading', title: '[Book title]', line: '[One line on why this book stayed with you.]' },
-    { id: 'phones', label: 'On repeat', title: '[Artist, album or podcast]', line: '[What you play when you need to focus, or to switch off.]' },
-    { id: 'passport', label: 'Travel', title: '[Favourite place]', line: '[A trip you still talk about, and what it taught you.]' },
-    { id: 'camera', label: 'Weekends', title: '[What a free Saturday looks like]', line: '[A hobby you make time for.]' },
-    { id: 'coffee', label: 'How I start the day', title: '[Your morning ritual]', line: '[The small habit that keeps you going.]' },
-    { id: 'ball', label: 'Sport', title: '[The game you play or follow]', line: '[Your team, your position, or your proudest match.]' },
-    { id: 'wall', label: 'Photo wall', title: 'Off the clock', line: '[A line about the people and places in these photos.]' }
+    { id: 'passport', label: 'Travel', title: 'Mountains, then the sea', line: 'I walked over Hampta Pass in the snow, and I keep going back to Goa for the opposite: sea, sunsets and nowhere to be. Work has since stamped São Paulo, Riyadh, Dubai and Frankfurt into the passport too.', chips: ['India', 'Nepal', 'Brazil', 'Saudi Arabia', 'UAE', 'Germany'], photos: [LIFE('travel-goa-2026', 'Goa, 2026'), LIFE('travel-saopaulo-2025', 'São Paulo, 2025'), LIFE('travel-diriyah-2025', 'Diriyah, 2025'), LIFE('travel-dubai-2025', 'Dubai, 2025'), LIFE('travel-frankfurt-2026', 'Frankfurt, 2026')] },
+    { id: 'ball', label: 'Sport', title: 'Purple and gold, always', line: 'I played cricket for my school team in Kolkata, and these days I do my best work in the Eden Gardens stands, shouting for KKR.', photos: [LIFE('sport-edengardens-2024', 'Eden Gardens, IPL 2024')] },
+    { id: 'coffee', label: 'Food', title: 'Always finding the next table', line: 'Most weekends I’m hunting for a new place to eat, from Kolkata’s old cafés to whatever just opened in Gurgaon, and every trip gets planned around at least one meal.', photos: [LIFE('food-dubai-2025', 'Dubai, 2025'), LIFE('food-saopaulo-2025', 'São Paulo, 2025')] },
+    { id: 'camera', label: 'Behind the lens', title: 'The lights are mine to capture', line: 'I’m usually the one behind the camera, chasing Diwali diyas, golden hours and the shot my friends end up asking me for.', photos: [LIFE('camera-diwali-2023', 'Diwali, 2023')] },
+    { id: 'phones', label: 'On repeat', title: 'Pritam on repeat', line: 'My playlists swing from Pritam and Arijit to One Direction and Shawn Mendes, and “Tere Liye” topped my 2026 recap. A live gig still beats all of it: Badshah in 2022, Zomaland in 2024, Bismil last December.', photos: [LIFE('music-zomaland-2024', 'Zomaland, Kolkata, 2024')] },
+    { id: 'book', label: 'Giving back', title: 'Giving back started early', line: 'I captained my school’s Interact Club, then led the Leo Club of Kolkata Sealdah: 5 food drives and 5,000+ people fed. That’s where I learnt that organising people is the hard part.' },
+    { id: 'wall', label: 'Photo wall', title: 'Moments I keep coming back to', line: 'Graduation day, snow on Hampta Pass, sunsets in Goa and a red jacket at Babylon: a few of the days that made me.' }
   ]
 };
-const LOUNGE_ON = false; // switch on once the real details are in
+const LOUNGE_ON = true;
 const LI = LOUNGE.items;
 const st = { stage: 'entrance', sel: null, open: false, sub: 'dps', item: null };
 let api = null, pending = null, wasOpen = false;
@@ -741,7 +773,7 @@ function render() {
   if (st.stage === 'lounge-entering') h = `<span class="moving mono">WALKING INTO THE LOUNGE…</span>`;
   if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
     const k = LI.findIndex((x) => x.id === st.item), it = LI[k];
-    const card = it && st.stage === 'lounge' ? `<div class="lcard rise" role="dialog" aria-label="${esc(it.label)}"><span class="lab mono">${k + 1} OF ${LI.length} · ${esc(it.label.toUpperCase())}</span><h3>${esc(it.title)}</h3><p>${esc(it.line)}</p>${it.id === 'wall' && LOUNGE.photos.length ? `<div class="lthumbs">${LOUNGE.photos.map((ph) => `<button type="button" data-zoom="${esc(ph.src)}" data-cap="${esc(ph.label || '')}" aria-label="Open photo: ${esc(ph.label || '')}"><img src="${esc(ph.src)}" alt=""></button>`).join('')}</div>` : ''}<div class="lnav"><button type="button" data-act="lprev">← ${esc(LI[(k + LI.length - 1) % LI.length].label)}</button><button type="button" data-act="lnext">${esc(LI[(k + 1) % LI.length].label)} →</button></div></div>` : '';
+    const card = it && st.stage === 'lounge' ? `<div class="lcard rise" role="dialog" aria-label="${esc(it.label)}"><span class="lab mono">${k + 1} OF ${LI.length} · ${esc(it.label.toUpperCase())}</span><h3>${esc(it.title)}</h3><p>${esc(it.line)}</p>${it.chips ? `<div class="lchips">${it.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}${(it.id === 'wall' ? LOUNGE.photos : it.photos || []).length ? `<div class="lthumbs">${(it.id === 'wall' ? LOUNGE.photos : it.photos).map((ph) => `<button type="button" data-zoom="${esc(ph.src)}" data-cap="${esc(ph.label || '')}" aria-label="Open photo: ${esc(ph.label || '')}"><img src="${esc(ph.thumb || ph.src)}" alt="${esc(ph.label || '')}" loading="lazy"></button>`).join('')}</div>` : ''}<div class="lnav"><button type="button" data-act="lprev">← ${esc(LI[(k + LI.length - 1) % LI.length].label)}</button><button type="button" data-act="lnext">${esc(LI[(k + 1) % LI.length].label)} →</button></div></div>` : '';
     h = `<div class="top"><button class="pill glass" type="button" data-act="${it ? 'lback' : 'lleave'}">${it ? '← The lounge' : '← Back to the hall'}</button><span class="hint mono">THE LOUNGE · TAP ANYTHING NUMBERED</span></div>${card}
     <div class="lrow rise">${LI.map((x, i) => `<button class="lit" type="button" data-item="${x.id}" aria-pressed="${x.id === st.item}"><b>${i + 1}</b>${esc(x.label)}</button>`).join('')}</div>`;
   }
@@ -807,7 +839,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') step(-1);
 });
 const cvMode = () => { const on = location.hash === '#resume'; document.body.classList.toggle('cvmode', on); if (on) { document.body.classList.remove('door'); window.scrollTo(0, 0); } else render(); };
-const fromHash = () => { const id = location.hash.slice(1); if (id === 'lounge') { goLoungeUI(); return; } if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
+const fromHash = () => { const id = location.hash.slice(1); if (id === 'lounge') { expo.scrollIntoView({ behavior: 'smooth' }); goLoungeUI(); return; } if (id === 'resume' || document.body.classList.contains('cvmode')) { cvMode(); if (id === 'resume') return; } if (S.some((b) => b.id === id) && id !== st.sel) visit(id); };
 window.addEventListener('hashchange', fromHash);
 
 const RECS = [{"n": "Shahrukh Moin Khan", "t": "Founder at 7 Lakes Consulting", "r": "Was Ishaan’s mentor", "d": "November 2026", "x": "I was particularly impressed by his ability to think beyond conventional approaches and tackle problems with a fresh perspective. He possesses a strong problem-solving mindset, combining creativity with logical reasoning to arrive at thoughtful and effective solutions. What truly stands out is his willingness to question assumptions, explore unconventional ideas, and look at challenges from multiple angles. These qualities, coupled with his curiosity and analytical approach, make him a promising individual with great potential. I am confident that he will continue to make meaningful contributions wherever he goes and wish him the very best in his future endeavours.", "p": "I was particularly impressed by his ability to think beyond conventional approaches and tackle problems with a fresh perspective."}, {"n": "Ankur Tewari", "t": "Head of Sales, Ex Ferrero | Aircel | Cadbury", "r": "Senior to Ishaan, but didn’t manage him directly", "d": "June 2026", "x": "Ishaan Jain is an exceptionally focused individual who picks up new challenges very quickly. He actively unlearns , owns up his mistakes, and continuously improves — a mindset that’s critical in fast-evolving environment.Ishaan collates data methodically, bringing clarity and precision to decision-making. Despite his young age, he demonstrates a level of maturity and strategic thinking that’s truly impressive.\nOne of his strongest traits is how he uses technology to the fullest — leveraging tools and digital solutions to streamline workflows, enhance efficiency, and drive results. This tech-savvy approach, combined with his analytical rigor and accountability, makes him a highly valuable asset in any growth-oriented organization.", "p": "Despite his young age, he demonstrates a level of maturity and strategic thinking that’s truly impressive."}, {"n": "Mayank Sagar", "t": "Assistant Marketing Manager @ Linc (Pentonic)", "r": "Worked with Ishaan on the same team", "d": "May 2026", "x": "I had the pleasure of working closely with Ishaan Jain during our time at Linc, where he handled the Export Division as Deputy Manager – International Marketing. Ishaan brings a strong blend of strategic thinking, market understanding, and execution capability to the table. What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail. He has a calm and solution-oriented approach, especially during high-pressure situations and tight timelines.\n\nHis understanding of brand communication, coordination with cross-functional teams, and ability to maintain strong relationships with stakeholders made him a valuable asset to the organization. Beyond his professional capabilities, Ishaan is also a dependable colleague and a great team player who is always willing to support and collaborate.\n\nI genuinely appreciate the time we worked together and would highly recommend him to any organization looking for a sincere, capable, and growth-oriented marketing professional. Wishing him continued success ahead.", "p": "What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail."}, {"n": "Madhav Poddar", "t": "ISB Co’27 | Founding Member, Pyvot | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "April 2025", "x": "I had the opportunity to work closely with Ishaan during his time as a Key Account Manager at Zomato, and his dedication and thoughtful approach to work was exemplary.\n\nHe brings a sharp, curious mindset and always takes the initiative to look at problems from a unique viewpoint. He always backs his ideas with strong research and a deep understanding of all fields. His ability to think creatively and critically made him a valuable voice in team discussions. His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.\n\nI am confident that he will add value wherever he goes.", "p": "His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach."}, {"n": "Harman Singh", "t": "Key Accounts Manager at Toprankers | Ex-Zomato", "r": "Worked with Ishaan on the same team", "d": "March 2025", "x": "I’ve had the pleasure of working with Ishaan, and I can confidently say he is a top-tier sales and account management professional. His ability to build strong client relationships, identify growth opportunities, and drive results is truly impressive. Beyond his skills, he brings professionalism, dedication, and a strategic mindset to every interaction.", "p": "I can confidently say he is a top-tier sales and account management professional."}, {"n": "Palak Jain", "t": "Social Media @ District By Zomato", "r": "Worked with Ishaan on different teams", "d": "March 2025", "x": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move! There’s never a dull moment with him around; he hums his way through challenges with a big smile and an even bigger dose of positivity. It’s been amazing to be a small part of his journey, and I have no doubt he’s headed for something incredible!", "p": "Ishaan is a powerhouse of energy—diligent, proactive, and always on the move!"}, {"n": "Dr. Vivek K. Verma", "t": "Assistant Professor, Program Co-Ordinator", "r": "Was Ishaan’s teacher", "d": "July 2023", "x": "It is with great enthusiasm and genuine admiration that I provide a heartfelt recommendation for my exceptional former student, Ishaan. Throughout his university journey, Ishaan's passion for the finance domain shone brightly, as did his unwavering dedication to excellence. With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me through his abilities, knowledge and the numerous projects he undertook. Beyond his academic achievements, Ishaan's personal qualities of curiosity and a hunger for knowledge are truly commendable. I firmly believe that Ishaan will continue to thrive and make significant contributions in any academic or industrial role he pursues. It was an absolute privilege to teach and collaborate with Ishaan, and I wholeheartedly endorse him for his bright future ahead in any future course of actions. Keep it up Good luck for your future endeavors Ishaan. Have a great career ahead.", "p": "With an impeccable eye for detail and a natural inclination for analytical thinking, Ishaan consistently impressed me."}, {"n": "Bidisha Roy", "t": "Heading Entrepreneurship & Incubation, Amity University | Former Executive Director, St. Xavier’s University", "r": "Was Ishaan’s mentor", "d": "May 2023", "x": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills, along with high capabilities for end-to-end handling of Conferences. He played significant role in Coordination of ‘National Seminar on Insurance’ organized by the Centre for Incubation, Consultancy & Entrepreneurship (CICE) of St. Xavier’s University, Kolkata.", "p": "Ishaan is an asset to any organization with excellent Managerial & Leadership skills."}];
@@ -828,6 +860,28 @@ $('#recs').addEventListener('click', (e) => {
   document.body.appendChild(box); box.querySelector('button').focus();
 });
 window.addEventListener('keydown', (e) => { const rb = document.querySelector('.rbox'); if (rb && e.key === 'Escape') rb.remove(); });
+/* ---- Off the clock, on the page: the same seven cards as the lounge ---- */
+{
+  const PINS = { book: [.167, .306], phones: [.52, .242], passport: [.843, .274], camera: [.198, .726], ball: [.581, .774], coffee: [.833, .71], wall: [.48, .484] };
+  const tb = $('#otable'), list = $('#olist'); let open = 0, card = null;
+  const phone = () => matchMedia('(max-width:720px)').matches;
+  const cardHTML = (it, k) => `<span class="lab">${k + 1} · ${esc(it.label.toUpperCase())}</span><h3>${esc(it.title)}</h3><p>${esc(it.line)}</p>${it.chips ? `<div class="lchips">${it.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}${(it.id === 'wall' ? LOUNGE.photos : it.photos || []).length ? `<div class="lthumbs">${(it.id === 'wall' ? LOUNGE.photos : it.photos).map((ph) => `<button type="button" data-zoom="${esc(ph.src)}" data-cap="${esc(ph.label || '')}" aria-label="Open photo: ${esc(ph.label || '')}"><img src="${esc(ph.thumb || ph.src)}" alt="${esc(ph.label || '')}" loading="lazy"></button>`).join('')}</div>` : ''}`;
+  const draw = () => {
+    tb.querySelectorAll('.opin,.ocard').forEach((e) => e.remove()); if (card) { card.remove(); card = null; }
+    LI.forEach((it, k) => { const p = PINS[it.id]; if (!p) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'opin'; b.textContent = k + 1; b.style.left = p[0] * 100 + '%'; b.style.top = p[1] * 100 + '%'; b.setAttribute('aria-expanded', String(k === open)); b.setAttribute('aria-label', it.label); b.onclick = () => { open = open === k ? -1 : k; draw(); }; tb.appendChild(b); });
+    list.innerHTML = LI.map((it, k) => `<button type="button" class="oit" aria-pressed="${k === open}" data-o="${k}"><b>${k + 1}</b>${esc(it.label)}</button>`).join('');
+    if (open < 0) return;
+    const it = LI[open], p = PINS[it.id];
+    card = document.createElement('div'); card.className = 'ocard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', it.label); card.innerHTML = cardHTML(it, open);
+    if (phone()) { list.before(card); return; }
+    const right = p[0] > 0.55;
+    card.style.top = p[1] > 0.55 ? 'auto' : `calc(${p[1] * 100}% - 30px)`; if (p[1] > 0.55) card.style.bottom = `calc(${(1 - p[1]) * 100}% - 30px)`;
+    card.style[right ? 'right' : 'left'] = `calc(${(right ? 1 - p[0] : p[0]) * 100}% + 34px)`; tb.appendChild(card);
+  };
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (b) { open = +b.dataset.o; draw(); } });
+  $('#offclock').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, z.dataset.cap, z); });
+  let wasPhone = phone(); addEventListener('resize', () => { if (phone() !== wasPhone) { wasPhone = phone(); draw(); } }); draw();
+}
 const AWARDS = [
   { t: 'Winner', e: 'Consumer Behaviour One Day Challenge', o: 'Masters’ Union × Pepperfry', y: '2026', img: 'assets/cert-pepperfry-odc.jpg', cap: 'Certificate: Winner, Consumer Behaviour One Day Challenge' },
   { t: 'Merit scholar', e: 'One of 20 picked from a cohort of 400+', o: 'Masters’ Union', y: '2026' },
