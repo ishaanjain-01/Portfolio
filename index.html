@@ -16,7 +16,7 @@
 <meta name="description" content="Ishaan Jain: brand, growth and global expansion. An interactive 3D career expo with six stalls (DPS and St. Xavier’s, Door Step Essentials, Zomato, Linc, Masters’ Union and ORA), plus a one-page résumé view.">
 <meta name="claude:search" content="A personal portfolio set as an interactive 3D exhibition hall. Visitors start at the hall entrance at dusk, walk in, and visit six branded stalls, each handing out a brochure on one chapter of a career in brand, growth and global expansion. Dark, cinematic and realistic, like a trade-show or expo floor, with recognition, recommendations and contact details below.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Kaushan+Script&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0E0F12;--panel:#17191D;--line:#26282D;--ink:#F1EFEA;--mute:#A9A59C;--gold:#F3C677}
 *{box-sizing:border-box;min-width:0}
@@ -181,55 +181,63 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 .peek .cta{padding-top:9px;border-top:1px solid #E7E2D7;font:600 12px Inter,sans-serif;color:#5C5850}
 @media(prefers-reduced-motion:reduce){.peek{transition:none}}
 
-/* Zomato brochure: a restaurant menu that opens like a book */
-.mbook{--pw:min(480px,44vw);position:relative;width:calc(var(--pw) * 2);max-width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;perspective:2600px;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+/* Zomato brochure: a menu in Zomato's own brand kit (red and white, app-style items), opening like a book */
+.mbook{--zr:#E23744;--zi:#1C1C1C;--zg:#696969;--zl:#E8E8E8;--zt:#FFF1F2;--zgr:#24963F;--pw:min(470px,44vw);font-family:Figtree,Helvetica,Arial,sans-serif;position:relative;width:calc(var(--pw) * 2);max-width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;perspective:2600px;transition:transform .9s cubic-bezier(.45,0,.2,1)}
 .mbook:not(.open){transform:translateX(-25%)}
-.mright{grid-column:2;background:#FBF6EC;color:#2A1A14;border-radius:0 8px 8px 0;padding:26px 28px;display:flex;flex-direction:column;gap:13px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 18px 0 24px -18px rgba(0,0,0,.28);min-height:560px}
-.mcover{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,0,.2,1);z-index:2}
-.mbook.open .mcover{transform:rotateY(-180deg)}
-.mface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden}
-.mfront{background:radial-gradient(circle at 30% 20%,#7d2230,#4c0f18 70%);box-shadow:0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#EAD3A0;text-align:center;border-radius:0 8px 8px 0}
-.mfront::before{content:'';position:absolute;inset:16px;border:2px solid rgba(214,180,110,.75);border-radius:3px}
-.mfront::after{content:'';position:absolute;inset:24px;border:1px solid rgba(214,180,110,.45);border-radius:2px}
-.mfront .mwm{font:italic 800 clamp(48px,6vw,78px)/1 Poppins,sans-serif;letter-spacing:-.02em;color:#F2DDAE}
-.mfront .mm{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.42em;text-indent:.42em}
-.mfront .msub{font:italic 400 18px/1.35 'Instrument Serif',serif;opacity:.9}
-.mback{transform:rotateY(180deg);background:#F6EFE2;color:#2A1A14;padding:26px 28px;display:flex;flex-direction:column;gap:13px;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.32);border-radius:8px 0 0 8px;overflow-y:auto}
-.mk{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#9A2A34}
-.mt{font:400 28px/1.1 'Instrument Serif',serif;color:#2A1A14;margin:0}
-.mspec{display:flex;align-items:baseline;gap:10px;padding:11px 13px;border:1px dashed #C9A98A;border-radius:8px}
-.mspec b{font:400 40px/1 'Instrument Serif',serif;color:#9A2A34}.mspec span{font-size:13px;color:#5C4A40}
-.mstory{display:flex;flex-direction:column;gap:10px}
-.mstory b{display:block;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#9A2A34}
-.mstory span{font-size:13.5px;line-height:1.55;color:#3A2A22}
-.msec{display:flex;flex-direction:column;gap:7px}
-.msec h4{margin:0;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.22em;color:#9A2A34;display:flex;align-items:center;gap:8px}
-.msec h4::after{content:'';flex:1;height:1px;background:#DCC9B0}
-.mit{display:flex;align-items:baseline;gap:6px;font-size:14px;color:#2A1A14}
-.mit .mn{flex:0 1 auto}
-.mit .md{flex:1 1 20px;min-width:20px;border-bottom:1.5px dotted #B49478;transform-origin:0 50%;margin:0 2px;translate:0 -3px}
-.mit .mp{flex:none;font:600 14px 'Space Grotesk',sans-serif;color:#9A2A34}
-.mhl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
-.mhl li{font-size:13px;line-height:1.45;color:#3A2A22;padding-left:13px;position:relative}
-.mhl li::before{content:'·';position:absolute;left:2px;color:#9A2A34;font-weight:700}
-.mgb{font:italic 400 16px/1.4 'Instrument Serif',serif;color:#3A2A22;border-left:2px solid #9A2A34;padding-left:11px;margin:0}
-.mgb cite{display:block;font:500 11px Inter,sans-serif;font-style:normal;color:#7A6A60;margin-top:5px}
-.mfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7A6A60;padding-top:10px;border-top:1px solid #E5D7C4}
-.mfoot a{background:#9A2A34;color:#fff;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:600}
-.mbook.anim .mrv{opacity:0;transform:translateY(8px)}
-.mbook.anim.open .mrv{animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
-.mbook.anim.open .md{animation:mdl .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes mdl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.zr{grid-column:2;background:#fff;color:var(--zi);border-radius:0 16px 16px 0;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 16px 0 22px -18px rgba(0,0,0,.25);min-height:600px}
+.zc{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,0,.2,1);z-index:2}
+.mbook.open .zc{transform:rotateY(-180deg)}
+.zf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.zfront{background:var(--zr);border-radius:0 16px 16px 0;box-shadow:0 30px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:30px}
+.zfront .zlg{width:62%;aspect-ratio:5.04;background:url('assets/logo-zomato-white.png') center/contain no-repeat}
+.zfront .zm{font:700 30px/1 Figtree,sans-serif;letter-spacing:-.01em}
+.zfront .zs{font:500 14px/1.45 Figtree,sans-serif;opacity:.92}
+.zfront .zst{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:600 11px Figtree,sans-serif;letter-spacing:.08em;opacity:.85}
+.zback{transform:rotateY(180deg);background:#fff;color:var(--zi);border-radius:16px 0 0 16px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:inset -16px 0 22px -18px rgba(0,0,0,.25);overflow-y:auto}
+.zhd{display:flex;align-items:center;gap:12px}
+.zav{width:46px;height:46px;border-radius:12px;background:var(--zr) url('assets/logo-zomato-white.png') center/80% no-repeat;flex:none}
+.zhd b{display:block;font:700 19px/1.2 Figtree,sans-serif}.zhd span{font:500 12.5px Figtree,sans-serif;color:var(--zg)}
+.ztag{display:inline-flex;align-items:center;gap:5px;font:700 10.5px Figtree,sans-serif;letter-spacing:.04em;color:var(--zr);background:var(--zt);border-radius:6px;padding:3px 8px;align-self:flex-start}
+.zspec{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:var(--zt);border:1px solid #FAD4D8}
+.zspec b{font:800 40px/1 Figtree,sans-serif;color:var(--zr);letter-spacing:-.02em}.zspec span{font:500 13px/1.4 Figtree,sans-serif;color:#4F4F4F}
+.ztl{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:22px}
+.ztl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#F3C4C9}
+.ztl div{position:relative}
+.ztl div::before{content:'';position:absolute;left:-22px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--zr)}
+.ztl b{display:block;font:700 11px Figtree,sans-serif;letter-spacing:.08em;color:var(--zr)}
+.ztl span{font:400 13.5px/1.5 Figtree,sans-serif;color:#363636}
+.zsec{display:flex;flex-direction:column}
+.zsec h4{margin:0 0 4px;font:700 17px Figtree,sans-serif;color:var(--zi);display:flex;align-items:baseline;gap:6px}
+.zsec h4 small{font:500 12px Figtree,sans-serif;color:var(--zg)}
+.zit{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--zl)}
+.zit:last-child{border-bottom:0}
+.zit .zl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zit .zn{font:600 14.5px/1.3 Figtree,sans-serif;color:var(--zi)}.zit .zd{font:400 12.5px/1.35 Figtree,sans-serif;color:var(--zg)}
+.zit .zv{flex:none;min-width:84px;text-align:center;padding:7px 10px;border-radius:8px;border:1px solid var(--zr);color:var(--zr);background:#fff;font:700 14px Figtree,sans-serif;box-shadow:0 2px 6px rgba(226,55,68,.12)}
+.zbest{display:inline-flex;align-items:center;gap:4px;font:700 9.5px Figtree,sans-serif;letter-spacing:.06em;color:#fff;background:#E86B2D;border-radius:4px;padding:2px 6px;align-self:flex-start;margin-bottom:2px}
+.zhl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.zhl li{display:flex;gap:8px;font:400 13px/1.45 Figtree,sans-serif;color:#363636}
+.zhl li::before{content:'';flex:none;width:8px;height:8px;margin-top:6px;border-radius:2px;background:var(--zr);transform:rotate(45deg)}
+.zrev{border:1px solid var(--zl);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin:0}
+.zrev .zrh{display:flex;align-items:center;gap:10px}
+.zrev .zin{width:34px;height:34px;border-radius:50%;background:#EDEDED;display:grid;place-items:center;font:700 12px Figtree,sans-serif;color:#4F4F4F;flex:none}
+.zrev .zrh b{display:block;font:700 13.5px Figtree,sans-serif;color:var(--zi)}.zrev .zrh span{font:500 11.5px Figtree,sans-serif;color:var(--zg)}
+.zrev .zrh .zrec{margin-left:auto;font:700 10.5px Figtree,sans-serif;color:#fff;background:var(--zgr);border-radius:6px;padding:3px 7px;flex:none}
+.zrev p{margin:0;font:400 13.5px/1.5 Figtree,sans-serif;color:#363636}
+.zft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--zl);font:500 12.5px Figtree,sans-serif;color:var(--zg)}
+.zft a{background:var(--zr);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font:700 14px Figtree,sans-serif}
+.mbook.anim .zrv{opacity:0;transform:translateY(8px)}
+.mbook.anim.open .zrv{animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
 @media(max-width:760px){
 .mbook{width:100%;display:flex;flex-direction:column;perspective:1400px}
 .mbook:not(.open){transform:none}
-.mcover{position:relative;left:0;width:100%;transform:none!important;order:-1}
-.mback{position:relative;transform:none;border-radius:0;box-shadow:none;overflow:visible}
-.mfront{border-radius:0;transform-origin:50% 0;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .4s .5s}
-.mbook.open .mfront{transform:rotateX(100deg);opacity:0;pointer-events:none}
-.mright{border-radius:0;box-shadow:none;min-height:0;border-top:1px solid #E5D7C4}
+.zc{position:relative;left:0;width:100%;transform:none!important;order:-1}
+.zback{position:relative;transform:none;border-radius:0;box-shadow:none;overflow:visible}
+.zfront{border-radius:0;transform-origin:50% 0;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .4s .5s;z-index:3}
+.mbook.open .zfront{transform:rotateX(100deg);opacity:0;pointer-events:none}
+.zr{border-radius:0;box-shadow:none;min-height:0;border-top:8px solid #F4F4F4}
 }
-@media(prefers-reduced-motion:reduce){.mbook,.mcover,.mfront{transition:none}}
+@media(prefers-reduced-motion:reduce){.mbook,.zc,.zfront{transition:none}}
 
 /* lounge */
 .lchip{background:#2a1f17;color:#FFE2A8;box-shadow:inset 0 0 0 2px var(--gold)}
@@ -687,27 +695,31 @@ function menuBar(s, i) {
   </div>`;
 }
 /* the Zomato brochure is a restaurant menu: kitchen story on the left, the work as dishes on the right */
-const MAINS = ['Share of Kolkata Dining GMV managed', 'City dining ad revenue, largest portfolio', 'Average ROAS on ad campaigns', 'At 100% of target, all 18 months'];
+const MAINS = [['Share of Kolkata Dining GMV', 'managed in my portfolio'], ['City dining ad revenue', 'the largest ads portfolio in the city'], ['Average ROAS', 'on in-app ad campaigns'], ['At 100% of target', 'the only one of 12, all 18 months']];
+const tidyDate = (d) => d.replace(/\b([A-Z])([A-Z]{2})(?=[’\s]|$)/g, (m, a, b) => a + b.toLowerCase());
 function menuBrochure(s, i) {
   const anim = st.fold && !RM.matches;
-  const item = (n, p, cnt) => `<div class="mit"><span class="mn">${esc(n)}</span><span class="md" aria-hidden="true"></span><span class="mp${cnt ? ' cnt' : ''}">${esc(p)}</span></div>`;
+  const item = (n, d, v, o = {}) => `<div class="zit"><div class="zl">${o.best ? '<span class="zbest">★ BESTSELLER</span>' : ''}<span class="zn">${esc(n)}</span><span class="zd">${esc(d)}</span></div><span class="zv${o.cnt ? ' cnt' : ''}">${esc(v)}</span></div>`;
+  const by = s.quote ? s.quote.by.split(',') : [];
+  const who = (by[0] || '').trim(), meta = by.slice(1).join(',').replace(/\(LinkedIn recommendation\)/, '').replace(/worked with Ishaan on/, '').replace(/the same team/, 'same team').replace(/\s+/g, ' ').replace(/\s+·\s*$/, '').trim();
+  const specials = [0, 1, 2, 5].map((k) => s.points[k]).filter(Boolean);
   return `<div class="dlg" role="dialog" aria-modal="true" aria-label="Zomato menu">
   ${menuBar(s, i)}
   <div class="mbook${anim ? ' anim' : ' open'}">
-    <div class="mright">
-      <div class="msec mrv" style="animation-delay:.9s"><h4>STARTERS · THE ROLE</h4>${s.roles.map((ro) => item(ro.t, ro.d.replace(/^([A-Z]{3})/, (m) => m[0] + m.slice(1).toLowerCase()).replace(/– ([A-Z]{3})/, (m, a) => '– ' + a[0] + a.slice(1).toLowerCase()))).join('')}</div>
-      <div class="msec mrv" style="animation-delay:1s"><h4>MAINS · THE NUMBERS</h4>${s.metrics.map((m, k) => item(MAINS[k] || m.k, m.v, true)).join('')}</div>
-      <div class="msec mrv" style="animation-delay:1.1s"><h4>SPECIALS · HIGHLIGHTS</h4><ul class="mhl">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
-      ${s.quote ? `<div class="msec mrv" style="animation-delay:1.2s"><h4>FROM THE GUEST BOOK</h4><blockquote class="mgb">“${esc(s.quote.t)}”<cite>${esc(s.quote.by)}</cite></blockquote></div>` : ''}
-      <div class="mfoot mrv" style="animation-delay:1.3s"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact">Get in touch</a></div>
+    <div class="zr">
+      <div class="zsec zrv" style="animation-delay:.9s"><h4>Starters <small>(${s.roles.length}) · the role</small></h4>${s.roles.map((ro) => item(ro.t, ro.s + ' · Kolkata', tidyDate(ro.d))).join('')}</div>
+      <div class="zsec zrv" style="animation-delay:1s"><h4>Mains <small>(${s.metrics.length}) · the numbers</small></h4>${s.metrics.map((m, k) => item((MAINS[k] || [m.k])[0], (MAINS[k] || ['', ''])[1], m.v, { best: k === 0, cnt: true })).join('')}</div>
+      <div class="zsec zrv" style="animation-delay:1.1s"><h4>Specials <small>(${specials.length}) · highlights</small></h4><ul class="zhl">${specials.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+      ${s.quote ? `<div class="zsec zrv" style="animation-delay:1.2s"><h4>Reviews <small>(1) · from LinkedIn</small></h4><figure class="zrev"><div class="zrh"><span class="zin" aria-hidden="true">${esc(who.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span><div><b>${esc(who)}</b><span>${esc(meta)}</span></div><span class="zrec">Recommends</span></div><p>“${esc(s.quote.t)}”</p></figure></div>` : ''}
+      <div class="zft zrv" style="animation-delay:1.3s"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact">Get in touch</a></div>
     </div>
-    <div class="mcover">
-      <div class="mface mfront" aria-hidden="true"><span class="mm">STALL ${esc(s.stallNo)}</span><span class="mwm">zomato</span><span class="mm">THE MENU</span><span class="msub">${esc(s.roles[0].t)}<br>Kolkata · ${esc(s.years)}</span></div>
-      <div class="mface mback">
-        <span class="mk">FROM THE KITCHEN</span>
-        <p class="mt">The bet that got me hired</p>
-        <div class="mspec"><b class="cnt">${esc(s.metric)}</b><span>Chef’s special: share of ${esc(s.metricLabel.replace(/^of /, ''))} I managed</span></div>
-        ${s.story ? `<div class="mstory"><div><b>THE CHALLENGE</b><span>${esc(s.story.c)}</span></div><div><b>WHAT I DID</b><span>${esc(s.story.d)}</span></div><div><b>THE RESULT</b><span>${esc(s.story.r)}</span></div></div>` : ''}
+    <div class="zc">
+      <div class="zf zfront" aria-hidden="true"><div class="zst"><span>STALL ${esc(s.stallNo)}</span><span>${esc(s.years)}</span></div><span class="zlg"></span><span class="zm">Menu</span><span class="zs">${esc(s.roles[0].t)}<br>Kolkata</span></div>
+      <div class="zf zback">
+        <div class="zhd"><span class="zav" aria-hidden="true"></span><div><b>The bet that got me hired</b><span>From the kitchen · Kolkata</span></div></div>
+        <span class="ztag">★ CHEF’S SPECIAL</span>
+        <div class="zspec"><b class="cnt">${esc(s.metric)}</b><span>${esc(s.metricLabel)}, managed in my portfolio</span></div>
+        ${s.story ? `<div class="ztl"><div><b>THE CHALLENGE</b><span>${esc(s.story.c)}</span></div><div><b>WHAT I DID</b><span>${esc(s.story.d)}</span></div><div><b>THE RESULT</b><span>${esc(s.story.r)}</span></div></div>` : ''}
       </div>
     </div>
   </div>
