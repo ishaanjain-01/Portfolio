@@ -150,12 +150,13 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 .top>*{pointer-events:auto}
 .hint{background:rgba(10,11,14,.62);padding:12px 14px;border-radius:999px;color:#D5D1C8}
 .chips{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+@media(min-width:721px){.chips:has(.lchip){grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.chips:has(.lchip) .chip{padding:10px 8px 12px}}@media(min-width:1000px){.chips:has(.lchip){grid-template-columns:repeat(7,minmax(0,1fr))}}@media(max-width:1279px){.chip .sw{display:none}}
 .chip{min-height:96px;padding:10px 12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:6px;transition:transform .2s ease,box-shadow .2s ease}
 .chip .lg{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px}
 .wc{justify-content:center;text-align:center;flex-wrap:nowrap}
 .wc>span:last-child{max-width:9em}
 .chip:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.45)}
-.chip .mono{font-size:10px;opacity:.78;text-align:center}
+.chip .mono{font-size:10px;letter-spacing:.08em;opacity:.78;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logo{display:block;width:100%;background:left center/contain no-repeat}
 .word{display:inline-flex;align-items:center;gap:.35em;line-height:1.05}
 .crest{flex:none;width:1.3em;height:1.6em;background:center/contain no-repeat}
@@ -242,7 +243,7 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 /* lounge */
 .lchip{background:#2a1f17;color:#FFE2A8;box-shadow:inset 0 0 0 2px var(--gold)}
 .lchip .mono{color:var(--gold)}
-.lchip .lw{font:italic 400 30px/1 'Instrument Serif',serif;color:#FFE2A8}
+.lchip .lw{font:italic 400 clamp(22px,2.2vw,30px)/1 'Instrument Serif',serif;color:#FFE2A8;white-space:nowrap}
 .lrow{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lit{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(243,198,119,.45);background:rgba(10,11,14,.8);color:#E9E5DC;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .lit b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(243,198,119,.16);color:var(--gold);font:600 13px 'Space Grotesk',sans-serif}
@@ -770,7 +771,7 @@ function render() {
   if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#recognition" data-act="skip">Skip the tour</a></div>`;
   if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
   if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK AROUND · CLICK A STALL</span></div>
-    <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono">STALL ${esc(b.stallNo)} · ${esc(b.years)}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}${LOUNGE_ON ? `<button class="chip lchip" type="button" data-act="lounge" aria-label="Visit the lounge: life off the clock"><span class="mono">THE LOUNGE</span><span class="lg"><span class="lw">off the clock</span></span></button>` : ''}</div>`;
+    <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono"><span class="sw">STALL </span>${esc(b.stallNo)} · ${esc(b.years.replace(/ – /, '–'))}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}${LOUNGE_ON ? `<button class="chip lchip" type="button" data-act="lounge" aria-label="Visit the lounge: life off the clock"><span class="mono">THE LOUNGE</span><span class="lg"><span class="lw">off the clock</span></span></button>` : ''}</div>`;
   if (st.stage === 'lounge-entering') h = `<span class="moving mono">WALKING INTO THE LOUNGE…</span>`;
   if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
     const k = LI.findIndex((x) => x.id === st.item), it = LI[k];
