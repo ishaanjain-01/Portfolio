@@ -729,6 +729,23 @@ const seen = new Set((() => { try { return JSON.parse(sessionStorage.getItem('ij
 const saw = (id) => { if (seen.has(id)) return; seen.add(id); try { sessionStorage.setItem('ij-seen', JSON.stringify([...seen])); } catch (e) { /* private mode */ }
   track('Saw ' + (id === 'lounge' ? 'Lounge' : S[idx(id)].word.replace('zomato', 'Zomato')));
   const pct = seen.size / STOPS.length * 100; [50, 70, 100].forEach((m) => { if (pct >= m) track(`Viewed ${m}% of portfolio`, 'portfolio_viewed', m + '%'); }); };
+/* what Clarity cannot see by itself: time on each stall, active time, page depth, and which application a visit came from */
+{ const put = (k, v) => { if (window.clarity) clarity('set', k, v); }, on = {};
+  const from = (new URLSearchParams(location.search).get('for') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40); if (from) put('sent_to', from);
+  let last = Date.now(), active = 0, jumped = false;
+  ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchmove', 'wheel'].forEach((n) => addEventListener(n, () => { last = Date.now(); }, { passive: true, capture: true }));
+  addEventListener('click', (e) => { if (e.target.closest('a,button,summary,canvas')) track('Interacted'); if (e.target.closest('a[href^="#"]')) jumped = true; }, true);
+  setInterval(() => {   // counts only while the tab is open and someone is there
+    if (document.hidden || Date.now() - last > 45000) return;
+    active++; [[30, '30 seconds'], [60, '1 minute'], [180, '3 minutes']].forEach(([n, t]) => { if (active === n) track('Active for ' + t, 'active_time', t + '+'); });
+    if (!st.open) return; const n = pageName(PAGES[pageAt()]).replace('zomato', 'Zomato'); on[n] = (on[n] || 0) + 1;
+    if (on[n] === 10 || on[n] === 30) { put(`stall_${on[n]}s_plus`, n); if (on[n] === 30) track(`Read ${n} for 30s`); }
+  }, 1000);
+  addEventListener('scroll', () => {   // the page below the hall; a jump by link is not reading, so it does not count
+    if (jumped || document.body.classList.contains('door')) return; const d = (scrollY + innerHeight) / document.documentElement.scrollHeight * 100;
+    [50, 70, 98].forEach((m) => { if (d >= m) track(`Scrolled ${m === 98 ? 100 : m}% of page`); });
+  }, { passive: true });
+}
 document.addEventListener('click', (e) => {   // the actions that matter to a recruiter
   const a = e.target.closest('a,#copy'); if (!a) return; const h = a.getAttribute('href') || '';
   if (a.classList.contains('skip')) track('Skipped tour to resume'); else if (a.classList.contains('pdf')) track('Downloaded resume'); else if (a.id === 'copy') track('Copied email'); else if (h.startsWith('mailto:')) track('Clicked email'); else if (h.startsWith('tel:')) track('Clicked call'); else if (h.includes('linkedin.com')) track('Clicked LinkedIn'); else if (h === '#contact') track('Clicked Contact me');
