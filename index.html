@@ -409,7 +409,7 @@ body.lock header,body.lock .snd{visibility:hidden}
 .tale dt{font:600 13px/1.6 Inter,sans-serif;color:var(--h)}.tale dd{margin:0;font-size:14.5px;line-height:1.5;color:#2A2824}
 /* icon tiles and small process strips: the text side is told in shapes, not paragraphs */
 .tiles{flex:0 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tile{display:flex;flex-direction:column;gap:16px;padding:18px 17px 17px;border-radius:14px;background:var(--t)}
+.tile{display:flex;flex-direction:column;gap:10px;padding:14px 15px;border-radius:14px;background:var(--t)}
 .tile .i,.flow .i{color:var(--h)}.tile .i svg{width:26px;height:26px;stroke-width:1.7}
 .tile b{display:block;font:600 23px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#1A1A1A}.tile span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#56524A}
 .tile .flags{display:flex;gap:5px;margin-top:8px}.flags svg{width:25px;height:17px;border-radius:3px;display:block}
@@ -422,6 +422,7 @@ body.lock header,body.lock .snd{visibility:hidden}
 .nums3 svg{width:19px;height:19px;stroke-width:1.8;color:var(--h);opacity:.75;margin-bottom:2px;display:block}
 .nums3{display:flex;flex-wrap:wrap;gap:18px 26px}.nums3 div{flex:1 1 96px}.nums3 b{display:block;font:600 26px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--h)}.nums3 span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#5C5850}
 .pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}.pts li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.5;color:#2A2824}.pts li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--dot)}
+.pts.ip{gap:11px}.pts.ip:first-child:nth-last-child(2){gap:15px}.pts.ip li{padding-left:34px;font-size:15px}.pts.ip li::before{display:none}.pts.ip .i{position:absolute;left:0;top:1px;color:var(--h)}.pts.ip svg{width:21px;height:21px;stroke-width:1.7}
 .gfx{display:flex;flex-direction:column;gap:14px}.gfx h4{margin:0;font:600 14px 'Space Grotesk',sans-serif}.gfx svg{display:block;width:100%;height:auto}
 .cover .gfx{margin-top:auto;padding:16px 18px;border-radius:14px;background:#FBF9F4;color:#1A1A1A}
 .more2 summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;list-style:none;font:600 14px Inter,sans-serif;color:var(--h)}.more2 summary::-webkit-details-marker{display:none}
@@ -430,7 +431,7 @@ body.lock header,body.lock .snd{visibility:hidden}
 .said{margin:0;font-size:14.5px;line-height:1.55;color:#2A2824}.said cite{display:block;margin-top:6px;font-style:normal;font-size:12.5px;color:#5C5850}
 .page .cpics{min-height:200px}.page .cpics.n4{min-height:300px}
 @media(min-width:861px) and (max-height:760px){
-.dlg{padding-top:28px;padding-bottom:12px}.cover{padding:26px 30px 24px;gap:16px}.page{padding:22px 34px;gap:17px}.tale{gap:8px}.tale dd,.pts li{font-size:14px;line-height:1.45}.pts{gap:8px}.nums3 b{font-size:22px}.nums3 svg{display:none}.tile{padding:12px 14px 12px;gap:9px}.tile b{font-size:21px}.flow{gap:11px}
+.dlg{padding-top:28px;padding-bottom:12px}.cover{padding:26px 30px 24px;gap:16px}.page{padding:22px 34px;gap:17px}.tale{gap:8px}.tale dd,.pts li{font-size:14px;line-height:1.45}.pts{gap:8px}.nums3 b{font-size:22px}.nums3 svg{display:none}.pts.ip{gap:9px}.pts.ip li{font-size:14px;padding-left:31px}.pts.ip svg{width:19px;height:19px}.flow .i{width:40px;height:40px;margin-bottom:3px}.flow li+li::before{top:20px;right:calc(50% + 26px);width:calc(100% - 52px)}.tile{padding:12px 14px 12px;gap:9px}.tile b{font-size:21px}.flow{gap:11px}
 .zr,.zback{padding-top:16px!important;padding-bottom:14px!important}
 }
 /* contact */
@@ -625,7 +626,7 @@ const S = [
   { id: 'ora', logo: 'assets/logo-ora-light.png', logoRatio: 0.92, stallNo: 'B03', years: '2026', word: 'ORA', font: 'Instrument Serif', weight: 400, primary: '#2A1A10', ink: '#F3E6CC', accent: '#D7B46A', wall: '#F3EBDD', carpet: '#3A2618',
     metric: '₹2.5L', metricLabel: 'revenue in 45 days', tagline: 'Premium gourmand fragrances, made in-house', place: 'Gurgaon',
     roles: [{ t: 'Founder, ORA Gourmand Perfumes', s: 'D2C fragrance brand, built alongside the PGP', d: "JUL – SEP’26" }],
-    metrics: [{ v: '₹2.5L', k: 'revenue in 45 days, from zero' }, { v: '4 · 8', k: 'scents · SKUs' }, { v: '25%+', k: 'perfume oil concentration' }, { v: '100%', k: 'in-house manufacturing and QC' }],
+    metrics: [{ v: '₹2.5L', k: 'revenue in 45 days, from zero' }, { v: '4 scents', k: 'across 8 SKUs' }, { v: '25%+', k: 'perfume oil concentration' }, { v: '100%', k: 'in-house manufacturing and QC' }],
     points: [
       'Took a bootstrapped fragrance brand from zero to ₹2.5L in revenue in 45 days, most of it through pop-up stores',
       'Scouted suppliers across Delhi NCR for raw materials and gathered customer feedback first-hand at the pop-ups',
@@ -646,7 +647,7 @@ const SUBS = {
   dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: 'UNTIL 2020', place: 'Kolkata', tagline: 'ICSE and ISC, Commerce', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
     roles: [{ t: 'ISC (Class XII)', s: '90.5% overall', d: 'Class XII' }, { t: 'ICSE (Class X)', s: '91.6% overall · 100/100 in Commerce', d: 'Class X' }],
     metrics: [{ v: '90.5%', k: 'ISC Class XII, overall' }, { v: '100/100', k: 'Commerce, ICSE Class X' }, { v: '91.6%', k: 'ICSE Class X, overall' }, { v: '1 of 8', k: 'Board of Directors, Megabizz 2019' }],
-    points: ['Captain of the Interact Club (Social Wing)', 'Board of Directors (1 of 8) for Megabizz 2019', 'Member of the school cricket team', 'A perfect 100/100 in Commerce in the ICSE board exams', 'Fifteen years at DPS Megacity, Kolkata'] },
+    points: ['Captain of the Interact Club (Social Wing), handing out relief kits at community drives like the one pictured here', 'One of 8 on the Board of Directors for Megabizz 2019', 'Played cricket as a member of the school team', 'Scored a perfect 100/100 in Commerce in the ICSE Class X board exams, with 91.6% overall', 'Spent fifteen years at DPS Megacity, Kolkata, finishing ISC Class XII in Commerce with 90.5%'] },
   sxu: { label: "St. Xavier’s", logo: 'assets/logo-sxuk-white.png', logoRatio: 3.41, coverH: '92px', word: "St. Xavier’s", years: '2020 – 2023', place: 'Kolkata', tagline: 'B.Com (Hons)', metric: '5', metricLabel: 'podiums at national inter-college contests', gfxTitle: 'Case competitions',
     roles: [{ t: 'B.Com (Hons)', s: 'St. Xavier’s University · CGPA 7.85 / 10', d: '2020 – 2023' }, { t: 'Treasurer, XCMS', s: 'Elected 1 of 200 · 200+ member society', d: 'College society' }, { t: 'President, Leo Club', s: '20+ volunteers, 5 food drives', d: '2021 – 22' }],
     metrics: [{ v: '₹10L+', k: 'sponsorship raised as XCMS Treasurer' }, { v: '5,000+', k: 'people fed in 5 Leo Club food drives' }, { v: '4k+', k: 'footfall across 4 XCMS events' }, { v: 'Top 10', k: 'of 2,000+ teams, SRCC Business Conclave' }],
@@ -669,13 +670,13 @@ document.querySelectorAll('[data-i]').forEach((e) => { e.innerHTML = ico(e.datas
 /* what each card leads with; the rest waits under "More". Nothing is said twice on one card. */
 const FLAG = { Germany: '<path fill="#000" d="M0 0h24v6H0z"/><path fill="#D00" d="M0 5.3h24v5.4H0z"/><path fill="#FFCE00" d="M0 10.7h24V16H0z"/>', France: '<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#0055A4" d="M0 0h8v16H0z"/><path fill="#EF4135" d="M16 0h8v16h-8z"/>', Italy: '<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#009246" d="M0 0h8v16H0z"/><path fill="#CE2B37" d="M16 0h8v16h-8z"/>', UK: '<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#C8102E" stroke-width="1.3" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.2" d="M12 0v16M0 8h24"/><path stroke="#C8102E" stroke-width="3" d="M12 0v16M0 8h24"/>' };
 const flags = `<span class="flags">${Object.entries(FLAG).map(([n, d]) => `<svg viewBox="0 0 24 16" role="img" aria-label="${n}">${d}</svg>`).join('')}</span>`;
-const CARD = {
-  dps: { when: 'Until 2020', chart: 'page', tiles: [['heart', 'Captain', 'Interact Club, Social Wing'], ['case', '1 of 8', 'on the Board of Directors, Megabizz 2019'], ['bat', 'Cricket', 'Member of the school team'], ['cap', '15 years', 'at DPS Megacity, Kolkata']] },
-  sxu: { when: '2020 – 2023 · CGPA 7.85 / 10', chart: 'page', more: [0, 1, 4, 5], quote: true, tiles: [['rupee', '₹10L+', 'sponsorship raised as XCMS Treasurer'], ['bowl', '5,000+', 'people fed in 5 Leo Club food drives'], ['people', '4k+', 'footfall across 4 XCMS events'], ['trophy', 'Top 10', 'of 2,000+ teams, SRCC Business Conclave']] },
-  dse: { when: 'Founder · Apr’20 – Mar’23', chart: 'cover', pts: [0, 1], tiles: [['globe', '4 markets', flags], ['cap', '3 years', 'built and run during a B.Com'], ['rupee', '₹0', 'outside funding']], flow: ['Run end to end', ['search', 'Research', 'Rivals, margins'], ['box', 'Source'], ['list', 'List', 'Amazon, eBay'], ['tag', 'Price'], ['truck', 'Fulfil', 'Four countries']] },
-  linc: { when: 'Mar’25 – Jun’26', nums: [['globe', 1], ['rupee', 2], ['people', 3]], pts: [0, 1, 5], more: [2, 3, 4], chart: 'more', quote: true },
-  mu: { when: '2026 – present', chart: 'page', flow: ['Won the Pepperfry One Day Challenge, 1 of 50 teams', ['pulse', 'Business diagnosis'], ['roots', 'Root cause analysis'], ['plan', '180-day action plan']], tiles: [['compass', '1 of 9', 'core committee, Founder’s Office & Chief of Staff (FoCoS) Club'], ['mic', '2 events', 'organised: Founder Offline with a Park+ speaker, NUCLEUS with 5 experts']] },
-  ora: { when: 'Founder · Jul – Sep’26', chart: 'cover', tiles: [['drop', '25%+', 'perfume oil concentration'], ['bottle', '4 scents', 'across 8 SKUs'], ['store', '100%', 'in-house making and QC']], flow: ['The whole funnel, owned end to end', ['search', 'Source', 'Delhi NCR'], ['drop', 'Blend', 'by hand'], ['store', 'Sell', 'Pop-ups, Shopify'], ['chat', 'Listen', 'Pop-up feedback']] }
+const CARD = {   // pts: [icon, which highlight]; full sentences lead, the visuals support them
+  dps: { when: 'Until 2020', chart: 'page', pts: [['heart', 0], ['case', 1], ['trophy', 3], ['bat', 2], ['cap', 4]] },
+  sxu: { when: '2020 – 2023 · CGPA 7.85 / 10', chart: 'page', pts: [['rupee', 0], ['people', 1], ['bowl', 5], ['trophy', 3]], more: [2, 4], quote: true },
+  dse: { when: 'Founder · Apr’20 – Mar’23', chart: 'cover', tiles: [['globe', '4 markets', flags], ['cap', '3 years', 'alongside a B.Com'], ['rupee', '₹0', 'outside funding']], pts: [['globe', 0], ['rupee', 1], ['search', 2], ['cap', 3]], flow: ['Run end to end', ['search', 'Research'], ['box', 'Source'], ['list', 'List'], ['tag', 'Price'], ['truck', 'Fulfil']] },
+  linc: { when: 'Mar’25 – Jun’26', nums: [['globe', 1], ['rupee', 2], ['people', 3]], pts: [['box', 0], ['store', 1], ['trophy', 5]], more: [2, 3, 4], chart: 'more', quote: true },
+  mu: { when: '2026 – present', chart: 'page', pts: [['cap', 0], ['compass', 1], ['mic', 2], ['trophy', 3]], flow: ['How we won the Pepperfry challenge', ['pulse', 'Business diagnosis'], ['roots', 'Root cause analysis'], ['plan', '180-day action plan']] },
+  ora: { when: 'Founder · Jul – Sep’26', chart: 'cover', nums: [['bottle', 1], ['drop', 2], ['plan', 3]], pts: [['rupee', 0], ['search', 1], ['store', 4]] }
 };
 const GT = { dse: 'Route map', zomato: 'Kolkata Dining Out', linc: 'Global footprint', mu: 'The cohort', ora: 'Range and launch' };
 /* ---- the lounge: life outside work (fill in your own details) ---- */
@@ -805,6 +806,7 @@ function brochure() {
   const big = s.id === 'mu' ? s.ink : s.accent, dot = s.id === 'mu' ? '#0A0A0A' : isSchool ? s.primary : s.accent, ink = s.id === 'mu' ? '#0A0A0A' : s.primary;
   const coverH = s.coverH || (s.logo ? (sq(s) ? '130px' : '60px') : 'auto'), pick = (a) => a.map((k) => s.points[k]).filter(Boolean);
   const list = (a) => (a && a.length ? `<ul class="pts">${pick(a).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '');
+  const told = `<ul class="pts ip">${c.pts.map(([i, k]) => `<li><i class="i">${ico(i)}</i>${esc(s.points[k])}</li>`).join('')}</ul>`;
   const chart = `<div class="gfx"><h4>${esc(isSchool ? s.gfxTitle : GT[s.id])}</h4>${gfx(s, st.sub)}</div>`;
   // laptops: the photos fill the left side; one-column screens show them after the text
   const pics = s.photos && s.photos.length ? `<div class="cpics n${s.photos.length}">${s.photos.map((ph) => `<button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}" aria-label="Open photo: ${esc(ph.cap || '')}"><img src="${ph.src}" alt="" decoding="async"${ph.pos ? ` style="object-position:${ph.pos}"` : ''}><span>${esc(ph.short || ph.cap || '')}</span></button>`).join('')}</div>` : '';
@@ -819,7 +821,7 @@ function brochure() {
       <div class="cmet"><span class="big" style="color:${big}">${esc(s.metric)}</span><span>${esc(s.metricLabel)}</span></div>
       ${WIDE.matches ? pics : ''}${c.chart === 'cover' ? chart : ''}
     </div>
-    <div class="page">${tale}${s.id === 'mu' ? flow + tiles : tiles + flow}${nums}${list(c.pts)}${c.chart === 'page' ? chart : ''}${WIDE.matches ? '' : pics}${more ? `<details class="more2"><summary>More${ico('chev')}</summary><div>${more}</div></details>` : ''}</div>
+    <div class="page">${tale}${tiles}${nums}${told}${flow}${c.chart === 'page' ? chart : ''}${WIDE.matches ? '' : pics}${more ? `<details class="more2"><summary>More${ico('chev')}</summary><div>${more}</div></details>` : ''}</div>
   </div>`);
 }
 
