@@ -106,7 +106,7 @@ nav a.txt:hover{color:var(--ink)}
 .snd{position:absolute;right:20px;bottom:20px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,239,234,.3);background:rgba(10,11,14,.62);color:#F1EFEA;display:grid;place-items:center;cursor:pointer}
 .snd svg{width:20px;height:20px}
 body:not(.door) .snd{bottom:auto;top:20px;right:auto;left:50%;transform:translateX(-50%)}
-@media(min-width:721px){body:not(.door) #expo:has(.dlg) .snd{transform:translateX(84px)}}
+@media(min-width:721px){body:not(.door) #expo:has(.dlg) .snd{left:calc(max(18px,(100% - 1180px) / 2) + 168px);transform:none;top:14px;transition:opacity .2s}#expo.rd:has(.dlg) .snd{opacity:0;pointer-events:none}}
 #resume{display:none;padding:40px 0 72px}
 body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not(#contact){display:none}
 .paper{background:#FBF9F4;color:#1A1A1A;border-radius:16px;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:26px;max-width:960px;margin:0 auto}
@@ -127,6 +127,18 @@ body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not
 .cvbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:960px;margin:0 auto 16px}
 .look{padding:14px 16px;border-radius:12px;background:#0E0F12;color:#F1EFEA;font-size:15px}
 @media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
+.cover .cmet{display:flex;flex-direction:column;gap:4px}
+.cpics{flex:1 1 auto;display:grid;gap:10px;min-height:210px}
+.cpics.n2,.cpics.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.cpics.n4{min-height:290px}
+.cpics button{position:relative;overflow:hidden;min-height:0;min-width:0;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(0,0,0,.2);cursor:zoom-in;text-align:left;color:#fff}
+.cpics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cpics span{position:absolute;left:0;right:0;bottom:0;padding:7px 11px 8px;font:500 12px/1.35 Inter,sans-serif;background:rgba(10,11,14,.86)}
+@media(hover:hover){.cpics button:hover img{transform:scale(1.03)}}
+.cside{container-type:inline-size;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px}
+.cid{display:flex;flex-direction:column;gap:14px;min-width:0}.cid .cmet{margin-top:auto}.cid .cmet .big{font-size:min(60px,10.4cqi)}
+.cover:has(.cside){gap:16px}
+@media(min-width:861px){#ui .dlg{padding:14px 18px;gap:12px}}
+.cside .cpics{min-height:0}.cside .cpics.n2{grid-template-columns:minmax(0,1fr);min-height:250px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
 .gal figure{margin:0}
 .gal button{width:100%;display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;background:#F4F0E7;border:0;cursor:zoom-in;text-align:left;color:#2A2824;font:13px/1.45 Inter,sans-serif}
@@ -666,7 +678,7 @@ addEventListener('resize', () => { const l = document.querySelector('.lrow'), on
 /* moving to another spot in the expo brings the whole frame back into view if the page was nudged */
 const frameUp = () => { const b = expo.getBoundingClientRect(); if (scrollY > 2 && b.bottom > 0) scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); };
 const SUBS = {
-  dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: 'UNTIL 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity · ICSE and ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
+  dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: 'UNTIL 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity\u00a0· ICSE\u00a0and\u00a0ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
     roles: [{ t: 'ISC (Class XII)', s: '90.5% overall', d: 'Class XII' }, { t: 'ICSE (Class X)', s: '91.6% overall · 100/100 in Commerce', d: 'Class X' }],
     metrics: [{ v: '90.5%', k: 'ISC Class XII, overall' }, { v: '100/100', k: 'Commerce, ICSE Class X' }, { v: '91.6%', k: 'ICSE Class X, overall' }, { v: '1 of 8', k: 'Board of Directors, Megabizz 2019' }],
     points: ['Captain of the Interact Club (Social Wing)', 'Board of Directors (1 of 8) for Megabizz 2019', 'Member of the school cricket team', 'A perfect 100/100 in Commerce in the ICSE board exams', 'Fifteen years at DPS Megacity, Kolkata'] },
@@ -787,6 +799,14 @@ function brochure() {
   const gfxCard = `<div class="gfx"><span class="lbl" style="color:${ink}">${esc((isSchool ? s.gfxTitle : GT[s.id]).toUpperCase())}</span>${gfx(s, st.sub)}</div>`;
   const tog = isSchool ? `<div class="tog" role="group" aria-label="Choose a school" style="--tc:${s.primary}">${['dps', 'sxu'].map((k) => `<button type="button" data-sub="${k}" aria-pressed="${st.sub === k}">${esc(SUBS[k].label.toUpperCase())}</button>`).join('')}</div>` : '';
   if (s.id === 'zomato') return menuBrochure(s, i);
+  // laptops: the photos fill the space on the left, so there is less to scroll; one-column screens keep them at the end
+  const pics = s.photos && s.photos.length ? s.photos : null, wide = WIDE.matches, side = wide && pics && (s.id === 'mu' || (isSchool && st.sub === 'dps'));
+  const cpics = wide && pics ? `<div class="cpics n${pics.length}">${pics.map((ph) => `<button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" decoding="async"${ph.pos ? ` style="object-position:${ph.pos}"` : ''}><span>${esc(ph.short || ph.cap || '')}</span></button>`).join('')}</div>` : '';
+  const quote = s.quote ? `<div class="quote" style="--q:${ink}">“${esc(s.quote.t)}”<cite>${esc(s.quote.by)}</cite></div>` : '', quoteLeft = wide && pics && s.story;
+  const metric = `<div class="cmet"><span class="big" style="color:${big}">${esc(s.metric)}</span><span style="font-size:14px;opacity:.85">${esc(s.metricLabel)}</span></div>`;
+  const ident = `${brand(s, isSchool ? 40 : 46, coverH)}
+        <div style="width:60px;height:5px;background:${s.accent}"></div>
+        <p class="tag">${esc(s.tagline)}</p>`;
   return `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(s.word)} brochure">
   <div class="bar">
     <button class="pill glass" type="button" data-act="back">← <span class="nm">Back to the hall</span><span class="sm">Hall</span></button>
@@ -798,13 +818,12 @@ function brochure() {
       <div style="display:flex;flex-direction:column;gap:18px">
         <div class="lbl" style="display:flex;justify-content:space-between;opacity:.8"><span>STALL ${esc(s.stallNo)}</span><span>${esc(s.years)}</span></div>
         ${tog}
-        ${brand(s, isSchool ? 40 : 46, coverH)}
-        <div style="width:60px;height:5px;background:${s.accent}"></div>
-        <p class="tag">${esc(s.tagline)}</p>
+        ${side ? '' : ident}
       </div>
-      <div style="display:flex;flex-direction:column;gap:4px"><span class="big" style="color:${big}">${esc(s.metric)}</span><span style="font-size:14px;opacity:.85">${esc(s.metricLabel)}</span></div>
+      ${side ? `<div class="cside"><div class="cid">${ident}${metric}</div>${cpics}</div>` : metric + cpics}
       ${s.story ? `<div class="gfx scard"><span class="lbl" style="color:${ink}">ONE WIN, IN THREE LINES</span><div class="story"><div><b>CHALLENGE</b><span>${esc(s.story.c)}</span></div><div><b>WHAT I DID</b><span>${esc(s.story.d)}</span></div><div><b>RESULT</b><span>${esc(s.story.r)}</span></div></div></div>` : ''}
       ${s.story ? '' : gfxCard}
+      ${quoteLeft ? quote.replace(`--q:${ink}`, `--q:${s.accent}`) : ''}
     </div>
     <div class="page">
       <span class="lbl" style="color:${ink}">THE ROLE</span>
@@ -813,8 +832,8 @@ function brochure() {
       <span class="lbl" style="color:${ink}">HIGHLIGHTS</span>
       <ul class="pts" style="--dot:${dot}">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
       ${s.story ? gfxCard.replace('class="gfx"', 'class="gfx inpage"') : ''}
-      ${s.quote ? `<div class="quote" style="--q:${ink}">“${esc(s.quote.t)}”<cite>${esc(s.quote.by)}</cite></div>` : ''}
-      ${s.photos && s.photos.length ? `<span class="lbl" style="color:${ink}">IN PICTURES</span><div class="gal">${s.photos.map((ph) => `<figure><button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"><span>${esc(ph.cap || '')}</span></button></figure>`).join('')}</div>` : ''}
+      ${quoteLeft ? '' : quote}
+      ${pics && !wide ? `<span class="lbl" style="color:${ink}">IN PICTURES</span><div class="gal">${s.photos.map((ph) => `<figure><button type="button" data-zoom="${ph.src}" data-cap="${esc(ph.cap || '')}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"><span>${esc(ph.cap || '')}</span></button></figure>`).join('')}</div>` : ''}
       <div class="foot"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact" style="background:${ink};color:#fff">Get in touch</a></div>
     </div>
   </div>
@@ -830,13 +849,17 @@ function menuBar(s, i) {
 }
 /* the Zomato brochure is a restaurant menu: kitchen story on the left, the work as dishes on the right */
 const MAINS = [['Share of Kolkata Dining GMV', 'managed in my portfolio'], ['City dining ad revenue', 'the largest ads portfolio in the city'], ['Average ROAS', 'on in-app ad campaigns'], ['At 100% of target', 'the only one of 12, all 18 months']];
+const WIDE = matchMedia('(min-width:861px)');   // the brochure's two-page layout
+WIDE.addEventListener('change', () => { if (st.open) render(); });
 const tidyDate = (d) => d.replace(/\b([A-Z])([A-Z]{2})(?=[’\s]|$)/g, (m, a, b) => a + b.toLowerCase());
 function menuBrochure(s, i) {
+  const wide = WIDE.matches;
   const anim = st.fold && !RM.matches;
   const item = (n, d, v, o = {}) => `<div class="zit"><div class="zl">${o.best ? '<span class="zbest">★ BESTSELLER</span>' : ''}<span class="zn">${esc(n)}</span><span class="zd">${esc(d)}</span></div><span class="zv${o.cnt ? ' cnt' : ''}">${esc(v)}</span></div>`;
   const by = s.quote ? s.quote.by.split(',') : [];
   const who = (by[0] || '').trim(), meta = by.slice(1).join(',').replace(/\(LinkedIn recommendation\)/, '').replace(/worked with Ishaan on/, '').replace(/the same team/, 'same team').replace(/\s+/g, ' ').replace(/\s+·\s*$/, '').trim();
   const specials = [0, 1, 2, 5].map((k) => s.points[k]).filter(Boolean);
+  const review = s.quote ? `<div class="zsec zrv" style="animation-delay:.43s"><h4>Reviews <small>(1) · from LinkedIn</small></h4><figure class="zrev"><div class="zrh"><span class="zin" aria-hidden="true">${esc(who.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span><div><b>${esc(who)}</b><span>${esc(meta)}</span></div><span class="zrec">Recommends</span></div><p>“${esc(s.quote.t)}”</p></figure></div>` : '';
   return `<div class="dlg" role="dialog" aria-modal="true" aria-label="Zomato menu">
   ${menuBar(s, i)}
   <div class="mbook${anim ? ' anim' : ' open'}">
@@ -844,7 +867,7 @@ function menuBrochure(s, i) {
       <div class="zsec zrv" style="animation-delay:.28s"><h4>Starters <small>(${s.roles.length}) · the role</small></h4>${s.roles.map((ro) => item(ro.t, ro.s + ' · Kolkata', tidyDate(ro.d))).join('')}</div>
       <div class="zsec zrv" style="animation-delay:.33s"><h4>Mains <small>(${s.metrics.length}) · the numbers</small></h4>${s.metrics.map((m, k) => item((MAINS[k] || [m.k])[0], (MAINS[k] || ['', ''])[1], m.v, { best: k === 0, cnt: true })).join('')}</div>
       <div class="zsec zrv" style="animation-delay:.38s"><h4>Specials <small>(${specials.length}) · highlights</small></h4><ul class="zhl">${specials.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
-      ${s.quote ? `<div class="zsec zrv" style="animation-delay:.43s"><h4>Reviews <small>(1) · from LinkedIn</small></h4><figure class="zrev"><div class="zrh"><span class="zin" aria-hidden="true">${esc(who.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span><div><b>${esc(who)}</b><span>${esc(meta)}</span></div><span class="zrec">Recommends</span></div><p>“${esc(s.quote.t)}”</p></figure></div>` : ''}
+      ${wide ? '' : review}
       <div class="zft zrv" style="animation-delay:.48s"><span>Ishaan Jain · ${esc(s.place)}</span><a href="#contact" data-act="contact">Get in touch</a></div>
     </div>
     <div class="zc">
@@ -854,6 +877,7 @@ function menuBrochure(s, i) {
         <span class="ztag">★ CHEF’S SPECIAL</span>
         <div class="zspec"><b class="cnt">${esc(s.metric)}</b><span>${esc(s.metricLabel)}, managed in my portfolio</span></div>
         ${s.story ? `<div class="ztl"><div><b>THE CHALLENGE</b><span>${esc(s.story.c)}</span></div><div><b>WHAT I DID</b><span>${esc(s.story.d)}</span></div><div><b>THE RESULT</b><span>${esc(s.story.r)}</span></div></div>` : ''}
+        ${wide ? review : ''}
       </div>
     </div>
   </div>
@@ -865,9 +889,11 @@ const doorPoster = () => { const d = new Date(), h = d.getHours() + d.getMinutes
 let zSaid = false, zT = 0; const hideZHint = () => { clearTimeout(zT); $('#zhint').classList.remove('on'); };
 const sayZoom = () => { if (zSaid || !api || !api.resetZoom || !matchMedia('(pointer: coarse)').matches) return; zSaid = true; $('#zhint').classList.add('on'); zT = setTimeout(hideZHint, 4500); };
 $('#zrs').addEventListener('click', () => { if (api && api.resetZoom) api.resetZoom(); });
+ui.addEventListener('scroll', (e) => { if (e.target.classList && e.target.classList.contains('dlg')) expo.classList.toggle('rd', e.target.scrollTop > 24); }, true);
 let railX = 0;   // the phone tile rail keeps its place across a stall visit
 function render() {
   const rail = ui.querySelector('.chips'); if (rail) railX = rail.scrollLeft;
+  expo.classList.remove('rd');
   const lr0 = ui.querySelector('.lrow'), lrX = lr0 ? lr0.scrollLeft : 0;
   if (window.peekReset) window.peekReset();
   const s = S[idx(st.sel)];
@@ -924,7 +950,7 @@ function countUp(el, dur = 1100, delay = 0) {
 function primeCount(el) { if (RM.matches || el.dataset.txt) return; el.dataset.txt = el.textContent; el.textContent = el.textContent.replace(/\d[\d,]*(?:\.\d+)?/g, (m) => (/^(19|20)\d\d$/.test(m) ? m : m.replace(/\d/g, (d, i) => (i === m.replace(/,/g, '').length - 1 ? '0' : '')).replace(/,/g, '') || '0')); }
 /* photo viewer: opens on one photo and, when it belongs to a set, steps through the rest (arrows, swipe, arrow keys) */
 function openZoom(src, cap, from, rectOf) {
-  const box = from && from.closest('.lthumbs, .gal, #awards'), btns = box ? [...box.querySelectorAll('[data-zoom]')] : [from];
+  const box = from && from.closest('.lthumbs, .gal, .cpics, #awards'), btns = box ? [...box.querySelectorAll('[data-zoom]')] : [from];
   const set = box ? btns.map((b) => ({ src: b.dataset.zoom, cap: b.dataset.cap || '', el: b })) : [{ src, cap: cap || '', el: from }];
   let k = Math.max(0, btns.indexOf(from)), img = null, closing = false, busy = false; const many = set.length > 1;
   const arrow = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -1070,10 +1096,10 @@ $('#awards').addEventListener('click', (e) => { const z = e.target.closest('[dat
 $('#copy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText($('#addr').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy above'; } setTimeout(() => { e.target.textContent = 'Copy address'; }, 2200); });
 
 /* ---- profile: fill these in as material arrives ---- */
-SUBS.dps.photos = [{ src: 'assets/photo-dps-relief.jpg', alt: 'Handing out relief kits at a DPS Megacity community drive', cap: 'Handing out relief kits at a DPS Megacity community drive' }];
+SUBS.dps.photos = [{ src: 'assets/photo-dps-relief.jpg', alt: 'Handing out relief kits at a DPS Megacity community drive', cap: 'Handing out relief kits at a DPS Megacity community drive', short: 'Relief drive, DPS Megacity', pos: '42% 50%' }];
 SUBS.sxu.photos = [
-  { src: 'assets/trophy-managedia-finance.jpg', alt: 'Managedia 2022 Finance Winner trophy', cap: 'Managedia 2022 · Finance · Winner (trophy)' },
-  { src: 'assets/cert-managedia22.jpg', alt: 'Managedia 2022 certificate: Winner for Finance', cap: 'Managedia 2022 · Finance · Winner (certificate)' },
+  { src: 'assets/trophy-managedia-finance.jpg', alt: 'Managedia 2022 Finance Winner trophy', pos: '50% 46%', short: 'Managedia 2022 · Trophy', cap: 'Managedia 2022 · Finance · Winner (trophy)' },
+  { src: 'assets/cert-managedia22.jpg', alt: 'Managedia 2022 certificate: Winner for Finance', cap: 'Managedia 2022 · Finance · Winner (certificate)', short: 'Managedia 2022 · 1st, Finance' },
   { src: 'assets/cert-xmc22.jpg', alt: 'XMC 2022 certificate of merit: 2nd position in Finesse', cap: 'XMC 2022 · Finesse · 2nd position' },
   { src: 'assets/cert-bonfire22.jpg', alt: "BONFIRE’22 certificate: 1st in Best Out of Waste", cap: "BONFIRE’22 · Best Out of Waste · 1st" }
 ];
@@ -1096,8 +1122,8 @@ S.find((s) => s.id === 'ora').story = {
 S.find((s) => s.id === 'zomato').quote = { t: 'His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.', by: 'Madhav Poddar, ISB Co’27 · Ex-Zomato · worked with Ishaan on the same team (LinkedIn recommendation)' };
 S.find((s) => s.id === 'linc').quote = { t: 'What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail.', by: 'Mayank Sagar, Assistant Marketing Manager @ Linc (Pentonic) · worked with Ishaan on the same team (LinkedIn recommendation)' };
 const PROFILE = { pdf: PROFILE_PDF, headshot: 'assets/headshot.jpg', lookingFor: '' };
-S.find((s) => s.id === 'linc').photos = [{ src: 'assets/photo-linc-expo.jpg', alt: 'At the Pentonic stand at an international trade show, with visiting buyers', cap: 'At the Pentonic stand, meeting buyers at an international trade show' }];
-S.find((s) => s.id === 'mu').photos = [{ src: 'assets/cert-pepperfry-odc.jpg', alt: "Masters’ Union certificate: Winner, Consumer Behaviour One Day Challenge", cap: "Certificate: Winner, Consumer Behaviour One Day Challenge (Pepperfry)" }, { src: 'assets/photo-mu-odc.jpg', alt: "Holding the One Day Challenge winner's trophy at Masters’ Union", cap: "Winner, Consumer Behaviour One Day Challenge with Pepperfry" }];
+S.find((s) => s.id === 'linc').photos = [{ src: 'assets/photo-linc-expo.jpg', alt: 'At the Pentonic stand at an international trade show, with visiting buyers', cap: 'At the Pentonic stand, meeting buyers at an international trade show', pos: '50% 38%' }];
+S.find((s) => s.id === 'mu').photos = [{ src: 'assets/cert-pepperfry-odc.jpg', alt: "Masters’ Union certificate: Winner, Consumer Behaviour One Day Challenge", cap: "Certificate: Winner, Consumer Behaviour One Day Challenge (Pepperfry)", short: 'Certificate: Winner, One Day Challenge' }, { src: 'assets/photo-mu-odc.jpg', alt: "Holding the One Day Challenge winner's trophy at Masters’ Union", cap: "Winner, Consumer Behaviour One Day Challenge with Pepperfry", short: 'Winner, One Day Challenge with Pepperfry', pos: '50% 36%' }];
 document.querySelectorAll('.pdf').forEach((a) => { if (PROFILE.pdf) { a.href = PROFILE.pdf; a.hidden = false; } });
 if (PROFILE.headshot) { const im = $('#shot'); im.src = PROFILE.headshot; im.hidden = false; }
 if (PROFILE.lookingFor) { const l = $('#look'); l.textContent = PROFILE.lookingFor; l.hidden = false; }
