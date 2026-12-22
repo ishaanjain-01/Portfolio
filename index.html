@@ -29,6 +29,14 @@
     d.classList.toggle('tall', tall); window.K = ok ? Math.round(k * 1000) / 1000 : 1; d.style.setProperty('--k', window.K); var h = document.querySelector('header'); if (!h || !h.offsetHeight) d.style.setProperty('--hh', Math.round((H <= 480 ? 48 : 64) * window.K) + 1 + 'px'); };
   fitScale(); addEventListener('resize', fitScale); })();
 </script>
+<script>
+/* visitor statistics: Microsoft Clarity, on the live addresses only; nothing loads until the project ID is filled in */
+(function () { var ID = 'zx59jsz49k', live = /(^|\.)ishaanjain\.site$|^ishaan-jain-career-expo\.vercel\.app$/.test(location.hostname), done = {};
+  window.track = function (name, key, value) { if (!window.clarity || done[name]) return; done[name] = 1; clarity('event', name); if (key) clarity('set', key, value); };
+  if (!ID || !live) return;
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  var t = document.createElement('script'); t.async = true; t.src = 'https://www.clarity.ms/tag/' + ID; document.head.appendChild(t); })();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#0E0F12;--panel:#17191D;--line:#26282D;--ink:#F1EFEA;--mute:#A9A59C;--gold:#F3C677}
 *{box-sizing:border-box;min-width:0}
@@ -718,7 +726,13 @@ const idx = (id) => Math.max(0, S.findIndex((s) => s.id === id));
 const PAGES = S.flatMap((s) => (s.id === 'school' ? [['school', 'dps'], ['school', 'sxu']] : [[s.id]]));   // what left and right step through
 const STOPS = [...S.map((s) => s.id), ...(LOUNGE_ON ? ['lounge'] : [])];                                    // what the hall points at
 const seen = new Set((() => { try { return JSON.parse(sessionStorage.getItem('ij-seen') || '[]'); } catch (e) { return []; } })());
-const saw = (id) => { if (seen.has(id)) return; seen.add(id); try { sessionStorage.setItem('ij-seen', JSON.stringify([...seen])); } catch (e) { /* private mode */ } };
+const saw = (id) => { if (seen.has(id)) return; seen.add(id); try { sessionStorage.setItem('ij-seen', JSON.stringify([...seen])); } catch (e) { /* private mode */ }
+  track('Saw ' + (id === 'lounge' ? 'Lounge' : S[idx(id)].word.replace('zomato', 'Zomato')));
+  const pct = seen.size / STOPS.length * 100; [50, 70, 100].forEach((m) => { if (pct >= m) track(`Viewed ${m}% of portfolio`, 'portfolio_viewed', m + '%'); }); };
+document.addEventListener('click', (e) => {   // the actions that matter to a recruiter
+  const a = e.target.closest('a,#copy'); if (!a) return; const h = a.getAttribute('href') || '';
+  if (a.classList.contains('skip')) track('Skipped tour to resume'); else if (a.classList.contains('pdf')) track('Downloaded resume'); else if (a.id === 'copy') track('Copied email'); else if (h.startsWith('mailto:')) track('Clicked email'); else if (h.startsWith('tel:')) track('Clicked call'); else if (h.includes('linkedin.com')) track('Clicked LinkedIn'); else if (h === '#contact') track('Clicked Contact me');
+});
 const nextStop = () => STOPS.find((id) => !seen.has(id)) || null;
 const pageAt = () => Math.max(0, PAGES.findIndex(([id, sub]) => id === st.sel && (!sub || sub === st.sub)));
 const pageName = ([id, sub]) => (sub ? SUBS[sub].label : S[idx(id)].word);
@@ -1285,7 +1299,7 @@ function boot() {
       stalls: S, lounge: LOUNGE_ON ? LOUNGE : null, paveNormal: 'assets/pave-normal.jpg',
       onStage: (stage, id) => {
         if (/^(entering|walking|lounge-entering|lounge-walking)$/.test(stage)) frameUp();
-        st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render(); if (stage === 'hall') { if (!pending) guideHall(); sayZoom(); } else { hideZHint(); $('#zrs').hidden = true; }
+        st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render(); if (stage === 'hall') { track('Entered the expo'); if (!pending) guideHall(); sayZoom(); } else { hideZHint(); $('#zrs').hidden = true; }
         if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => (p === 'lounge' ? api.goLounge() : visit(p)), 0); }
       },
       nextStop, onExplore: () => { guide.lit = false; },
