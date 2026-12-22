@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ishaan Jain · The Career Expo</title>
-<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<link rel="artifact-thumbnail" href="assets/share.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ishaan Jain · The Career Expo">
 <meta property="og:description" content="Brand, growth and global expansion. Walk into a 3D career expo: six stalls, from DPS and St. Xavier’s to Zomato, Linc, Masters’ Union and ORA.">
-<meta property="og:image" content="https://ishaanjain.site/assets/thumb.jpg">
+<meta property="og:image" content="https://ishaanjain.site/assets/share.jpg">
 <meta property="og:url" content="https://ishaanjain.site/">
 <link rel="canonical" href="https://ishaanjain.site/">
 <meta name="twitter:card" content="summary_large_image">
@@ -60,7 +60,9 @@ nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 nav a.txt{padding:10px 12px;text-decoration:none;font-size:14px;color:var(--mute)}
 nav a.txt:hover{color:var(--ink)}
 @media(max-width:720px){nav a.txt{display:none}}
-@media(max-width:520px){nav a.pill:not(.solid){display:none}.brand small{display:none}header .wrap{flex-wrap:nowrap}}
+@media(max-width:719px){nav a.pill:not(.solid):not(.pdf){display:none}}
+@media(max-width:340px){header .brand>span:last-child{display:none}}
+@media(max-width:600px){.brand small{display:none}header .wrap{flex-wrap:nowrap;gap:8px}header .pill{padding:10px 13px;font-size:13px}header .px{display:none}}
 
 /* stage */
 #expo{position:relative;height:calc(100vh - var(--hh,65px));height:calc(100svh - var(--hh,65px));min-height:240px;overflow:hidden;background:#15171B}
@@ -506,7 +508,7 @@ body:not(.door) #expo:has(.lcard) .snd{left:calc(44% - 56px);right:auto;transfor
 <a class="txt" href="#recognition">Recognition</a>
 <a class="txt" href="#offclock">Off the clock</a>
 <a class="txt" href="#contact">Contact</a>
-<a class="pill pdf" hidden target="_blank" rel="noopener">Résumé PDF</a>
+<a class="pill pdf" hidden target="_blank" rel="noopener">Résumé<span class="px">&nbsp;PDF</span></a>
 <a class="pill" href="https://www.linkedin.com/in/theishaanjain/">LinkedIn</a>
 <a class="pill solid" href="#contact">Book a meeting</a>
 </nav>
@@ -515,7 +517,7 @@ body:not(.door) #expo:has(.lcard) .snd{left:calc(44% - 56px);right:auto;transfor
 
 <main id="top">
 <section id="expo" aria-label="The career expo">
-<img class="poster" id="poster" src="assets/entrance-sunset.jpg" alt="The entrance to the career expo">
+<img class="poster" id="poster" src="assets/entrance-sunset-2.jpg" alt="The entrance to the career expo">
 <canvas id="cv" aria-label="Interactive 3D exhibition: the entrance to the career expo, and six brand stalls inside" role="img"></canvas>
 <span class="loading mono" id="loading">OPENING THE DOORS…</span>
 <div class="spot" id="spot" aria-hidden="true"></div>
@@ -582,11 +584,11 @@ body:not(.door) #expo:has(.lcard) .snd{left:calc(44% - 56px);right:auto;transfor
 <script>
 {
 const S = [
-  { id: 'school', mark: 'assets/logo-sxuk-crest.png', dpsLogo: 'assets/logo-dps-white.png', sxuLogo: 'assets/logo-sxuk-white.png', stallNo: 'A01', years: '2005 – 2023', word: "DPS · Xavier’s", font: 'Playfair Display', weight: 700, primary: '#0F2A5C', ink: '#FFFFFF', accent: '#C9A227', wall: '#E9E4D8', carpet: '#1A2F55',
+  { id: 'school', mark: 'assets/logo-sxuk-crest.png', dpsLogo: 'assets/logo-dps-white.png', sxuLogo: 'assets/logo-sxuk-white.png', stallNo: 'A01', years: 'UNTIL 2023', word: "DPS · Xavier’s", font: 'Playfair Display', weight: 700, primary: '#0F2A5C', ink: '#FFFFFF', accent: '#C9A227', wall: '#E9E4D8', carpet: '#1A2F55',
     metric: '5', metricLabel: 'national case podiums', tagline: 'Schooling at DPS Megacity, B.Com (Hons) at St. Xavier’s University', place: 'Kolkata',
     roles: [
       { t: 'St. Xavier’s University, Kolkata', s: 'B.Com (Hons) · CGPA 7.85 / 10', d: '2020 – 2023' },
-      { t: 'Delhi Public School, Megacity', s: 'ISC XII 90.5% · ICSE X 91.6% (100/100 in Commerce)', d: '2005 – 2020' }
+      { t: 'Delhi Public School, Megacity', s: 'ISC XII 90.5% · ICSE X 91.6% (100/100 in Commerce)', d: 'UNTIL 2020' }
     ],
     metrics: [{ v: '₹10L+', k: 'sponsorship raised as XCMS Treasurer' }, { v: '5,000+', k: 'people fed in 5 Leo Club food drives' }, { v: '4k+', k: 'footfall across 4 events' }, { v: 'Top 10', k: 'of 2,000+ teams, SRCC Business Conclave' }],
     points: [
@@ -664,7 +666,7 @@ addEventListener('resize', () => { const l = document.querySelector('.lrow'), on
 /* moving to another spot in the expo brings the whole frame back into view if the page was nudged */
 const frameUp = () => { const b = expo.getBoundingClientRect(); if (scrollY > 2 && b.bottom > 0) scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); };
 const SUBS = {
-  dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: '2005 – 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity · ICSE and ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
+  dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: 'UNTIL 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity · ICSE and ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
     roles: [{ t: 'ISC (Class XII)', s: '90.5% overall', d: 'Class XII' }, { t: 'ICSE (Class X)', s: '91.6% overall · 100/100 in Commerce', d: 'Class X' }],
     metrics: [{ v: '90.5%', k: 'ISC Class XII, overall' }, { v: '100/100', k: 'Commerce, ICSE Class X' }, { v: '91.6%', k: 'ICSE Class X, overall' }, { v: '1 of 8', k: 'Board of Directors, Megabizz 2019' }],
     points: ['Captain of the Interact Club (Social Wing)', 'Board of Directors (1 of 8) for Megabizz 2019', 'Member of the school cricket team', 'A perfect 100/100 in Commerce in the ICSE board exams', 'Fifteen years at DPS Megacity, Kolkata'] },
@@ -692,6 +694,7 @@ const LOUNGE = {
   ]
 };
 const LOUNGE_ON = true;
+const PROFILE_PDF = 'Ishaan-Jain-Resume.pdf';
 const LI = LOUNGE.items;
 const st = { stage: 'entrance', sel: null, open: false, sub: 'dps', item: null };
 let api = null, pending = null, wasOpen = false;
@@ -857,7 +860,7 @@ function menuBrochure(s, i) {
 </div>`;
 }
 
-const doorPoster = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7.2 && h < 16.2 ? 'assets/entrance-day.jpg' : h >= 16.2 && h < 19.3 ? 'assets/entrance-sunset.jpg' : h >= 5.6 && h < 7.2 ? 'assets/entrance-sunset.jpg' : 'assets/entrance-night.jpg'; };
+const doorPoster = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7.2 && h < 16.2 ? 'assets/entrance-day-2.jpg' : h >= 16.2 && h < 19.3 ? 'assets/entrance-sunset-2.jpg' : h >= 5.6 && h < 7.2 ? 'assets/entrance-sunset-2.jpg' : 'assets/entrance-night-2.jpg'; };
 // first time in the hall on a phone: say once that it can be pinched
 let zSaid = false, zT = 0; const hideZHint = () => { clearTimeout(zT); $('#zhint').classList.remove('on'); };
 const sayZoom = () => { if (zSaid || !api || !api.resetZoom || !matchMedia('(pointer: coarse)').matches) return; zSaid = true; $('#zhint').classList.add('on'); zT = setTimeout(hideZHint, 4500); };
@@ -871,8 +874,8 @@ function render() {
   let h = '';
   const door = st.stage === 'entrance' || st.stage === 'entering';
   if (door && !document.body.classList.contains('door')) window.scrollTo(0, 0);
-  document.body.classList.toggle('door', door && !st.skipped && !document.body.classList.contains('cvmode'));
-  if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#recognition" data-act="skip">Skip the tour</a></div>`;
+  document.body.classList.toggle('door', door && !document.body.classList.contains('cvmode'));
+  if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="${PROFILE_PDF}" target="_blank" rel="noopener" aria-label="Skip the tour and open the résumé PDF">Skip the tour</a></div>`;
   if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
   expo.classList.toggle('dock', st.stage === 'hall');
   if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK · PINCH TO ZOOM · CLICK A STALL</span></div>
@@ -978,7 +981,7 @@ ui.addEventListener('click', (e) => {
   const v = e.target.closest('[data-visit]'); if (v) { visit(v.dataset.visit); return; }
   const li = e.target.closest('[data-item]'); if (li) { if (api) api.loungeFocus(li.dataset.item); return; }
   const a = e.target.closest('[data-act]'); if (!a) return; if (a.tagName === 'A') e.preventDefault();
-  ({ skip: () => { st.skipped = true; render(); requestAnimationFrame(() => $('#recognition').scrollIntoView({ behavior: 'smooth' })); }, enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
+  ({ enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
 });
 window.addEventListener('keydown', (e) => {
   const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.close(); if (e.key === 'ArrowRight') lbx.go(1); if (e.key === 'ArrowLeft') lbx.go(-1); return; }
@@ -1092,7 +1095,7 @@ S.find((s) => s.id === 'ora').story = {
 };
 S.find((s) => s.id === 'zomato').quote = { t: 'His approach to stakeholder and partner relationships remains his strong suit, thinking always from a customer-first approach.', by: 'Madhav Poddar, ISB Co’27 · Ex-Zomato · worked with Ishaan on the same team (LinkedIn recommendation)' };
 S.find((s) => s.id === 'linc').quote = { t: 'What stood out most was his ability to manage multiple international market requirements with clarity, professionalism, and attention to detail.', by: 'Mayank Sagar, Assistant Marketing Manager @ Linc (Pentonic) · worked with Ishaan on the same team (LinkedIn recommendation)' };
-const PROFILE = { pdf: 'Ishaan-Jain-Resume.pdf', headshot: 'assets/headshot.jpg', lookingFor: '' };
+const PROFILE = { pdf: PROFILE_PDF, headshot: 'assets/headshot.jpg', lookingFor: '' };
 S.find((s) => s.id === 'linc').photos = [{ src: 'assets/photo-linc-expo.jpg', alt: 'At the Pentonic stand at an international trade show, with visiting buyers', cap: 'At the Pentonic stand, meeting buyers at an international trade show' }];
 S.find((s) => s.id === 'mu').photos = [{ src: 'assets/cert-pepperfry-odc.jpg', alt: "Masters’ Union certificate: Winner, Consumer Behaviour One Day Challenge", cap: "Certificate: Winner, Consumer Behaviour One Day Challenge (Pepperfry)" }, { src: 'assets/photo-mu-odc.jpg', alt: "Holding the One Day Challenge winner's trophy at Masters’ Union", cap: "Winner, Consumer Behaviour One Day Challenge with Pepperfry" }];
 document.querySelectorAll('.pdf').forEach((a) => { if (PROFILE.pdf) { a.href = PROFILE.pdf; a.hidden = false; } });
