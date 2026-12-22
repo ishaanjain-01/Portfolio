@@ -51,7 +51,7 @@ nav a.txt:hover{color:var(--ink)}
 @media(max-width:520px){nav a.pill:not(.solid){display:none}.brand small{display:none}header .wrap{flex-wrap:nowrap}}
 
 /* stage */
-#expo{position:relative;height:calc(100svh - 64px);min-height:620px;max-height:980px;overflow:hidden;background:#15171B}
+#expo{position:relative;height:calc(100vh - var(--hh,65px));height:calc(100svh - var(--hh,65px));min-height:240px;max-height:980px;overflow:hidden;background:#15171B}
 #expo canvas,#expo .poster{position:absolute;inset:0;width:100%;height:100%;display:block}
 #expo canvas{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #expo .pill.glass{backdrop-filter:none;background:rgba(10,11,14,.74)}
@@ -154,7 +154,7 @@ body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not
 .story b{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em}
 @media(max-width:600px){.story div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .head-shot{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-body.door{overflow:hidden}body.door header,body.door section.band,body.door footer{display:none}body.door #expo{height:100svh;max-height:none}
+body.door{overflow:hidden}body.door header,body.door section.band,body.door footer{display:none}body.door #expo{height:100vh;height:100svh;max-height:none}
 .moving{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:rgba(10,11,14,.66);padding:9px 14px;border-radius:999px;color:#E9E5DC;pointer-events:none}
 .top{position:absolute;left:20px;right:20px;top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pointer-events:none}
 .top>*{pointer-events:auto}
@@ -370,7 +370,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* phones */
 @media(max-width:720px){
 header{backdrop-filter:none;background:rgba(14,15,18,.97)}
-body:not(.door) #expo{height:calc(100svh - 120px);min-height:520px}
 body:not(.door) .snd{top:12px;right:12px;left:auto;transform:none;width:40px;height:40px}
 .top{left:12px;right:64px;top:12px}
 .top .pill{min-height:40px;padding:8px 14px;font-size:13px}
@@ -417,6 +416,67 @@ section.band{padding:52px 0}
 @media(max-width:720px){.lchip{grid-column:1/-1;min-height:46px!important;flex-direction:row!important;justify-content:center;align-items:center!important;gap:12px!important}.lchip .lg{flex:none!important;min-height:0!important}.lchip .mono{display:inline!important}.lchip .lw{font-size:24px}.lrow{left:0;right:0;bottom:12px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;justify-content:flex-start;padding:0 12px;scrollbar-width:none}.lrow::-webkit-scrollbar{display:none}.lit{flex:none;min-height:40px;font-size:13px}.lcard{left:12px;right:12px;width:auto;bottom:64px;max-height:48svh;overflow:auto;padding:16px 18px 10px}.lcard h3{font-size:26px}}
 @media(max-width:720px){#expo.dock canvas{bottom:auto;height:calc(100% - 84px)}#expo.dock .chips{display:flex;left:0;right:0;bottom:0;height:84px;gap:8px;padding:0 12px;align-items:center;background:#0E0F12;border-top:1px solid rgba(255,255,255,.08);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}#expo.dock .chips::-webkit-scrollbar{display:none}#expo.dock .chip{flex:none;width:112px;min-height:0;height:60px;padding:4px 8px;border-radius:12px;transition:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#expo.dock .chip .lg{min-height:0;transform:scale(.82)}#expo.dock .lchip{width:auto;height:60px;min-height:0!important;padding:0 16px;gap:8px!important;box-shadow:inset 0 0 0 2px var(--gold)}#expo.dock .chips::after{content:'';flex:none;width:4px}#expo.dock .lchip .mono{font-size:9px}#expo.dock .lchip .lw{font-size:20px}}
 body.lock{overflow:hidden}
+/* Off the clock on the page: table, open card and the 1-7 row always share one frame */
+@media(max-width:720px),(max-height:1000px) and (min-aspect-ratio:1/1){
+#offclock{padding-top:14px;scroll-margin-top:-6px}#offclock .head{margin-bottom:12px}
+.ostage{--sh:min(652px,100vh - var(--hh,65px) - 34px - var(--oh,90px));display:grid;gap:12px;height:var(--sh);grid-template:minmax(0,1fr) auto/minmax(0,calc((var(--sh) - 60px)*1.6)) minmax(340px,1fr);scroll-margin-bottom:10px}
+@supports(height:1svh){.ostage{--sh:min(652px,100svh - var(--hh,65px) - 34px - var(--oh,90px))}}
+.ostage .otable{width:100%;align-self:center}
+.ostage .ocard{position:relative;inset:auto;width:auto;max-height:100%;align-self:center;overflow-y:auto;margin:0;box-shadow:0 14px 30px rgba(0,0,0,.3);scrollbar-width:thin;padding-bottom:0}.ostage .ocard>*{flex:none}
+.ostage .ocard::after{content:'';position:sticky;bottom:0;flex:none;height:18px;background:linear-gradient(rgba(251,249,244,0),#FBF9F4)}
+.ostage .ocard .lthumbs{display:flex}.ostage .ocard .lthumbs button{flex:0 1 74px;min-width:0;aspect-ratio:4/5}
+.ostage .olist{grid-column:1/-1;margin:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.ostage .olist::-webkit-scrollbar{display:none}
+.ostage .oit{flex:1 0 auto;min-height:44px;padding:8px 12px;white-space:nowrap}
+}
+@media(max-height:560px),(max-width:720px){.ostage{--oh:0px!important}}
+@media(max-height:480px){.ostage .oit{min-height:36px;padding:4px 10px}.ostage .opin{width:26px;height:26px;font-size:12px}}
+@media(max-width:720px) and (min-height:481px){
+.ostage{gap:10px;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);max-height:640px}
+.ostage .olist{order:1;margin:0 -20px;padding:0 20px}.ostage .oit{flex:none}.ostage .ocard{order:2;max-width:none;align-self:start}
+}
+/* one frame on every screen: the expo fills exactly what the header leaves, and what sits on it scales to fit */
+header .wrap{flex-wrap:nowrap}header .brand,header nav{flex:none}nav{flex-wrap:nowrap}
+@media(max-width:1100px){.brand small{display:none}}
+@media(max-width:1020px){nav a.txt{display:none}}
+#expo:has(.lcard) .hint{visibility:hidden}
+.lnav{position:sticky;bottom:0;background:#FBF9F4}.lcard{overscroll-behavior:contain;scrollbar-width:thin}.lcard>*{flex:none}
+@media(min-width:721px){
+.lcard{bottom:76px;max-height:calc(100% - 88px);overflow-y:auto;padding-bottom:0}.lnav{padding-bottom:8px}
+.lrow{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;justify-content:safe center}.lrow::-webkit-scrollbar{display:none}.lit{flex:none}
+}
+@media(min-width:721px) and (max-width:1100px){.lrow{left:12px;right:12px;gap:6px}.lit{font-size:13px;padding:6px 12px 6px 6px;gap:6px}}
+@media(min-width:721px) and (max-height:820px){
+.chips,.chips:has(.lchip){left:16px;right:16px;bottom:14px;gap:8px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.chip,.chips:has(.lchip) .chip{min-height:74px;padding:7px 8px 8px;gap:3px;border-radius:13px}.chip .lg{min-height:36px}.chip .mono{font-size:9px;letter-spacing:.04em}
+.lrow{bottom:14px}.top{top:14px}
+.lcard{right:16px;bottom:68px;max-height:calc(100% - 80px);width:min(420px,calc(100% - 32px));padding:16px 20px 0;gap:7px}
+.lcard h3{font-size:27px}.lcard p{font-size:14px;line-height:1.48}
+.lcard .lthumbs{display:flex;gap:6px;margin-top:2px}.lcard .lthumbs button{flex:0 1 66px;min-width:0;aspect-ratio:4/5}
+.lcard .lnav{margin-top:2px;padding-top:4px;padding-bottom:4px}.lcard .lnav button{min-height:36px;padding:4px 0}
+.zrs,.zhint{bottom:100px}
+}
+@media(min-width:721px) and (max-width:1100px) and (max-height:820px){.chip .mono{display:none}.chip,.chips:has(.lchip) .chip{min-height:58px;padding:6px}.chip .lg{min-height:0}.chip .wc{font-size:12.5px!important}.lchip .lw{font-size:19px}.zrs,.zhint{bottom:84px}}
+@media(max-width:720px){
+.lcard{max-height:min(56%,430px);padding-bottom:0}.lcard p{font-size:14px;line-height:1.5}.lnav{padding:6px 0;margin-top:2px}
+.lcard .lthumbs{display:flex}.lcard .lthumbs button{flex:0 1 58px;min-width:0;aspect-ratio:4/5}
+}
+@media(min-width:721px) and (max-width:1000px),(min-width:721px) and (max-height:820px){
+.hint{display:none}
+body:not(.door) #expo:not(:has(.dlg)) .snd{top:14px;left:auto;right:16px;transform:none}body:not(.door) #expo:has(.lcard) .snd{right:min(448px,calc(100% - 210px))}
+}
+/* phones held sideways, and very short windows */
+@media(max-height:480px){
+header .wrap{min-height:48px}header .mark{width:30px;height:30px;border-radius:8px;font-size:12px}header .pill{min-height:34px;padding:5px 14px;font-size:13px}
+.top,.top .pill,.snd{--s:36px}.top{top:8px}.top .pill{min-height:36px;padding:6px 13px;font-size:13px}.hint{display:none}
+body:not(.door) .snd{top:8px;width:36px;height:36px}
+.lrow{bottom:8px}.lit{min-height:36px;font-size:12.5px}.lit b{width:22px;height:22px}
+body:not(.door) #expo:has(.lcard) .snd{left:calc(44% - 56px);right:auto;transform:none}
+.lcard{left:auto;right:10px;bottom:52px;width:min(400px,56%);max-height:calc(100% - 60px);padding:12px 16px 0}.lcard h3{font-size:23px}
+.intro{padding-bottom:14px}.enter{min-height:48px;padding:12px 42px}
+.chips,.chips:has(.lchip){bottom:8px;left:10px;right:10px;gap:6px}.chip,.chips:has(.lchip) .chip{min-height:48px;padding:4px 6px}
+.zrs,.zhint{bottom:66px}
+}
+@media(max-height:480px) and (max-width:720px){#expo.dock canvas{height:calc(100% - 60px)}#expo.dock .chips{left:0;right:0;bottom:0;height:60px}#expo.dock .chip,#expo.dock .lchip{height:46px;min-height:0!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -464,8 +524,10 @@ body.lock{overflow:hidden}
 <section class="band" id="offclock">
 <div class="wrap">
 <div class="head"><h2>Off the <em class="oem">clock</em></h2><p>The stalls show the work. This is what’s on my table when the expo closes. Tap anything, or <a href="#lounge" class="olink">walk into the lounge →</a></p></div>
+<div class="ostage" id="ostage">
 <div class="otable" id="otable"><img src="assets/life/flatlay.jpg" srcset="assets/life/flatlay-s.jpg 800w, assets/life/flatlay.jpg 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="A table with a food-drive ration kit, headphones, a passport and boarding pass, polaroids, a film camera, a cricket ball and a coffee" loading="lazy"></div>
 <div class="olist" id="olist"></div>
+</div>
 </div>
 </section>
 
@@ -579,6 +641,11 @@ const S = [
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const expo = $('#expo'), ui = $('#ui');
+/* the header's real height decides how much room the expo gets */
+addEventListener('resize', () => { const l = document.querySelector('.lrow'), on = l && l.querySelector('[aria-pressed=true]'); if (on) l.scrollLeft = on.offsetLeft - (l.clientWidth - on.offsetWidth) / 2; });
+{ const hd = document.querySelector('header'), fit = () => { if (hd.offsetHeight) document.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px'); }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(hd); addEventListener('resize', fit); }
+/* moving to another spot in the expo brings the whole frame back into view if the page was nudged */
+const frameUp = () => { const b = expo.getBoundingClientRect(); if (scrollY > 2 && b.bottom > 0) scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); };
 const SUBS = {
   dps: { label: 'DPS Megacity', logo: 'assets/logo-dps-white.png', logoRatio: 2.4, coverH: '92px', primary: '#04733F', accent: '#F3C02B', word: 'Delhi Public School', years: '2005 – 2020', place: 'Kolkata', tagline: 'Delhi Public School, Megacity · ICSE and ISC', metric: '100/100', metricLabel: 'in Commerce, ICSE Class X', gfxTitle: 'Board results',
     roles: [{ t: 'ISC (Class XII)', s: '90.5% overall', d: 'Class XII' }, { t: 'ICSE (Class X)', s: '91.6% overall · 100/100 in Commerce', d: 'Class X' }],
@@ -781,6 +848,7 @@ $('#zrs').addEventListener('click', () => { if (api && api.resetZoom) api.resetZ
 let railX = 0;   // the phone tile rail keeps its place across a stall visit
 function render() {
   const rail = ui.querySelector('.chips'); if (rail) railX = rail.scrollLeft;
+  const lr0 = ui.querySelector('.lrow'), lrX = lr0 ? lr0.scrollLeft : 0;
   if (window.peekReset) window.peekReset();
   const s = S[idx(st.sel)];
   let h = '';
@@ -802,6 +870,8 @@ function render() {
   if (st.open) h = brochure();
   ui.innerHTML = h;
   if (railX) { const c = ui.querySelector('.chips'); if (c) c.scrollLeft = railX; }
+  // the lounge row stays where it was, then brings the chosen item into view
+  const lr = ui.querySelector('.lrow'); if (lr) { lr.scrollLeft = lrX; const on = lr.querySelector('[aria-pressed=true]'); if (on && lr.scrollWidth > lr.clientWidth) lr.scrollTo({ left: on.offsetLeft - (lr.clientWidth - on.offsetWidth) / 2, behavior: lr0 && !RM.matches ? 'smooth' : 'auto' }); }
   if (st.open && st.fold) { const mb = ui.querySelector('.mbook.anim'); if (mb) { mb.querySelectorAll('.cnt').forEach(primeCount); const off = matchMedia('(max-width:760px)').matches ? '' : 'translateX(-25%) '; mb.animate([{ opacity: 0, transform: off + 'scale(.94)' }, { opacity: 1, transform: off + 'scale(1)' }], { duration: 220, easing: 'ease-out' }); setTimeout(() => { mb.classList.add('open'); mb.querySelectorAll('.cnt').forEach((e) => countUp(e, 600, 300)); }, 180); } }
   if (st.open && st.fold) { st.fold = false; const bro = ui.querySelector('.bro'); if (bro && !RM.matches) { bro.classList.add('fold'); bro.querySelectorAll('.cover .big, .met b').forEach((e) => countUp(e, 600, 120)); } }
   const ps = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
@@ -927,13 +997,17 @@ window.addEventListener('keydown', (e) => { const rb = document.querySelector('.
 {
   const PINS = { book: [.167, .306], phones: [.52, .242], passport: [.843, .274], camera: [.198, .726], ball: [.581, .774], coffee: [.833, .71], wall: [.48, .484] };
   const tb = $('#otable'), list = $('#olist'); let open = 0, card = null;
-  const phone = () => matchMedia('(max-width:720px)').matches;
+  const stage = $('#ostage'), hd = document.querySelector('#offclock .head'), phone = () => matchMedia('(max-width:720px),(max-height:1000px) and (min-aspect-ratio:1/1)').matches;
+  const hfit = () => stage.style.setProperty('--oh', hd.offsetHeight + 'px'); if (window.ResizeObserver) new ResizeObserver(hfit).observe(hd); hfit();
+  // choosing something brings the whole frame into view, only if part of it is cut
+  const inView = () => { if (phone()) stage.scrollIntoView({ block: 'nearest', behavior: RM.matches ? 'auto' : 'smooth' }); };
   const cardHTML = (it, k) => `<span class="lab">${k + 1} · ${esc(it.label.toUpperCase())}</span><h3>${esc(it.title)}</h3><p>${esc(it.line)}</p>${it.chips ? `<div class="lchips">${it.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}${it.lists ? `<div class="llists">${it.lists.map((l) => `<div><b>${esc(l.h)}</b><ol>${l.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}${(it.id === 'wall' ? LOUNGE.photos : it.photos || []).length ? `<div class="lthumbs">${(it.id === 'wall' ? LOUNGE.photos : it.photos).map((ph) => `<button type="button" data-zoom="${esc(ph.src)}" data-cap="${esc(ph.label || '')}" aria-label="Open photo: ${esc(ph.label || '')}"><img src="${esc(ph.thumb || ph.src)}" alt="${esc(ph.label || '')}" loading="lazy"></button>`).join('')}</div>` : ''}`;
   const draw = () => {
     tb.querySelectorAll('.opin,.ocard').forEach((e) => e.remove()); if (card) { card.remove(); card = null; }
-    LI.forEach((it, k) => { const p = PINS[it.id]; if (!p) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'opin'; b.textContent = k + 1; b.style.left = p[0] * 100 + '%'; b.style.top = p[1] * 100 + '%'; b.setAttribute('aria-expanded', String(k === open)); b.setAttribute('aria-label', it.label); b.onclick = () => { open = open === k ? -1 : k; draw(); }; tb.appendChild(b); });
-    list.innerHTML = LI.map((it, k) => `<button type="button" class="oit" aria-pressed="${k === open}" data-o="${k}"><b>${k + 1}</b>${esc(it.label)}</button>`).join('');
-    if (open < 0) return;
+    LI.forEach((it, k) => { const p = PINS[it.id]; if (!p) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'opin'; b.textContent = k + 1; b.style.left = p[0] * 100 + '%'; b.style.top = p[1] * 100 + '%'; b.setAttribute('aria-expanded', String(k === open)); b.setAttribute('aria-label', it.label); b.onclick = () => { open = open === k && !phone() ? -1 : k; draw(); inView(); }; tb.appendChild(b); });
+    const lx = list.scrollLeft; list.innerHTML = LI.map((it, k) => `<button type="button" class="oit" aria-pressed="${k === open}" data-o="${k}"><b>${k + 1}</b>${esc(it.label)}</button>`).join('');
+    list.scrollLeft = lx; { const on = list.children[open]; if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: on.offsetLeft - list.offsetLeft - (list.clientWidth - on.offsetWidth) / 2, behavior: RM.matches ? 'auto' : 'smooth' }); }
+    if (open < 0) { if (!phone()) return; open = 0; return draw(); }
     const it = LI[open], p = PINS[it.id];
     card = document.createElement('div'); card.className = 'ocard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', it.label); card.innerHTML = cardHTML(it, open);
     if (phone()) { list.before(card); return; }
@@ -941,7 +1015,7 @@ window.addEventListener('keydown', (e) => { const rb = document.querySelector('.
     card.style.top = p[1] > 0.55 ? 'auto' : `calc(${p[1] * 100}% - 30px)`; if (p[1] > 0.55) card.style.bottom = `calc(${(1 - p[1]) * 100}% - 30px)`;
     card.style[right ? 'right' : 'left'] = `calc(${(right ? 1 - p[0] : p[0]) * 100}% + 34px)`; tb.appendChild(card);
   };
-  list.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (b) { open = +b.dataset.o; draw(); } });
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (b) { open = +b.dataset.o; draw(); inView(); } });
   $('#offclock').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]'); if (z) openZoom(z.dataset.zoom, z.dataset.cap, z); });
   let wasPhone = phone(); addEventListener('resize', () => { if (phone() !== wasPhone) { wasPhone = phone(); draw(); } }); draw();
 }
@@ -1151,6 +1225,7 @@ function boot() {
     r = window.IJ3D.expo2($('#cv'), {
       stalls: S, lounge: LOUNGE_ON ? LOUNGE : null, paveNormal: 'assets/pave-normal.jpg',
       onStage: (stage, id) => {
+        if (/^(entering|walking|lounge-entering|lounge-walking)$/.test(stage)) frameUp();
         st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render(); if (stage === 'hall') sayZoom(); else { hideZHint(); $('#zrs').hidden = true; }
         if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => (p === 'lounge' ? api.goLounge() : visit(p)), 0); }
       },
