@@ -116,9 +116,15 @@ body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not
 .gal figure{margin:0}
 .gal button{width:100%;display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;background:#F4F0E7;border:0;cursor:zoom-in;text-align:left;color:#2A2824;font:13px/1.45 Inter,sans-serif}
 .gal img{width:96px;height:96px;flex:none;object-fit:cover;object-position:50% 30%;border-radius:8px;display:block}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(6,7,9,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(6,7,9,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
 .lb img{max-width:min(1100px,100%);max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .lb p{color:#E9E5DC;margin:0;font-size:14px;text-align:center}
+.lb:focus{outline:none}.lbs{display:flex;align-items:center;justify-content:center;max-width:100%;min-height:0}.lb p i{font-style:normal;font-size:12px;letter-spacing:.06em;opacity:.7;margin-left:12px;white-space:nowrap}
+.lbr{display:flex;align-items:center;justify-content:center;gap:18px}
+.lb.many .lbs{flex:1;width:100%;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}.lb.many img{max-width:min(1100px,calc(100% - 152px));max-height:100%}
+.lba{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(241,239,234,.35);background:rgba(10,11,14,.74);color:#F1EFEA;cursor:pointer;transition:background .2s,color .2s,border-color .2s;touch-action:manipulation}
+.lba:active{background:var(--gold);color:#0E0F12;border-color:var(--gold)}@media(hover:hover){.lba:hover{background:var(--gold);color:#0E0F12;border-color:var(--gold)}}
+@media(min-width:721px){.lba{position:absolute;top:50%;margin-top:-28px}.lba.prev{left:24px}.lba.next{right:24px}}
 .quote{padding:14px 16px;border-radius:12px;background:#F4F0E7;border-left:4px solid var(--q);font-size:14px;line-height:1.55;color:#2A2824}
 .quote cite{display:block;margin-top:6px;font:500 12px Inter,sans-serif;font-style:normal;color:#5C5850}
 .recs{display:flex;gap:16px;align-items:flex-start}.recs>.rcol{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -389,7 +395,7 @@ section.band{padding:52px 0}
 .award{padding:18px 16px 16px}
 
 .rec{padding:20px 18px 18px}
-.lb img{max-height:72svh}
+.lb img{max-height:72svh}.lb.many img{max-width:100%;max-height:100%}.lb.many{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .rbox{padding:12px}.rbox article{padding:22px 18px 18px;max-height:88svh}
 }
 @media(max-width:520px){
@@ -824,19 +830,57 @@ function countUp(el, dur = 1100, delay = 0) {
 }
 /* show a number at zero until its count-up starts */
 function primeCount(el) { if (RM.matches || el.dataset.txt) return; el.dataset.txt = el.textContent; el.textContent = el.textContent.replace(/\d[\d,]*(?:\.\d+)?/g, (m) => (/^(19|20)\d\d$/.test(m) ? m : m.replace(/\d/g, (d, i) => (i === m.replace(/,/g, '').length - 1 ? '0' : '')).replace(/,/g, '') || '0')); }
+/* photo viewer: opens on one photo and, when it belongs to a set, steps through the rest (arrows, swipe, arrow keys) */
 function openZoom(src, cap, from) {
-  const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Enlarged photo');
-  lb.innerHTML = `<img src="${src}" alt=""><p></p><button class="pill glass" type="button">Close</button>`; lb.querySelector('p').textContent = cap || '';
-  const img = lb.querySelector('img'), thumb = from && (from.querySelector('img') || from);
-  document.body.appendChild(lb); lb.querySelector('button').focus();
-  /* 10B: grow out of the thumbnail, and shrink back into it on close */
-  const flip = (reverse) => { if (!thumb || RM.matches) return null; const a = thumb.getBoundingClientRect(), b = img.getBoundingClientRect(); if (!b.width || !a.width) return null; const k = Math.max(a.width / b.width, a.height / b.height); const fromT = `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${k})`; const kf = [{ transform: fromT, opacity: .6 }, { transform: 'none', opacity: 1 }]; return img.animate(reverse ? kf.reverse() : kf, { duration: reverse ? 300 : 460, easing: 'cubic-bezier(.3,.9,.3,1)', fill: 'both' }); };
-  const start = () => { lb.animate([{ background: 'rgba(6,7,9,0)' }, { background: 'rgba(6,7,9,.88)' }], { duration: 300, fill: 'both' }); lb.querySelectorAll('p,button').forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'both' })); flip(false); };
-  if (img.complete) start(); else { img.style.opacity = 0; img.onload = () => { img.style.opacity = ''; start(); }; }
-  let closing = false;
-  lb.addEventListener('click', () => { if (closing) return; closing = true; const an = flip(true); lb.animate([{ background: 'rgba(6,7,9,.88)' }, { background: 'rgba(6,7,9,0)' }], { duration: 300, fill: 'both' }); lb.querySelectorAll('p,button').forEach((e) => (e.style.opacity = 0)); setTimeout(() => lb.remove(), an ? 300 : 0); });
+  const box = from && from.closest('.lthumbs, .gal, #awards'), btns = box ? [...box.querySelectorAll('[data-zoom]')] : [from];
+  const set = box ? btns.map((b) => ({ src: b.dataset.zoom, cap: b.dataset.cap || '', el: b })) : [{ src, cap: cap || '', el: from }];
+  let k = Math.max(0, btns.indexOf(from)), img = null, closing = false, busy = false; const many = set.length > 1;
+  const arrow = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const lb = document.createElement('div'); lb.className = 'lb' + (many ? ' many' : ''); lb.tabIndex = -1; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged photo');
+  lb.innerHTML = `<div class="lbs"></div><p aria-live="polite"><span></span>${many ? '<i class="mono"></i>' : ''}</p><div class="lbr">${many ? `<button class="lba prev" type="button" aria-label="Previous photo">${arrow('M15 5l-7 7 7 7')}</button>` : ''}<button class="pill glass lbx" type="button">Close</button>${many ? `<button class="lba next" type="button" aria-label="Next photo">${arrow('M9 5l7 7-7 7')}</button>` : ''}</div>`;
+  const stage = lb.querySelector('.lbs'), ui2 = lb.querySelectorAll('p,button');
+  const make = () => { const m = new Image(); m.src = set[k].src; m.alt = set[k].cap; m.draggable = false; return m; };
+  const label = () => { lb.querySelector('p span').textContent = set[k].cap; if (many) lb.querySelector('p i').textContent = `${k + 1} / ${set.length}`; };
+  const warm = () => { if (many) [1, -1].forEach((d) => { new Image().src = set[(k + d + set.length) % set.length].src; }); };
+  img = make(); stage.appendChild(img); label(); document.body.appendChild(lb); lb.focus({ preventScroll: true });
+  /* 10B: grow out of the thumbnail, and shrink back into the current one on close */
+  const flip = (reverse) => {
+    const e = set[k].el, thumb = e && e.isConnected ? e.querySelector('img') || e : null; if (!thumb || RM.matches) return null;
+    const a = thumb.getBoundingClientRect(), b = img.getBoundingClientRect(); if (!b.width || !a.width || a.bottom < 0 || a.top > innerHeight) return null;
+    const z = Math.max(a.width / b.width, a.height / b.height), kf = [{ transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${z})`, opacity: .6 }, { transform: 'none', opacity: 1 }];
+    return img.animate(reverse ? kf.reverse() : kf, { duration: reverse ? 300 : 460, easing: 'cubic-bezier(.3,.9,.3,1)', fill: reverse ? 'both' : 'backwards' });
+  };
+  const start = () => { lb.animate([{ background: 'rgba(6,7,9,0)' }, { background: 'rgba(6,7,9,.95)' }], { duration: 300, fill: 'backwards' }); ui2.forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' })); flip(false); warm(); };
+  const first = img; if (img.complete) start(); else { img.style.opacity = 0; img.onload = img.onerror = () => { first.style.opacity = ''; if (img === first && !closing) start(); }; }
+  const go = (d, dx = 0) => {
+    if (!many || closing || busy) return; busy = true; k = (k + d + set.length) % set.length; label();
+    const old = img, next = make(); img = next;
+    const swap = () => {
+      if (closing) return; next.onload = next.onerror = null; busy = false; old.remove(); stage.appendChild(next); warm(); if (RM.matches) return;
+      next.animate([{ transform: `translateX(${d * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    if (!RM.matches) old.animate([{ transform: `translateX(${dx}px)`, opacity: 1 }, { transform: `translateX(${dx - d * 70}px)`, opacity: 0 }], { duration: 130, easing: 'ease-in', fill: 'forwards' });
+    const t0 = performance.now(), ready = () => setTimeout(swap, RM.matches ? 0 : Math.max(0, 130 - (performance.now() - t0)));
+    if (next.complete) ready(); else next.onload = next.onerror = ready;
+  };
+  const close = () => {
+    if (closing) return; closing = true; const an = img.isConnected ? flip(true) : null; lb.animate([{ background: 'rgba(6,7,9,.95)' }, { background: 'rgba(6,7,9,0)' }], { duration: 300, fill: 'both' });
+    ui2.forEach((e) => (e.style.opacity = 0)); setTimeout(() => lb.remove(), an ? 300 : 0); const e = set[k].el; if (e && e.isConnected) e.focus({ preventScroll: true });
+  };
+  let g = null, swiped = 0;
+  stage.addEventListener('touchstart', (e) => { if (e.touches.length > 1) { if (g) img.style.transform = ''; g = null; return; } if (many && !busy) g = { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0 }; }, { passive: true });
+  stage.addEventListener('touchmove', (e) => { if (!g) return; g.dx = e.touches[0].clientX - g.x; if (Math.abs(g.dx) > 8) swiped = performance.now(); img.style.transform = `translateX(${g.dx}px)`; }, { passive: true });
+  const end = () => { if (!g) return; const { dx } = g; g = null; if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1, dx); else if (dx) { img.style.transform = ''; if (!RM.matches) img.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }); } };
+  stage.addEventListener('touchend', end); stage.addEventListener('touchcancel', () => { if (g) img.style.transform = ''; g = null; });
+  lb.addEventListener('click', (e) => {
+    if (e.target.closest('.prev')) return go(-1); if (e.target.closest('.next')) return go(1);
+    if (performance.now() - swiped < 400 || (many && (e.target.tagName === 'IMG' || e.target.closest('p')))) return; close();
+  });
+  lb.addEventListener('keydown', (e) => {   // keep Tab inside the viewer
+    if (e.key !== 'Tab') return; const f = [...lb.querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length + (i < 0 && e.shiftKey ? 1 : 0)) % f.length].focus();
+  });
+  lb.go = go; lb.close = close;
 }
-function openZoomOld(src, cap) { const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Enlarged photo'); lb.innerHTML = `<img src="${src}" alt=""><p></p><button class="pill glass" type="button">Close</button>`; lb.querySelector('p').textContent = cap || ''; lb.addEventListener('click', () => lb.remove()); document.body.appendChild(lb); lb.querySelector('button').focus(); }
 ui.addEventListener('click', (e) => {
   const zm = e.target.closest('[data-zoom]'); if (zm) { openZoom(zm.dataset.zoom, zm.dataset.cap, zm); return; }
   const sb = e.target.closest('[data-sub]'); if (sb) { st.sub = sb.dataset.sub; render(); return; }
@@ -846,7 +890,7 @@ ui.addEventListener('click', (e) => {
   ({ skip: () => { st.skipped = true; render(); requestAnimationFrame(() => $('#recognition').scrollIntoView({ behavior: 'smooth' })); }, enter, exit, back, prev: () => step(-1), next: () => step(1), lounge: goLoungeUI, lback: () => api && api.loungeBack(), lleave: () => api && api.leaveLounge(), lprev: () => lstep(-1), lnext: () => lstep(1), contact: () => { st.open = false; render(); if (api) api.back(); } })[a.dataset.act]();
 });
 window.addEventListener('keydown', (e) => {
-  const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.remove(); return; }
+  const lbx = document.querySelector('.lb'); if (lbx) { if (e.key === 'Escape') lbx.close(); if (e.key === 'ArrowRight') lbx.go(1); if (e.key === 'ArrowLeft') lbx.go(-1); return; }
   if (st.stage === 'lounge' && api) { if (e.key === 'Escape') (st.item ? api.loungeBack : api.leaveLounge)(); if (e.key === 'ArrowRight') lstep(1); if (e.key === 'ArrowLeft') lstep(-1); return; }
   if (!st.open) return;
   if (e.key === 'Escape') back();
