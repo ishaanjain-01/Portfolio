@@ -125,7 +125,7 @@ body.cvmode #resume{display:block}body.cvmode #expo,body.cvmode section.band:not
 .lb.many .lbs{flex:1;width:100%;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}.lb.many img{max-width:min(1100px,calc(100% - 152px));max-height:100%}
 .lba{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(241,239,234,.35);background:rgba(10,11,14,.74);color:#F1EFEA;cursor:pointer;transition:background .2s,color .2s,border-color .2s;touch-action:manipulation}
 .lba:active{background:var(--gold);color:#0E0F12;border-color:var(--gold)}@media(hover:hover){.lba:hover{background:var(--gold);color:#0E0F12;border-color:var(--gold)}}
-@media(min-width:721px){.lba{position:absolute;top:50%;margin-top:-28px}.lba.prev{left:24px}.lba.next{right:24px}}
+@media(min-width:721px){.lba{position:absolute;top:50%;margin-top:-28px}.lba.prev{right:calc(50% + var(--hw,300px) + 20px)}.lba.next{left:calc(50% + var(--hw,300px) + 20px)}}
 .quote{padding:14px 16px;border-radius:12px;background:#F4F0E7;border-left:4px solid var(--q);font-size:14px;line-height:1.55;color:#2A2824}
 .quote cite{display:block;margin-top:6px;font:500 12px Inter,sans-serif;font-style:normal;color:#5C5850}
 .recs{display:flex;gap:16px;align-items:flex-start}.recs>.rcol{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -852,13 +852,15 @@ function openZoom(src, cap, from) {
     const z = Math.max(a.width / b.width, a.height / b.height), kf = [{ transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${z})`, opacity: .6 }, { transform: 'none', opacity: 1 }];
     return img.animate(reverse ? kf.reverse() : kf, { duration: reverse ? 300 : 460, easing: 'cubic-bezier(.3,.9,.3,1)', fill: reverse ? 'both' : 'backwards' });
   };
-  const start = () => { lb.animate([{ background: 'rgba(6,7,9,0)' }, { background: 'rgba(6,7,9,.95)' }], { duration: 300, fill: 'backwards' }); ui2.forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' })); flip(false); warm(); };
+  const place = () => { if (many && img.offsetWidth) lb.style.setProperty('--hw', img.offsetWidth / 2 + 'px'); };   // arrows sit right beside the photo
+  if (many && window.ResizeObserver) new ResizeObserver(place).observe(stage);
+  const start = () => { place(); lb.animate([{ background: 'rgba(6,7,9,0)' }, { background: 'rgba(6,7,9,.95)' }], { duration: 300, fill: 'backwards' }); ui2.forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' })); flip(false); warm(); };
   const first = img; if (img.complete) start(); else { img.style.opacity = 0; img.onload = img.onerror = () => { first.style.opacity = ''; if (img === first && !closing) start(); }; }
   const go = (d, dx = 0) => {
     if (!many || closing || busy) return; busy = true; k = (k + d + set.length) % set.length; label();
     const old = img, next = make(); img = next;
     const swap = () => {
-      if (closing) return; next.onload = next.onerror = null; busy = false; old.remove(); stage.appendChild(next); warm(); if (RM.matches) return;
+      if (closing) return; next.onload = next.onerror = null; busy = false; old.remove(); stage.appendChild(next); place(); warm(); if (RM.matches) return;
       next.animate([{ transform: `translateX(${d * 70}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
     };
     if (!RM.matches) old.animate([{ transform: `translateX(${dx}px)`, opacity: 1 }, { transform: `translateX(${dx - d * 70}px)`, opacity: 0 }], { duration: 130, easing: 'ease-in', fill: 'forwards' });
