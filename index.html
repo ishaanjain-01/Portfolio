@@ -30,6 +30,9 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;margin:0;line-he
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px;border:1px solid rgba(241,239,234,.25);background:none;cursor:pointer}
 .pill.solid{background:var(--gold);color:#0E0F12;border-color:var(--gold);font-weight:600}
+.zrs{position:absolute;z-index:6;left:50%;bottom:132px;transform:translateX(-50%);min-height:44px}.zrs[hidden]{display:none}
+.zhint{position:absolute;z-index:6;left:50%;bottom:98px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;letter-spacing:.06em;padding:10px 14px;border-radius:999px;background:rgba(10,11,14,.78);color:#F1EFEA;opacity:0;pointer-events:none;transition:opacity .4s ease}.zhint.on{opacity:1}
+@media(max-width:720px){.zrs{bottom:98px}}
 .pill.glass{background:rgba(10,11,14,.62);backdrop-filter:blur(6px)}
 .pill:hover{border-color:rgba(241,239,234,.6)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -433,6 +436,7 @@ body.lock{overflow:hidden}
 <span class="loading mono" id="loading">OPENING THE DOORS…</span>
 <div class="spot" id="spot" aria-hidden="true"></div>
 <div class="layer" id="ui"></div>
+<button class="pill glass zrs" type="button" id="zrs" hidden>Reset view</button><span class="zhint mono" id="zhint" aria-hidden="true">PINCH TO ZOOM · DRAG TO LOOK AROUND</span>
 <button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Turn hall sound on"></button>
 </section>
 
@@ -762,6 +766,10 @@ function menuBrochure(s, i) {
 }
 
 const doorPoster = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 7.2 && h < 16.2 ? 'assets/entrance-day.jpg' : h >= 16.2 && h < 19.3 ? 'assets/entrance-sunset.jpg' : h >= 5.6 && h < 7.2 ? 'assets/entrance-sunset.jpg' : 'assets/entrance-night.jpg'; };
+// first time in the hall on a phone: say once that it can be pinched
+let zSaid = false, zT = 0; const hideZHint = () => { clearTimeout(zT); $('#zhint').classList.remove('on'); };
+const sayZoom = () => { if (zSaid || !api || !api.resetZoom || !matchMedia('(pointer: coarse)').matches) return; zSaid = true; $('#zhint').classList.add('on'); zT = setTimeout(hideZHint, 4500); };
+$('#zrs').addEventListener('click', () => { if (api && api.resetZoom) api.resetZoom(); });
 let railX = 0;   // the phone tile rail keeps its place across a stall visit
 function render() {
   const rail = ui.querySelector('.chips'); if (rail) railX = rail.scrollLeft;
@@ -774,7 +782,7 @@ function render() {
   if (st.stage === 'entrance') h = `<div class="intro rise"><button class="enter" type="button" data-act="enter" aria-label="Enter the career expo">ENTER</button><a class="skip" href="#recognition" data-act="skip">Skip the tour</a></div>`;
   if (st.stage === 'entering' || st.stage === 'walking') h = `<span class="moving mono">${st.stage === 'entering' ? 'WALKING INTO THE HALL…' : `WALKING TO ${esc(s.word.toUpperCase())}…`}</span>`;
   expo.classList.toggle('dock', st.stage === 'hall');
-  if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK AROUND · CLICK A STALL</span></div>
+  if (st.stage === 'hall') h = `<div class="top"><button class="pill glass" type="button" data-act="exit">← Back to the entrance</button><span class="hint mono">DRAG TO LOOK · PINCH TO ZOOM · CLICK A STALL</span></div>
     <div class="chips rise">${S.map((b) => `<button class="chip" type="button" data-visit="${b.id}" aria-label="Visit the ${esc(b.word)} stall" style="background:${b.primary};color:${b.ink}"><span class="mono"><span class="sw">STALL </span>${esc(b.stallNo)} · ${esc(b.years.replace(/ – /, '–'))}</span><span class="lg">${innerWidth < 720 ? mark(b, 1500, 44, 14) : mark(b, 3000, 50, 18)}</span></button>`).join('')}${LOUNGE_ON ? `<button class="chip lchip" type="button" data-act="lounge" aria-label="Visit the lounge: life off the clock"><span class="mono">THE LOUNGE</span><span class="lg"><span class="lw">off the clock</span></span></button>` : ''}</div>`;
   if (st.stage === 'lounge-entering') h = `<span class="moving mono">WALKING INTO THE LOUNGE…</span>`;
   if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
@@ -1094,10 +1102,11 @@ function boot() {
     r = window.IJ3D.expo2($('#cv'), {
       stalls: S, lounge: LOUNGE_ON ? LOUNGE : null, paveNormal: 'assets/pave-normal.jpg',
       onStage: (stage, id) => {
-        st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render();
+        st.stage = stage; if (stage.startsWith('lounge')) st.item = id || null; else { st.item = null; if (id) st.sel = id; } if (stage !== 'stall') st.open = false; render(); if (stage === 'hall') sayZoom(); else { hideZHint(); $('#zrs').hidden = true; }
         if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => (p === 'lounge' ? api.goLounge() : visit(p)), 200); }
       },
       onArrive: (id) => { st.sel = id; st.open = true; st.fold = true; render(); },
+      onZoom: (z) => { $('#zrs').hidden = !z; if (z) hideZHint(); },
       onHover: (id, rect) => { if (window.peekFrom3D) window.peekFrom3D(id, rect); }
     });
   } catch (err) { expo.classList.add('nogl'); fromHash(); return; }
