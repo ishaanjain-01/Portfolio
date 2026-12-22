@@ -920,7 +920,7 @@ function countUp(el, dur = 1100, delay = 0) {
 /* show a number at zero until its count-up starts */
 function primeCount(el) { if (RM.matches || el.dataset.txt) return; el.dataset.txt = el.textContent; el.textContent = el.textContent.replace(/\d[\d,]*(?:\.\d+)?/g, (m) => (/^(19|20)\d\d$/.test(m) ? m : m.replace(/\d/g, (d, i) => (i === m.replace(/,/g, '').length - 1 ? '0' : '')).replace(/,/g, '') || '0')); }
 /* photo viewer: opens on one photo and, when it belongs to a set, steps through the rest (arrows, swipe, arrow keys) */
-function openZoom(src, cap, from) {
+function openZoom(src, cap, from, rectOf) {
   const box = from && from.closest('.lthumbs, .gal, #awards'), btns = box ? [...box.querySelectorAll('[data-zoom]')] : [from];
   const set = box ? btns.map((b) => ({ src: b.dataset.zoom, cap: b.dataset.cap || '', el: b })) : [{ src, cap: cap || '', el: from }];
   let k = Math.max(0, btns.indexOf(from)), img = null, closing = false, busy = false; const many = set.length > 1;
@@ -935,7 +935,7 @@ function openZoom(src, cap, from) {
   /* 10B: grow out of the thumbnail, and shrink back into the current one on close */
   const flip = (reverse) => {
     const e = set[k].el, thumb = e && e.isConnected ? e.querySelector('img') || e : null; if (!thumb || RM.matches) return null;
-    const a = thumb.getBoundingClientRect(), b = img.getBoundingClientRect(); if (!b.width || !a.width || a.bottom < 0 || a.top > innerHeight) return null;
+    const a = (rectOf && rectOf(k)) || thumb.getBoundingClientRect(), b = img.getBoundingClientRect(); if (!b.width || !a.width || a.bottom < 0 || a.top > innerHeight) return null;
     const z = Math.max(a.width / b.width, a.height / b.height), kf = [{ transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${z})`, opacity: .6 }, { transform: 'none', opacity: 1 }];
     return img.animate(reverse ? kf.reverse() : kf, { duration: reverse ? 300 : 460, easing: 'cubic-bezier(.3,.9,.3,1)', fill: reverse ? 'both' : 'backwards' });
   };
@@ -1248,6 +1248,8 @@ function boot() {
         if (stage === 'hall' && pending) { const p = pending; pending = null; setTimeout(() => (p === 'lounge' ? api.goLounge() : visit(p)), 0); }
       },
       onArrive: (id) => { st.sel = id; st.open = true; st.fold = true; render(); },
+      loungeInset: () => { const W = innerWidth, H = innerHeight; if (H <= 480) return { right: Math.min(400 * K, W * .56) + 10 * K, bottom: 44 * K }; if (W <= 720) return { right: 0, bottom: 296 * K, top: 50 * K }; return { right: (H <= 820 ? 436 : 404) * K, bottom: 0 }; },   // room the info card takes
+      onPhoto: (i) => { const z = ui.querySelectorAll('.lcard [data-zoom]')[i]; if (z) openZoom(z.dataset.zoom, z.dataset.cap, z, (n) => api.photoRect(n)); },   // a photo on the lounge wall
       onZoom: (z) => { $('#zrs').hidden = !z; if (z) hideZHint(); },
       onHover: (id, rect) => { if (window.peekFrom3D) window.peekFrom3D(id, rect); }
     });
