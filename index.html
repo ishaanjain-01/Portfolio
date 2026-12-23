@@ -932,7 +932,7 @@ function render() {
     }
     ui.querySelector('.deck').focus({ preventScroll: true }); st.fold = false; st.slide = 0;
   }
-  const ps = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall.jpg';
+  const ps = st.stage === 'entrance' || st.stage === 'entering' ? doorPoster() : 'assets/hall-2.jpg';
   if ($('#poster').getAttribute('src') !== ps) $('#poster').setAttribute('src', ps);
   // an open card covers the screen, so lock the page and rest the 3D scene behind it
   const full = st.open;
