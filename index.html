@@ -62,7 +62,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;margin:0;line-he
 header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:#0E0F12;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:#0E0F12;display:grid;place-items:center;font:700 15px 'Space Grotesk',sans-serif;object-fit:cover}
 .brand b{display:block;font:600 17px 'Space Grotesk',sans-serif}
 .brand small{display:block;font-size:12px;color:var(--mute)}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -168,6 +168,7 @@ body.door{overflow:hidden}body.door header,body.door section.band,body.door foot
 .peek .ph .lg .logo{background-position:left center}
 .peek .pb{padding:12px 16px 14px;display:flex;flex-direction:column;gap:9px}
 .peek .prole{font:600 14px/1.3 'Space Grotesk',sans-serif}
+.peek .lw{font:italic 400 34px/1 'Instrument Serif',serif}.peek .pl{margin:0;font-size:13px;line-height:1.45;color:#5C5850}
 .peek .big{display:flex;align-items:baseline;gap:8px}.peek .big b{font:400 36px/1 'Instrument Serif',serif;color:var(--brand)}.peek .big span{font-size:12.5px;color:#5C5850}
 .peek ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .peek li{display:flex;gap:8px;font-size:12.5px;line-height:1.45;color:#2A2824}
@@ -389,7 +390,7 @@ body:not(.door) .snd{top:8px;width:36px;height:36px}
 .stop{position:relative;flex:0 1 128px;height:46px;padding:0 12px;border:0;border-radius:11px;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
 .stop>*{opacity:.55;transition:opacity .2s}.stop.next>*,.stop:hover>*,.stop:focus-visible>*{opacity:1}
 .stop.next{background:var(--c);box-shadow:inset 0 0 0 1.5px var(--gold)}
-.stop:has(.lw){flex-basis:142px}.stop .lw{font:italic 400 20px/1 'Instrument Serif',serif;color:#FFE2A8;white-space:nowrap}
+.stop .no{position:absolute;left:8px;top:5px;font:600 10.5px/1 'Space Grotesk',sans-serif;color:var(--gold);opacity:.85}.stop:has(.lw){flex-basis:142px}.stop .lw{font:italic 400 20px/1 'Instrument Serif',serif;color:#FFE2A8;white-space:nowrap}
 .stop.seen::after{content:'';position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .top{position:absolute;right:20px;top:16px;display:flex}
 /* a stall, opened: the card, left, right, exit */
@@ -494,7 +495,7 @@ body.touring nav .pill.solid{background:none;color:var(--ink);border-color:rgba(
 <body class="door">
 <header>
 <div class="wrap">
-<a class="brand" href="#top"><span class="mark">IJ</span><span><b>Ishaan Jain</b><small>Brand, growth &amp; global expansion</small></span></a>
+<a class="brand" href="#top"><img class="mark" src="assets/headshot-s.jpg" width="38" height="38" alt=""><span><b>Ishaan Jain</b><small>Brand, growth &amp; global expansion</small></span></a>
 <nav aria-label="Primary">
 <a class="txt" href="#recognition">Recognition</a>
 <a class="txt" href="#offclock">Off the clock</a>
@@ -909,7 +910,7 @@ function render() {
   expo.classList.toggle('dock', st.stage === 'hall');
   if (st.stage === 'hall') {
     const nx = nextStop();
-    h = `<nav class="rail" aria-label="All stops">${STOPS.map((id, i) => { const b = S.find((x) => x.id === id); return `<button class="stop${id === nx ? ' next' : seen.has(id) ? ' seen' : ''}" type="button" ${b ? `data-visit="${id}"` : 'data-act="lounge"'} aria-label="${i + 1}. ${b ? esc(b.word) : 'Off the clock'}${seen.has(id) ? ', visited' : ''}" style="--c:${b ? b.primary : '#2a1f17'}">${b ? mark(b, 1300, 24, 13) : '<span class="lw">off the clock</span>'}</button>`; }).join('')}</nav>`;
+    h = `<nav class="rail" aria-label="All stops">${STOPS.map((id, i) => { const b = S.find((x) => x.id === id); return `<button class="stop${id === nx ? ' next' : seen.has(id) ? ' seen' : ''}" type="button" ${b ? `data-visit="${id}"` : 'data-act="lounge" data-hot="lounge"'} aria-label="${i + 1}. ${b ? esc(b.word) : 'Off the clock'}${seen.has(id) ? ', visited' : ''}" style="--c:${b ? b.primary : '#2a1f17'}"><i class="no" aria-hidden="true">${i + 1}</i>${b ? mark(b, 1300, 24, 13) : '<span class="lw">off the clock</span>'}</button>`; }).join('')}</nav>`;
   }
   if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
     const k = LI.findIndex((x) => x.id === st.item), it = LI[k];
@@ -1272,6 +1273,7 @@ if (PROFILE.headshot) { const im = $('#shot'); im.src = PROFILE.headshot; im.hid
   let id = null, timer = 0, src = null, anchor = null, mx = 0, my = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const html = (s) => {
+    if (s.id === 'lounge') return `<div class="ph" style="background:#2a1f17;color:#FFE2A8"><span class="lg"><span class="lw">off the clock</span></span></div><div class="pb"><span class="prole">Life outside work</span><p class="pl">Travel, sport, food, photography, music and giving back.</p></div>`;
     return `<div class="ph" style="background:${s.primary};color:${s.ink}"><span class="lg">${mark(s, 2600, 42, 22)}</span></div>
       <div class="pb"><span class="prole">${esc(s.tagline)}</span><div class="big"><b>${esc(s.metric)}</b><span>${esc(s.metricLabel)}</span></div></div>`;
   };
@@ -1287,7 +1289,7 @@ if (PROFILE.headshot) { const im = $('#shot'); im.src = PROFILE.headshot; im.hid
     clearTimeout(timer);
     if (sid === id && pk.classList.contains('on')) { src = from; anchor = el; place(); return; }
     timer = setTimeout(() => {
-      const s = S.find((b) => b.id === sid); if (!s || st.stage !== 'hall' || st.open) return;
+      const s = sid === 'lounge' ? { id: 'lounge', primary: '#2A1A10' } : S.find((b) => b.id === sid); if (!s || st.stage !== 'hall' || st.open) return;
       id = sid; src = from; anchor = el; pk.innerHTML = html(s); pk.style.setProperty('--brand', s.primary === '#0A0A0A' || s.primary === '#2A1A10' ? '#8A6A2E' : s.primary);
       place(); pk.classList.add('on'); const bn = pk.querySelector('.big b'); if (bn) countUp(bn, 700);
     }, pk.classList.contains('on') ? 60 : 220);
@@ -1297,8 +1299,8 @@ if (PROFILE.headshot) { const im = $('#shot'); im.src = PROFILE.headshot; im.hid
   window.peekFrom3D = (sid) => { if (sid && fine.matches && st.stage === 'hall' && !st.open) { hot = sid; show(sid, '3d'); } else { hot = null; hide(); } };
   expo.addEventListener('pointermove', (e) => { const r = expo.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (src === '3d' && pk.classList.contains('on')) place(); });
   expo.addEventListener('pointerleave', () => hide());
-  ui.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-visit]'); if (c && e.pointerType === 'mouse') { show(c.dataset.visit, 'tile', c); hot = c.dataset.visit; } });
-  ui.addEventListener('pointerout', (e) => { const c = e.target.closest('[data-visit]'); if (c && !c.contains(e.relatedTarget)) { hide(); hot = null; } });
+  ui.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-visit],[data-hot]'); if (c && e.pointerType === 'mouse') { const id = c.dataset.visit || c.dataset.hot; show(id, 'tile', c); hot = id; } });
+  ui.addEventListener('pointerout', (e) => { const c = e.target.closest('[data-visit],[data-hot]'); if (c && !c.contains(e.relatedTarget)) { hide(); hot = null; } });
   ui.addEventListener('pointerdown', () => { hide(true); hot = null; });
   expo.addEventListener('pointerleave', () => { hot = null; });
 }
