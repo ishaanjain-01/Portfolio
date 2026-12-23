@@ -389,9 +389,8 @@ body:not(.door) .snd{top:8px;width:36px;height:36px}
 .stop{position:relative;flex:0 1 128px;height:46px;padding:0 12px;border:0;border-radius:11px;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
 .stop>*{opacity:.55;transition:opacity .2s}.stop.next>*,.stop:hover>*,.stop:focus-visible>*{opacity:1}
 .stop.next{background:var(--c);box-shadow:inset 0 0 0 1.5px var(--gold)}
-.stop .lw{font:italic 400 20px/1 'Instrument Serif',serif;color:#FFE2A8;white-space:nowrap}
+.stop:has(.lw){flex-basis:142px}.stop .lw{font:italic 400 20px/1 'Instrument Serif',serif;color:#FFE2A8;white-space:nowrap}
 .stop.seen::after{content:'';position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.endcta{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);min-height:52px;padding:12px 30px;font-size:16px}
 .top{position:absolute;right:20px;top:16px;display:flex}
 /* a stall, opened: the card, left, right, exit */
 .deck{position:fixed;inset:0;z-index:60;background:rgba(6,7,9,.985);outline:none}
@@ -460,7 +459,7 @@ body.lock header,body.lock .snd{visibility:hidden}
 #expo:has(.lcard) .snd{display:none}
 .lit{border-color:transparent}.lit.next{border-color:var(--gold)}
 body.touring nav a.txt{display:none}
-body.inhall nav .pill.solid{background:none;color:var(--ink);border-color:rgba(241,239,234,.25)}
+body.touring nav .pill.solid{background:none;color:var(--ink);border-color:rgba(241,239,234,.25)}
 @media(max-width:860px){
 .bro{grid-template-columns:minmax(0,1fr);max-width:620px;min-height:0}.page{justify-content:flex-start}
 }
@@ -470,7 +469,6 @@ body.inhall nav .pill.solid{background:none;color:var(--ink);border-color:rgba(2
 #expo.dock canvas{bottom:auto;height:calc(100% - 64px*var(--k,1))}
 .rail{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;height:64px;padding:0 12px;gap:8px;align-items:center;border-radius:0;background:#0E0F12;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .stop{flex:none;width:108px;height:44px;background:rgba(255,255,255,.05);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.endcta{bottom:84px}
 .dlg{display:block;padding:0 0 84px}.dlg>*{margin:0}.bro{border-radius:0;max-width:none}
 .deck::after{content:'';position:absolute;left:0;right:0;bottom:0;height:104px;background:linear-gradient(rgba(6,7,9,0),#060709 46%);pointer-events:none}
 .deck .ib{z-index:2}.deck .prev,.deck .next{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));margin:0}.deck .ib.prev{left:16px}.deck .ib.next{right:16px}
@@ -483,7 +481,7 @@ body.inhall nav .pill.solid{background:none;color:var(--ink);border-color:rgba(2
 @media(max-width:480px){.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t3 .tile:first-child{grid-column:1/-1}.flow b{font-size:12px}.flow span{font-size:11px}.flow li{padding:0 2px}.flow .i{width:42px;height:42px}.flow li+li::before{top:21px;right:calc(50% + 25px);width:calc(100% - 50px)}
 .tale div{grid-template-columns:minmax(0,1fr);gap:1px}}
 @media(max-height:480px){
-.rail{bottom:8px;padding:3px}.stop{height:36px}.endcta{bottom:58px;min-height:44px}.top{top:8px;right:10px}
+.rail{bottom:8px;padding:3px}.stop{height:36px}.top{top:8px;right:10px}
 .pin{min-height:38px;font-size:13.5px;padding:4px 14px 4px 4px}.pin b{width:30px;height:30px}
 .prog{top:7px}
 }
@@ -902,7 +900,7 @@ function render() {
   const lr0 = ui.querySelector('.lrow'), lrX = lr0 ? lr0.scrollLeft : 0;
   if (window.peekReset) window.peekReset();
   const s = S[idx(st.sel)];
-  if (st.open) saw(s.id); if (st.stage === 'lounge') saw('lounge');
+  if (st.open) saw(s.id); if (st.stage === 'lounge') saw('lounge'); if (!nextStop()) document.body.classList.remove('touring');
   let h = '';
   const door = st.stage === 'entrance' || st.stage === 'entering';
   if (door && !document.body.classList.contains('door')) window.scrollTo(0, 0);
@@ -911,7 +909,7 @@ function render() {
   expo.classList.toggle('dock', st.stage === 'hall');
   if (st.stage === 'hall') {
     const nx = nextStop();
-    h = `<nav class="rail" aria-label="All stops">${STOPS.map((id, i) => { const b = S.find((x) => x.id === id); return `<button class="stop${id === nx ? ' next' : seen.has(id) ? ' seen' : ''}" type="button" ${b ? `data-visit="${id}"` : 'data-act="lounge"'} aria-label="${i + 1}. ${b ? esc(b.word) : 'Off the clock'}${seen.has(id) ? ', visited' : ''}" style="--c:${b ? b.primary : '#2a1f17'}">${b ? mark(b, 1300, 24, 13) : '<span class="lw">off the clock</span>'}</button>`; }).join('')}</nav>${nx ? '' : '<a class="pill solid endcta rise" href="#contact">Contact me</a>'}`;
+    h = `<nav class="rail" aria-label="All stops">${STOPS.map((id, i) => { const b = S.find((x) => x.id === id); return `<button class="stop${id === nx ? ' next' : seen.has(id) ? ' seen' : ''}" type="button" ${b ? `data-visit="${id}"` : 'data-act="lounge"'} aria-label="${i + 1}. ${b ? esc(b.word) : 'Off the clock'}${seen.has(id) ? ', visited' : ''}" style="--c:${b ? b.primary : '#2a1f17'}">${b ? mark(b, 1300, 24, 13) : '<span class="lw">off the clock</span>'}</button>`; }).join('')}</nav>`;
   }
   if (st.stage === 'lounge' || st.stage === 'lounge-walking') {
     const k = LI.findIndex((x) => x.id === st.item), it = LI[k];
